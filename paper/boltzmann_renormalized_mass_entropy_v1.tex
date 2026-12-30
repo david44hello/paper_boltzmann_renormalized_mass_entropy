@@ -1,0 +1,993 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,array,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Renormalized Solutions of the Boltzmann Equation Can Create Matter, but Never with Finitely Many Collisions},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sph}{\mathbb{S}^2}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\renewcommand{\thepart}{\Roman{part}}
+
+\title[Renormalized solutions that create matter]{Renormalized Solutions of the Boltzmann Equation Can Create Matter, but Never with Finitely Many Collisions}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35Q20; Secondary 82C40, 35A02, 35D30}
+\keywords{Boltzmann equation, renormalized solutions, conservation of mass, H-theorem, entropy identity, soft potentials, nonuniqueness, steady solutions}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25808124}{December 30, 2026, 20:50 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/WJCQJ.DZDFB}{mathpreprints.org/WJCQJ.DZDFB}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+DiPerna and Lions proved in 1989 that the Boltzmann equation has global renormalized solutions for initial data of any size. The solutions that they construct conserve the mass. Does this follow from the renormalized equation itself? We show that it does not. For the soft potentials $|v-w|^\gamma$, $-2<\gamma<0$, with Grad's cut-off and the angles of hard spheres, every radial initial state that does not depend on the position and has finite mass, energy and entropy, except zero, has infinitely many renormalized solutions, continuous in time with values in $L^1$, whose mass increases, while their energy is constant and their entropy is bounded. The matter comes in at a single velocity, and the renormalized equation, which is an equation for almost every velocity, does not see it. So this equation alone does not give uniqueness, not even for a Maxwellian as the initial state, and for some Maxwellians the additional solutions violate Boltzmann's H-theorem. A finite number of collisions excludes the creation of matter and the failure of the H-theorem. For hard spheres and for all power laws with Grad's cut-off we show that every renormalized solution with a bounded energy and finitely many collisions in a bounded time conserves the mass and satisfies the H-theorem with equality, in a periodic box and in the whole space (there the initial state needs a finite second moment in the position). We do not suppose any inequality for the entropy. For solutions that do not depend on the position, with finite entropy at the beginning, this equality is due to Lu (1999), for hard spheres and other kernels that are not soft. Gismondi, Golding and Novack conjectured in 2026 that there are steady renormalized solutions with finite mass, energy and entropy that are not Maxwellians. By our theorems an example for hard spheres in a periodic box, other than zero, needs at least two space variables and infinitely many collisions in a unit of time. Between the two results lies the finite entropy production that Lions demanded in 1994. For radial solutions without a position we show that it gives a constant mass for one explicit kernel, and for soft potentials if the density near $v=0$ is at all times at most of the order of the known power law $|v|^{-3-\gamma/2}$. For soft potentials in general this is open.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/WJCQJ.DZDFB}{mathpreprints.org/WJCQJ.DZDFB} and \href{https://github.com/david44hello/paper_boltzmann_renormalized_mass_entropy/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-30, 20:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25808124}{doi:10.5281/zenodo.25808124} (latest \href{https://doi.org/10.5281/zenodo.25808123}{25808123}) \textperiodcentered{} \href{https://github.com/david44hello/paper_boltzmann_renormalized_mass_entropy/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_boltzmann_renormalized_mass_entropy/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question and the results}\label{sec:results}
+For initial data of any size the equation of Boltzmann is solved by the renormalized solutions of DiPerna and Lions \cite{DL}. For them the equation is divided by $1+f$, where $f$ is the density of the gas, and it holds for almost every velocity. The solutions that DiPerna and Lions construct conserve the mass, and they satisfy Boltzmann's H-theorem, his theorem on the entropy, as an inequality \cite{DL,DL2}. \emph{Do these laws follow from the renormalized equation itself?} We show that a finite number of collisions and a bounded energy are enough for both of them (in the whole space the initial state also needs a finite second moment in the position), and then the H-theorem holds even with equality. Without a condition on the collisions not even the mass needs to be constant, for soft potentials (Table~\ref{tab:conditions}).
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+Condition on the renormalized solution & Mass & Boltzmann's H-theorem\\
+\midrule
+Only a constant energy and a bounded entropy; soft potentials, $-2<\gamma<0$ & \textbf{can increase}\newline (Theorem~\ref{thm:power}) & \textbf{can fail}\newline (Corollary~\ref{cor:Hfails})\\
+\addlinespace
+Finite entropy production; radial, without a position & constant for one explicit kernel, \textbf{partly open} for soft potentials (Propositions~\ref{prop:finiteD}, \ref{prop:critical}) & not studied here\\
+\addlinespace
+Finite entropy production, bounded energy, admissible initial state; hard spheres in a periodic box, one space variable & \textbf{constant}\newline (Theorems~\ref{thm:equivalence}, \ref{thm:entropy}) & \textbf{holds with equality}\newline (Theorem~\ref{thm:equivalence})\\
+\addlinespace
+Finitely many collisions in a bounded time, bounded energy; all power laws with a cut-off, periodic box or whole space & \textbf{constant}\newline (Theorem~\ref{thm:entropy}) & \textbf{holds with equality}\newline (Theorem~\ref{thm:entropy})\\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\caption{Which condition excludes the creation of matter? All kernels have Grad's cut-off, and in the first two rows the angles of hard spheres. An initial state is admissible if its mass, energy and entropy are finite. In the whole space also its second moment in the position has to be finite, see \eqref{eq:data}, and we suppose this in the last row too.}\label{tab:conditions}
+\end{table}
+\begin{itemize}
+\item \emph{Solutions of the renormalized Boltzmann equation can create matter.} For soft potentials $|v-w|^\gamma$, $-2<\gamma<0$, with Grad's cut-off and with the angles of hard spheres, every radial initial state without a position, not zero, with finite mass, energy and entropy, has infinitely many renormalized solutions whose mass increases, with a constant energy and with an entropy that is bounded in time (Theorem~\ref{thm:power}). So without a further condition there is no uniqueness, not even for a Maxwellian as the initial state, and the H-theorem can fail (Corollary~\ref{cor:Hfails}).
+\item \emph{With a finite number of collisions in a bounded time the mass is constant, and Boltzmann's H-theorem holds with equality,} for every renormalized solution with a bounded energy, for hard spheres and for all power laws with Grad's cut-off, in a periodic box and in the whole space (Theorem~\ref{thm:entropy}). In the whole space we suppose a finite second moment in the position at the beginning. The inequality for the entropy is not a hypothesis, it is a result. For $-2<\gamma<0$ the solutions of Theorem~\ref{thm:power} show that the hypothesis on the number of the collisions cannot be omitted, in a periodic box and for the angles of hard spheres.
+\item \emph{But the entropy cannot choose between solutions.} There are initial states with several solutions that have a finite number of collisions in a bounded time \cite{We,LW,OA2,Q}. By Theorem~\ref{thm:entropy} all of them satisfy the H-theorem with equality (Section~\ref{sec:choice}).
+\item \emph{Between the first two results lies a finite entropy production,} which Lions demanded in 1994. For radial solutions without a position we show that it gives a constant mass for one explicit kernel (Proposition~\ref{prop:finiteD}), and for soft potentials up to a critical power of the density near $v=0$ (Proposition~\ref{prop:critical}). For soft potentials in general the question is open.
+\item \emph{A cluster of particles at rest can be dissolved by the gas at once.} For soft potentials, $-2<\gamma<0$, there is a solution in which this happens, although a gas with a bounded density in the velocity hits each particle at rest only at a finite rate (Corollary~\ref{cor:Patom}). This is an effect of the nonlinear equation. In the solutions whose mass increases the new particles come in at rest, and they are dissolved in this way.
+\item \emph{A steady renormalized solution in a periodic box with finite mass and energy and a finite number of collisions in a unit of time is zero or a Maxwellian,} for all power laws with Grad's cut-off (Theorem~\ref{thm:steady}). For hard spheres and one space variable the last condition is always satisfied (Theorem~\ref{thm:onevariable}). Gismondi, Golding and Novack \cite{GGN} expect that there are steady solutions that are not Maxwellians. For hard spheres in a periodic box such a solution with finite mass and energy, if it is not zero, needs at least two space variables, infinitely many collisions in a unit of time, and a spatial density that is not in $L^3$ (Corollary~\ref{cor:density}).
+\item \emph{In one space variable the inequality for the entropy, whenever it holds, is an equality,} for hard spheres in a periodic box and for solutions with a bounded energy and an initial state with finite mass, energy and entropy. On a bounded interval of time it holds if and only if the entropy production is finite, and also if and only if the number of the collisions is finite (Theorem~\ref{thm:equivalence}).
+\end{itemize}
+
+
+\subsection{Matter from a single velocity}\label{sec:mstatements}
+We consider the equation
+\begin{equation}\label{eq:mB}
+\partial_tf+v\cdot\nabla_xf=Q(f,f),\qquad
+Q(f,f)(v)=\int_{\R^3}\int_{\Sph}A(|v-w|)\,(f'f'_*-ff_*)\dd\sigma\dd w,
+\end{equation}
+where $f=f(t,x,v)\ge0$, $f_*=f(w)$, $f'=f(v')$, $f'_*=f(w')$ at the same point $(t,x)$, $\dd\sigma$ is the uniform probability measure on the sphere $\Sph$, and
+\[
+v'=\tfrac12(v+w)+\tfrac12|v-w|\,\sigma,\qquad w'=\tfrac12(v+w)-\tfrac12|v-w|\,\sigma .
+\]
+So the angles of the collisions are distributed as for hard spheres, for which $A(r)=r$. The gain $Q^+$ is the part with $f'f'_*$, and the loss $Q^-$ is the part with $ff_*$. \emph{The solutions in Theorems~\ref{thm:power} and~\ref{thm:matter} do not depend on $x$.} So they are solutions in the periodic box $\T^d$ for $d=1,2,3$, where $\T=\R/\Z$ and $v\cdot\nabla_x=\sum_{i\le d}v_i\partial_{x_i}$. A state is called radial if it depends only on $|v|$. A Maxwellian is a function $v\mapsto ae^{-c|v-u|^2}$ with $a,c>0$ and $u\in\R^3$. By the entropy we mean in this introduction and in Part~\ref{part:matter} the integral of $f\log f$, which does not increase for classical solutions. (In Part~\ref{part:finite} it is, as in physics, the negative of this integral. A finite or a bounded entropy means the same in both cases.)
+
+\emph{Definition.} A \emph{renormalized solution} on an interval $I\subset\R$ (if we name none, then $I=[0,\infty)$) is a function $f\ge0$, continuous in $t\in I$ with values in $L^1(\T^d\times\R^3)$, or in $L^1(\R^3)$ if it does not depend on $x$, such that $Q^\pm(f,f)/(1+f)$ are locally integrable and
+\begin{equation}\label{eq:mren}
+\partial_t\beta(f)+v\cdot\nabla_x\beta(f)=\beta'(f)\,Q(f,f)
+\end{equation}
+holds in the sense of distributions for all $\beta\in C^1([0,\infty))$ with $\sup(1+s)|\beta'(s)|<\infty$. \emph{No conservation law and no bound for the entropy is a part of it.} We compare this with other versions in Section~\ref{sec:mversions}.
+
+\begin{theorem}[Power laws]\label{thm:power}
+Let $A(r)=r^\gamma$ with $-2<\gamma<0$. Let $f_0\ge0$ be a radial function, not zero, for which $\int f_0(1+|v|^2+|\log f_0|)\dd v$ is finite. Let $T>0$. For a dense set of functions $J$ in the set of all continuous functions $J:[0,\infty)\to[0,\infty)$ that do not decrease, with $J(0)=0$ and $J(t)=J(T)$ for $t\ge T$ (with the supremum norm), there is a renormalized solution $f$, independent of $x$ and radial in $v$, with $f(0)=f_0$ and
+\begin{equation}\label{eq:mmass}
+\int f(t)\dd v=\int f_0\dd v+J(t),\qquad\int|v|^2f(t)\dd v=\int|v|^2f_0\dd v\qquad(t\ge0),
+\end{equation}
+for which $\int f(t)\,|\log f(t)|\dd v$ is bounded for $t\ge0$.
+\end{theorem}
+
+\begin{theorem}[An oscillating kernel]\label{thm:matter}
+Let $A(r)=r^{-\sin\log\log(1/r)}$ for $r\le\frac1{\mathrm e}$ and $A(r)=1$ for $r\ge\frac1{\mathrm e}$. Let $f_0\ge0$ be a radial function, not zero, for which $\int f_0(1+|v|^2)\dd v$ is finite, and let $J:[0,\infty)\to[0,\infty)$ be any continuous function that does not decrease, with $J(0)=0$. Then there is a renormalized solution $f$, independent of $x$ and radial in $v$, with $f(0)=f_0$ and with \eqref{eq:mmass}.
+\end{theorem}
+\emph{The second kernel oscillates between the one of hard spheres, $r$, and a soft potential, $r^{-1}$.} Both kernels belong to the class of DiPerna and Lions.
+
+\begin{corollary}[Boltzmann's H-theorem can fail]\label{cor:Hfails}
+Let $f_0$ be a Maxwellian with the mean velocity zero and with $f_0(0)\ge\frac1{\mathrm e}$, and let $f$ be a solution as in Theorem~\ref{thm:power} or~\ref{thm:matter}. Then
+\[
+\int f(t)\log f(t)\dd v>\int f_0\log f_0\dd v\qquad\text{for all }t\text{ with }J(t)>0.
+\]
+(For the kernel of Theorem~\ref{thm:matter} the left side can be $+\infty$, see Remark~\ref{rem:notall}.)
+\end{corollary}
+\begin{proof}
+Let $E$ be the energy of $f_0$, and for $M>0$ let $g_M$ be the Maxwellian with the mean velocity zero, the mass $M$ and $\int|v|^2g_M\dd v=E$. So $g_M(0)=M\,(\frac{3M}{2\pi E})^{3/2}$. It is well known that $g_M$ has the smallest integral of $g\log g$ among all $g\ge0$ with this mass and energy. This smallest value is $h(M)=M\log g_M(0)-\frac32M$, with the derivative $h'(M)=1+\log g_M(0)$. Since $g_M(0)$ increases with $M$, we have $h'>0$ on $(m_0,\infty)$, where $m_0$ is the mass of $f_0=g_{m_0}$. So the integral of $f(t)\log f(t)$ is at least $h(m_0+J(t))>h(m_0)$.
+\end{proof}
+\emph{The number $\frac1{\mathrm e}$ depends on the unit in which the density is measured.} If $f$ is a solution, then $c\,f(ct,v)$ is a solution for each $c>0$, so that the condition can always be satisfied by a change of the unit. When the mass changes, the integral of $f\log f$ depends on this unit.
+
+\begin{remark}[With a finite entropy not every $J$ is possible]\label{rem:notall}
+Let $A$ be one of the kernels in Theorems~\ref{thm:power} and~\ref{thm:matter}, let $f(t,v)$ be a radial renormalized solution with the mass $\int f_0\dd v+J(t)$, where $f_0=f(0)$ and $J$ is continuous and does not decrease (so $J(0)=0$), and let $t>0$. \emph{If the integral of $f(t)\log^+f(t)$ is finite, then}
+\begin{equation}\label{eq:logpot}
+\int_0^t\log^+\frac1{t-s}\dd J(s)<\infty .
+\end{equation}
+\emph{If the first integral is bounded for $t\le T$, then the second one is bounded for $t\le T$.} In this sense the particles that have come in at the time $s$ contribute at the time $t$ at least an entropy of the order $\log\frac1{t-s}$ for each unit of mass. For example, for $J(t)=1-(\log\frac{\mathrm e}{1-t})^{-1/2}$ if $t<1$ and $J(t)=1$ if $t\ge1$ the integral in \eqref{eq:logpot} is infinite at $t=1$. So in Theorem~\ref{thm:power} (for $T\ge1$) the dense set of functions $J$ cannot be the set of all $J$, and the entropy in Theorem~\ref{thm:matter} can be infinite. We do not know whether every $J$ as in Theorem~\ref{thm:power} for which \eqref{eq:logpot} is bounded in $t$ is possible with a bounded entropy.
+
+For the proof let $0<r\le1$ and let $\varphi_r$ be a smooth radial function with $0\le\varphi_r\le1$, $\varphi_r=1$ on $\{|v|\le r\}$, $\varphi_r=0$ on $\{|v|\ge2r\}$ and $|D^2\varphi_r|\le Cr^{-2}$. On $\{|v|>r\}$ gain and loss are integrable, because $f$ is radial (Lemma~\ref{lem:Mmean}, see the proof of Lemma~\ref{lem:Mdensity}). So \eqref{eq:mren} with $\beta(s)=\frac{ns}{n+s}$ and $n\to\infty$ gives the equation for $f$ itself there, and the balance for $1-\varphi_r$ (first with a cut-off at $|v|=R$, and then $R\to\infty$). In it the change of $\varphi_r$ in a collision, multiplied by the kernel, is at most $C\min\{1,\frac{z^2}{r^2}\}A(z)\le Cr^{-2}$ with $z=|v-w|$. Let $J(s)=0$ for $s<0$. Since we know the mass, we get with $h=\min\{r^3,t\}$
+\[
+\int\varphi_rf(t)\dd v\ge J(t)-J(t-h)-C\,h\,r^{-2}\ge J(t)-J(t-r^3)-C\,r .
+\]
+We add these inequalities for $r=2^{-j}$, $j\ge0$. On the left side we get at most $C\int f(t)\,(1+\log^+\frac1{|v|})\dd v$, and this is finite, because $xy\le x\log^+x+\mathrm e^y$ for $x,y\ge0$. Since $J(t)-J(t-h)$ does not decrease in $h$, the sum of the numbers $J(t)-J(t-8^{-j})$ is at least $\frac1{\log8}\int_0^1(J(t)-J(t-h))\frac{\dd h}h$. By Fubini's theorem this integral is equal to the one in \eqref{eq:logpot}.
+\end{remark}
+
+For the second kernel a finite entropy production restores the conservation of mass:
+\begin{proposition}[Finite entropy production]\label{prop:finiteD}
+Let $A$ be the kernel of Theorem~\ref{thm:matter}, and let $f(t,v)$ be a radial renormalized solution on $[0,T]$. Then its mass does not decrease. If its entropy production
+\begin{equation}\label{eq:mD}
+\mathsf D_f([0,T])=\frac14\int_0^T\!\!\int\!\!\int\!\!\int A(|v-w|)\,(f'f'_*-ff_*)\log\frac{f'f'_*}{ff_*}\dd\sigma\dd w\dd v\dd t
+\end{equation}
+is finite, then its mass is constant. (The integrand is zero where both products vanish, and infinite where exactly one of them does.)
+\end{proposition}
+\emph{So the entropy production of the solutions in Theorem~\ref{thm:matter} is infinite in every interval of times in which the mass increases.} The proof is in Section~\ref{sec:finiteD}. 
+For power laws we prove the same for solutions that are at small speeds at most as dense as the stationary solution with a point source at $v=0$ \cite{EGS} (see Section~\ref{sec:midea}).
+\begin{proposition}[The critical power]\label{prop:critical}
+Let $A(r)=r^\gamma$ with $-2<\gamma<0$, let $f(t,v)$ be a radial renormalized solution on $[0,T]$, and let $G_y(t)$ be the mass of $f(t)$ in $\{|v|\le y\}$.
+\begin{itemize}
+\item[(i)] If $y^{-|\gamma|/2}\,G_y(t)$ tends to zero for $y\to0$, uniformly in $t$, then the mass is constant.
+\item[(ii)] If there is a number $C_0$ with $G_y(t)\le C_0\,y^{|\gamma|/2}$ for all $t$ and all $0<y\le1$, then the mass is a Lipschitz continuous function of $t$. If in addition the entropy production \eqref{eq:mD}, with this $A$, is finite, then the mass is constant.
+\end{itemize}
+\end{proposition}
+The condition in (ii) is satisfied if $f(t,v)\le C|v|^{-3-\gamma/2}$, and this is the power of the stationary solution. \emph{So below this power no matter can come in at $v=0$, and at this power it costs an infinite entropy production.} We do not know whether there is a solution as in (ii) whose mass is not constant. \emph{The solutions that we construct for Theorem~\ref{thm:power} are not of this kind if $J\ne0$:} there $J$ increases only on a set of measure zero (Section~\ref{sec:power}), and so it is not Lipschitz continuous. We do not know whether their entropy production is infinite. The proof of the proposition is in Section~\ref{sec:finiteD} too.
+
+
+\subsection{Finitely many collisions: the H-theorem with equality}\label{sec:fstatements}
+Now the gas may depend on the position, and the kernel is a power law with a general function of the angle. (The kernel of Theorem~\ref{thm:matter} is not of this kind.) Let $\Omega$ be the periodic box $\T^d$ with $\T=\R/\Z$, where $d\in\{1,2,3\}$ is the number of the space variables on which the state depends, or the whole space $\R^3$, and then $d=3$. We write $v\cdot\nabla_x=\sum_{i\le d}v_i\partial_{x_i}$, also for $d<3$. The state of the gas is the density $f(t,x,v)\ge0$ of the particles at the position $x\in\Omega$ with the velocity $v\in\R^3$, and the equation of Boltzmann is
+\begin{equation}\label{eq:B}
+\partial_tf+v\cdot\nabla_xf=Q(f,f)=Q^+(f,f)-Q^-(f,f),\qquad
+Q(f,f)(v)=\int_{\R^3}\int_{\Sph}\mathsf B\,(f'f'_*-ff_*)\dd\sigma\dd w,
+\end{equation}
+where $v'$, $w'$ and $\dd\sigma$ are the same as in Section~\ref{sec:mstatements}, and $f_*$, $f'$, $f'_*$ are again the values at $w$, $v'$, $w'$ and at the same point $(t,x)$. The kernel is
+\begin{equation}\label{eq:kernel}
+\mathsf B=|v-w|^\gamma\,b(k\cdot\sigma),\qquad k=\frac{v-w}{|v-w|},\qquad\gamma\in\R,\qquad b\ge0,\qquad0<\int_{-1}^1b(s)\dd s<\infty .
+\end{equation}
+\emph{For hard spheres $\gamma=1$ and $b=1$, and for the kernels of Theorem~\ref{thm:power} $-2<\gamma<0$ and $b=1$.} The last condition is Grad's cut-off. (We allow all $\gamma$, but for $\gamma\le-3$ only $f=0$ has a finite number of collisions, because then $|v-w|^\gamma$ is not integrable near $w=v$, and almost every $v$ with $f(v)>0$ is a point of density of a set $\{f>c\}$, $c>0$.)
+
+Let $I\subset\R$ be an interval. A \emph{renormalized solution} on $I$ is defined as in Section~\ref{sec:mstatements}, now with values in $L^1(\Omega\times\R^3)$, with the kernel $\mathsf B$, and with $Q^\pm(f,f)/(1+f)$ locally integrable on $I\times\Omega\times\R^3$. Again no inequality for the energy or the entropy is a part of the definition. We call the number
+\begin{equation}\label{eq:N}
+\mathsf N_f(I)=\int_I\int_\Omega\int\!\!\int\!\!\int \mathsf B\,f(t,x,v)\,f(t,x,w)\dd\sigma\dd w\dd v\dd x\dd t
+\end{equation}
+\emph{the number of the collisions} in $I$. (Each collision counts twice, once for each particle.) It is the integral of the loss term, and by the symmetry of the collisions also the one of the gain term. So it is finite if and only if both terms are integrable, and then \eqref{eq:mren} for all $\beta$ is the same as the equation \eqref{eq:B} itself in the sense of distributions, because in both cases one can change $f(t)$ on a null set for each $t$, so that $f$ is absolutely continuous in $t$ along almost every free path $(x+tv,v)$.
+
+\emph{The entropy.} For $\mathsf X=ff_*$ and $\mathsf X'=f'f'_*$ let
+\begin{equation}\label{eq:D}
+\mathsf D_f(I)=\frac14\int_I\int \mathsf B\,(\mathsf X'-\mathsf X)\,\log\frac{\mathsf X'}{\mathsf X}
+\end{equation}
+be the \emph{entropy production}, where the last integral is over $\sigma$, $w$, $v$ and $x$, and the integrand is zero where $\mathsf B=0$ or both products are zero, and $+\infty$ where $\mathsf B>0$ and exactly one of them is zero. As usual $0\log0=0$. We say that a state $f_0\ge0$ is \emph{admissible} if
+\begin{equation}\label{eq:data}
+\int_\Omega\int_{\R^3}f_0\,\bigl(1+|v|^2+|\log f_0|\bigr)\dd v\dd x<\infty,\qquad\text{and for }\Omega=\R^3\text{ also }\int\!\!\int|x|^2f_0\dd v\dd x<\infty .
+\end{equation}
+
+\begin{theorem}[The H-theorem with equality]\label{thm:entropy}
+Let $\Omega=\T^d$ or $\Omega=\R^3$, and let $f$ be a renormalized solution on $[0,T]$ for a kernel \eqref{eq:kernel}, with bounded energy, that is, $\sup_{t\le T}\iint|v|^2f(t)\dd v\dd x<\infty$, and a finite number of collisions, $\mathsf N_f([0,T])<\infty$. For $\Omega=\R^3$ let also $\iint|x|^2f(0)\dd v\dd x$ be finite. Then the mass of $f(t)$ is constant, the integral of $f(t)\log f(t)$ is defined in $(-\infty,\infty]$ for every $t\in[0,T]$, and for all $0\le s\le t\le T$
+\begin{equation}\label{eq:identity}
+\iint f(t)\log f(t)\dd v\dd x+\mathsf D_f([s,t])=\iint f(s)\log f(s)\dd v\dd x\in(-\infty,\infty] .
+\end{equation}
+If the initial state $f(0)$ is admissible, then $f(t)$ is admissible for every $t\in[0,T]$, and the entropy production $\mathsf D_f([0,T])$ is finite.
+\end{theorem}
+
+\begin{theorem}[Steady and periodic solutions]\label{thm:steady}
+Let $\Omega=\T^d$ or $\Omega=\R^3$, and let $f$ be a renormalized solution on $\R$ for a kernel \eqref{eq:kernel}, with finite mass and with $\sup_t\iint|v|^2f(t)\dd v\dd x<\infty$. Let $f$ be steady, or periodic in time, and let the number of the collisions in one period (for a steady solution in a unit of time) be finite. If $\Omega=\T^d$, then $f$ is zero or a Maxwellian that does not depend on $t$ and $x$. If $\Omega=\R^3$, then $f=0$.
+\end{theorem}
+In Theorem~\ref{thm:steady} the entropy need not be finite, and no conservation law is supposed. For a steady solution of the equation for hard spheres in $\T^d$ with finite mass and energy the number of the collisions in a unit of time is finite if the density $\int f\dd v$ is in $L^3(\T^d)$, see Corollary~\ref{cor:density}.
+
+\begin{theorem}[One space variable]\label{thm:onevariable}
+Let $\Omega=\T$, and let $f$ be a steady renormalized solution for hard spheres with finite mass and energy. Then the number of the collisions in a unit of time is finite. So $f$ is zero or a Maxwellian that does not depend on $x$.
+\end{theorem}
+
+\begin{theorem}[One space variable: when does the identity hold?]\label{thm:equivalence}
+Let $\Omega=\T$, and let $f$ be a renormalized solution for hard spheres on $[0,T]$ with bounded energy.
+\begin{itemize}
+\item[(i)] There is a constant $C$ that depends only on bounds for the mass and the energy with
+\[
+\mathsf N_f([0,T])\le C\,\bigl(1+T+\mathsf D_f([0,T])\bigr).
+\]
+\item[(ii)] Let the initial state $f(0)$ be admissible. Then the following statements are equivalent.
+\begin{itemize}
+\item[(a)] The inequality for the entropy holds between the time $0$ and every $t\in[0,T]$, that is, $\iint f(t)\log f(t)\dd v\dd x+\mathsf D_f([0,t])\le\iint f(0)\log f(0)\dd v\dd x$.
+\item[(b)] The entropy production $\mathsf D_f([0,T])$ is finite.
+\item[(c)] The number of the collisions $\mathsf N_f([0,T])$ is finite.
+\item[(d)] The identity \eqref{eq:identity} holds for all $0\le s\le t\le T$.
+\end{itemize}
+\end{itemize}
+\end{theorem}
+\emph{So under the hypotheses of \textup{(ii)} an inequality for the entropy is always an equality, and if it fails, then the entropy production is infinite.}
+
+\subsection{The definition of a renormalized solution}\label{sec:mversions}
+Equation \eqref{eq:mren} is an equation for almost every $v$, and in the examples of Theorems~\ref{thm:power} and~\ref{thm:matter} its terms are integrable across $v=0$. (The functions $Q^\pm(f,f)$ themselves are not integrable there, over any interval of times in which the mass increases.) So a source of particles at this single velocity leaves no trace in it. For the solutions that DiPerna and Lions construct the conservation of mass is obtained from the construction \cite{DL,DL2}. \emph{Theorems~\ref{thm:power} and~\ref{thm:matter} show that one cannot obtain it from the equation \eqref{eq:mren} alone,} not even if the energy is constant and the entropy is bounded. The literature has different versions of the definition.
+\begin{itemize}
+\item[(1)] Equation \eqref{eq:mren} with $Q^\pm(f,f)/(1+f)\in L^1_{\mathrm{loc}}$ and without a conservation law or a bound for the entropy. For integrable functions on the whole space this is the definition in the Bourbaki talk of G\'erard on the work of DiPerna and Lions \cite[Definition 2]{Ge}. There $\beta$ is Lipschitz continuous with the same bound for $\beta'$. The solutions in Theorems~\ref{thm:power} and~\ref{thm:matter} satisfy this too, because $f(\cdot,v)$ is absolutely continuous for almost every $v$ (Lemma~\ref{lem:Mdensity}). G\'erard supposes that the integral of the kernel over the angles is locally bounded, and he remarks that this hypothesis is not present in \cite{DL}. Luo and Nie \cite[Definition 1.1, Remark 1.1]{LN} use an equivalent form of the definition (1), with $\beta(s)=\log(1+s)$, for mixtures of gases with a cut-off. In both works the continuity in $L^1$, the bounds for the energy and the entropy, and a finite entropy production are properties of the solution in the existence theorem.
+\item[(2)] In addition the entropy is finite at each time. The notes of Golse \cite{Go} have such a condition. He considers hard spheres and a gas in $\R^3$ that tends to a Maxwellian $\mathcal M$ for $|x|\to\infty$. There the entropy relative to $\mathcal M$ is finite, and the equation is renormalized with $\beta(f/\mathcal M)$, for the larger class of all $\beta\in C^1$ with $\beta'(s)\le C(1+s)^{-1/2}$. We read this as a bound for $|\beta'|$, as in \cite[(79)]{Li2}. (Else $\beta(s)=-s$ would be allowed, and this gives the equation without a renormalization.) For the kernels of Theorems~\ref{thm:power} and~\ref{thm:matter} we consider the same conditions in the periodic box.
+\item[(3)] Lions \cite[(12)--(15)]{Li2} considers the whole space and demands in addition to (1) that mass, energy and entropy are bounded on each bounded interval of times, that $Q^-(f,f)/(1+f)$ is bounded in time with values in $L^1$, for bounded $v$, that $Q^+(f,f)/(1+f)$ is integrable on bounded intervals of times, for bounded $v$, and that the \emph{entropy production} is finite on each bounded interval of times. (In the whole space he also demands a bound for a moment in the position, which is not needed in a box.) He mentions the conservation of mass as an additional property of the solutions that are constructed.
+\end{itemize}
+\emph{All solutions in Theorems~\ref{thm:power} and~\ref{thm:matter} satisfy \textup{(1)}. The ones in Theorem~\ref{thm:power}, in the periodic box, satisfy also every condition in \textup{(3)} except perhaps the last one, the finite entropy production.} For, mass, energy and entropy are bounded, and $Q^-(f,f)/(1+f)\le\nu\le C|v|^\gamma$, where $\nu(t,v)=\int|v-w|^\gamma f(t,w)\dd w$ (Lemma~\ref{lem:Mmean}). The condition on the gain is shown in the proof of Lemma~\ref{lem:Mdensity}. For $-\frac32<\gamma<0$ they also satisfy \eqref{eq:mren} for the larger class in (2). For, the loss is $f\nu$, and $f^{1/2}\nu$ is locally integrable by the Cauchy--Schwarz inequality, because $2|\gamma|<3$. The balance for $\beta(s)=(1+s)^{1/2}$ on $\{|v|>\delta\}$ with $\delta\to0$ gives the same for the gain. This remains true with $f/\mathcal M$ in place of $f$, because $\mathcal M$ does not depend on $t$ and $x$ and is bounded from above and from below on bounded sets. If $J\ne0$, we expect that their entropy production is infinite, because matter that comes in at a single velocity should cost this. We have not proved it, and for power laws we do not know whether (3) implies the conservation of mass. For the kernel of Theorem~\ref{thm:matter} and for radial solutions without a position it does, by Proposition~\ref{prop:finiteD}, and for power laws Proposition~\ref{prop:critical} gives a partial answer.
+
+\emph{Weak solutions.} For these kernels there is also a weak form of the equation, in which the collision term is symmetrized: \eqref{eq:Mweak} with $J=0$ for all radial $\varphi\in C^2$ for which $\varphi$ and $D^2\varphi$ are bounded. The function $K_\varphi$ is defined in Section~\ref{sec:matter}. It is bounded, and $\varphi=1$ gives a constant mass. \emph{So our solutions with $J\ne0$ are renormalized solutions, but not weak solutions in this sense.} They satisfy \eqref{eq:Mweak} with the additional term $\varphi(0)J(t)$, and the renormalized equation does not contain this term.
+
+\emph{Uniqueness.} Lions \cite[Section V]{Li2} proved that a strong solution is unique among those renormalized solutions that satisfy certain differential inequalities, and he says that he does not show these inequalities for every renormalized solution. \emph{Our examples show that with \textup{(1)}, and also with a bounded entropy, some additional condition is needed.} For instance let $f_0$ be a Maxwellian. Then $f=f_0$ is a classical solution, and there are infinitely many renormalized solutions with the same initial state whose mass increases. In the notes \cite{Go}, for hard spheres in $\R^3$, uniqueness beside a classical solution is stated without these inequalities, with a reference to \cite{Li2}. We do not consider that case, but for $-\frac32<\gamma<0$ and in a periodic box the same statement for the definition (2) is false. The conservation of mass alone is not enough for uniqueness either: see \cite{We,LW} for solutions without a position whose energy increases, and \cite{OA2,Q} for hard spheres with a position.
+
+\emph{Finitely many collisions are enough.} If $Q^+(f,f)$ and $Q^-(f,f)$ are integrable over $[0,T]\times\T^d\times\R^3$, then the mass is constant, because the integral of $Q(f,f)$ over $v$ is zero. For $A(r)=r^\gamma$ Boltzmann's theorem on the entropy then holds too, even with equality, if the energy is bounded (Theorem~\ref{thm:entropy}). \emph{So in our examples the number of the collisions is infinite in every interval of times in which the mass increases.} If $J(t)>0$, then the solutions in Corollary~\ref{cor:Hfails} violate even the inequality for the entropy between the times $0$ and $t$. So the solutions of Theorem~\ref{thm:power} show that the hypothesis of finitely many collisions in Theorem~\ref{thm:entropy} cannot be omitted for $-2<\gamma<0$, in a periodic box and for the angles of hard spheres.
+
+\subsection{Idea of the proofs}\label{sec:idea}
+\paragraph{How matter can come in (Part~\ref{part:matter})}\label{sec:midea} We add a source $\delta_0\dd J(t)$ of particles at rest and look for a solution without an atom at $v=0$. If there is no atom, then the source is not visible for almost every $v$, and \eqref{eq:mren} holds without a source. So two things must be excluded.
+
+\emph{An atom that stays.} Let $M$ be the mass of the particles at rest. A particle with the energy $e$ that hits one of them gives two particles with the energies $ye$ and $(1-y)e$, where $y$ is uniformly distributed in $(0,1)$. So an atom acts on the gas like an operator of fragmentation with the rate $M\,A(\sqrt e)$. If $A$ is large at small speeds, then the number of the fragments grows faster and faster. A similar effect in the theory of fragmentation is called shattering \cite{MZ}. \emph{Here each new moving particle has to be taken from the atom, and so the atom is used up before.} This argument is the same for Theorems~\ref{thm:power} and~\ref{thm:matter}.
+
+\emph{An atom that is formed by the gas.} Collisions of moving particles also give slow particles. For a power law we do not know whether an arbitrary weak solution can condense at $v=0$. We choose the source: $J$ is a devil's staircase, so that there are pauses without a source, on all scales of time. During a pause the entropy of the approximate solutions does not increase, and we show that after a pause of the length $h$ it is bounded by a number that depends on $h$, but not on the entropy before the pause (Section~\ref{sec:power}). For the kernel of Theorem~\ref{thm:matter} there is a simpler reason: at the speeds $r$ at which $A(r)$ is small, almost no particle becomes slower than $r$ (Section~\ref{sec:matter}). Then no pause is needed.
+
+\emph{The size of the density near $v=0$, a count without proof.} Let $n(u)$ be the mass of the particles with speeds between $u$ and $2u$. They collide with each other at a rate of the order $n(u)^2u^\gamma$. If in each unit of time the same mass flows through all small speeds, and if collisions of particles with comparable speeds carry it, then $n(u)$ should be of the order $u^{|\gamma|/2}$, and the mean value of $f$ at these speeds of the order $|v|^{-3-\gamma/2}$. This power law is known. Escobedo, Golse and Saint-Raymond \cite{EGS} showed for $-3<\gamma<0$ and a bounded function of the angle that it solves $Q(f,f)=c_0\delta_0$ in the sense of distributions, up to the sign of the constant, and they state that the mass flows from $v=0$ outwards. They also refer to work of the 1970s on such spectra. This solution does not depend on the time, and it has an infinite mass at large speeds. \emph{We do not use it, and we do not know whether our solutions are near to it at small speeds.}
+
+\paragraph{Why finitely many collisions exclude it (Part~\ref{part:finite})}\label{sec:fidea} If the collision terms are integrable, then the mass is constant, because the integral of $Q(f,f)$ over $v$ is zero. The point is the entropy. Formally one multiplies the equation by $\log f$. For a renormalized solution this is not allowed, neither where $f$ is large nor where it is small. We take $\log F$ with $F=\max\{\min\{f,K\},\lambda\}$, a bounded function. Let $Y=FF_*$ and $Y'=F'F'_*$. The symmetry of the collisions gives
+\[
+-\int Q(f,f)\log F=\frac12\int \mathsf B\,\mathsf X\,\log^+\frac Y{Y'}-\frac12\int \mathsf B\,\mathsf X\,\log^+\frac{Y'}Y .
+\]
+\emph{The logarithm of $f$ may be very large, but the quotients are controlled by the number of the collisions.} Let $A\ge a$ be the two numbers $f(v)$, $f(w)$ (so $A$ is not a kernel here), and let $A'\ge a'$ be the two numbers $f(v')$, $f(w')$. We show that
+\begin{equation}\label{eq:quotients}
+\int_{\{\mathsf X>0\}}\mathsf B\,\mathsf X\,\Bigl(\frac{A'}A+\frac{a'}a\Bigr)\le C\int \mathsf B\,\mathsf X .
+\end{equation}
+The reason is simple. Since $\mathsf X=Aa$, the left integrand is $\mathsf B\,(aA'+Aa')$. We call a velocity before the collision and a velocity after it a good pair if their distance is at least $2^{-1/2}|v-w|$. The four velocities of a collision can always be divided into two good pairs. If $\sigma$ and the first velocity of a good pair are fixed, then the second one depends in a nondegenerate way on the velocity of the other particle before the collision. So the integral of $\mathsf B$ times the product of the two densities, over the collisions in which the pair is good, is at most $C\int \mathsf B\,\mathsf X$. And there are only two ways to divide the four velocities into pairs of one before and one after the collision, with the sums of products $AA'+aa'$ and $aA'+Aa'$, and the second sum is not larger than the first.
+
+The cut-off does not change the order of the densities, and it does not increase the quotient of two densities if this quotient is larger than one. \emph{So where $\mathsf X>0$, we have $\log^+\frac{Y'}Y\le\frac{A'}A+\frac{a'}a$ for all $\lambda$ and $K$, and the second integral converges by dominated convergence.} For the first one we have Fatou's lemma, and this gives the inequality for the entropy. Then the entropy production is finite, if the entropy is finite at the beginning. Together with \eqref{eq:quotients} this gives a majorant for the first integral too, and we get the identity (if the entropy production is infinite, Fatou's lemma alone is enough) (Section~\ref{sec:lemma}). We need no estimate for $Q^\pm(f,f)\log f$, no bound for higher moments, and nothing about the regularity of $f$. \emph{In \cite{Q} we proved the identity in one space variable for solutions with the inequalities for the energy and the entropy, with a longer proof, and only for hard spheres.}
+
+For steady and periodic solutions with a finite number of collisions in a period we get $\mathsf X=\mathsf X'$ for almost all collisions with $\mathsf B>0$, and so $f$ is zero or a Maxwellian at almost every point (Section~\ref{sec:steady}). For Theorem~\ref{thm:onevariable} we follow the particles of a steady gas through an interval with little mass (Section~\ref{sec:onevariable}). Almost all particles that come in leave it after finitely many collisions, however cold the gas is. So there is no hidden sink of particles, on a circle there is then no hidden source either, and the number of the collisions is finite.
+
+\emph{Only one proof in this paper uses a result of our other papers:} the proof of Theorem~\ref{thm:equivalence} uses the proof of a proposition of \cite{Q}, which bounds the number of the collisions in one space variable by the entropy production and the length of the interval of time.
+
+\subsection{Earlier work}
+\emph{The H-theorem.} DiPerna and Lions \cite{DL} proved that for every admissible initial state there is a renormalized solution, for a large class of kernels, and in \cite{DL2} that their solutions, which are limits of approximate solutions, satisfy the inequality for the entropy. \emph{For solutions that do not depend on the position} Lu \cite{Lu} proved the identity for all solutions with a bounded energy and an admissible initial state, for hard spheres and other kernels with a cut-off that are not soft, see also \cite{MW}. For hard spheres the number of the collisions of such a solution in a bounded time is always finite. We do not know of an earlier theorem that gives the inequality or the identity for all renormalized solutions with integrable collision terms if the density depends on the position. In one space variable every renormalized solution for hard spheres in a periodic box that has an admissible initial state and satisfies the inequalities for the energy and the entropy has a finite number of collisions in a bounded time and satisfies the identity, see \cite{Q}. In Section~\ref{sec:equivalence} a bounded energy and a finite entropy production are enough. For the systems of reaction and diffusion that are treated in \cite{Fi} Fischer proved that every renormalized solution satisfies the inequality for the entropy. There the reaction rates dissipate the entropy at each point, while a collision compares the density at four different velocities.
+
+Steady solutions with one space variable between two walls were constructed by Arkeryd and Nouri \cite{AN}. There the walls can keep the gas away from equilibrium. Gismondi, Golding and Novack \cite[Theorem 1.5]{GGN} constructed nonzero stationary solutions with a low integrability, in a sense that is defined by mollification, for the equation of Krieger and Strain, a model of Landau's equation.
+
+\emph{Nonuniqueness.} For solutions that do not depend on the position Wennberg \cite{We} and Lu and Wennberg \cite{LW} found solutions whose energy increases, beside the one with a constant energy. There the energy comes from $|v|=\infty$. \emph{Here the mass comes from $v=0$.} For hard spheres with a position there is an initial state with two solutions that satisfy all local conservation laws \cite{OA2}. In \cite{Q} there is a continuum of solutions for each initial state in a dense set. For the equation of bosons Escobedo, Mischler and Vel\'azquez \cite{EMV} constructed solutions with a singularity like a power law at $v=0$, for data with this singularity. The mass of these solutions decreases.
+
+\emph{Atoms.} Fournier \cite{Fo} considered an equation in two dimensions, with a cut-off and linearized around the initial state, for $-2<\gamma<-1$. The initial state is the uniform measure on a circle, and he constructed a solution in which the singularity of $|v-w|^\gamma$ turns it into a function for almost every $t>0$. For the nonlinear equation he gave a formal argument and wrote that he could not justify the test functions in it. In the linearized equation an atom beside a bounded density stays, as he remarks with a formal argument. \emph{For the nonlinear equation in three dimensions there is a solution in which such an atom is dissolved at once} (Corollary~\ref{cor:Patom}). Without a cut-off there are solutions that start from a measure and are smooth for $t>0$, under some conditions \cite[Theorem 1.4]{MWY}. There the reason is the grazing collisions, and this is another effect.
+
+\subsection{What we do not prove}
+We do not say that a real gas creates matter: the approximate solutions of DiPerna and Lions conserve the mass. For power laws we do not know whether every function $J$ is possible (for radial solutions with a finite entropy it is not, see Remark~\ref{rem:notall}), and we do not know whether an atom at rest is dissolved in every weak solution. In Part~\ref{part:matter} we do not treat $\gamma\le-2$, data that are not radial (except in a remark at the end of Section~\ref{sec:finiteD}), other distributions of the angles, kernels without a cut-off, or solutions that depend on the position. For $0\le\gamma\le1$, for example for hard spheres, the mass of a renormalized solution that does not depend on the position and has a bounded energy is constant, because then the number of the collisions in a bounded time is finite.
+
+For hard spheres we do not know whether the solutions of DiPerna and Lions have a finite number of collisions in a bounded time if there are two or three space variables. If the number is infinite, then Theorems~\ref{thm:entropy} and~\ref{thm:steady} say nothing. For hard spheres and one space variable we do not know whether there is a renormalized solution with a bounded energy and an admissible initial state for which the entropy production is infinite. The energy of a solution in Theorem~\ref{thm:entropy} need not be constant: solutions without a position whose energy increases \cite{We,LW} have a finite number of collisions in a bounded time. Kernels without a cut-off and Landau's equation are not treated. Our theorems speak about the equation and not about a gas of finitely many particles.
+
+\part{Infinitely many collisions: matter can come in}\label{part:matter}
+
+\section{The oscillating kernel}\label{sec:matter}
+\subsection{The hypotheses on the kernel}
+In this section we prove Theorem~\ref{thm:matter}, for a larger class of kernels. We consider functions $f(t,v)$ without a position. We suppose that $A:(0,\infty)\to(0,\infty)$ is continuous, bounded on $[1,\infty)$, and that there are $a\in(0,2)$ and $\alpha\in(0,1)$ with
+\begin{itemize}
+\item[(A1)] $r^aA(r)$ does not decrease and $r^{-a}A(r)$ does not increase on $(0,1]$,
+\item[(A2)] $\liminf_{r\to0}A(r)=0$,
+\item[(A3)] there are $\varrho\to0$ (a sequence) with $A(r)\ge\varrho^{-\alpha}$ for $\varrho^4\le r\le\varrho$.
+\end{itemize}
+\emph{The kernel of Theorem~\ref{thm:matter} satisfies this.} With $\ell=\log\frac1r$ we have $\log A=\ell\sin\log\ell$, with the derivative $\sin\log\ell+\cos\log\ell\in[-\sqrt2,\sqrt2]$. So (A1) holds with $a=\sqrt2$. (A2) is clear. And $\sin\log\ell\ge\frac12$ on intervals $[\ell_1,\mathrm e^{2\pi/3}\ell_1]$ with $\mathrm e^{2\pi/3}>8$, so that (A3) holds with $\alpha=\frac12$. 
+Since $A(r)\le Cr^{-a}$ near $0$, with $a<3$, and $A$ is bounded on $[1,\infty)$, the kernel is in the class of DiPerna and Lions.
+\emph{We put particles at rest into the gas, at $v=0$, $J(t)$ of them up to the time $t$. If they never form an atom at $v=0$, then the source is not visible for almost every $v$.}
+
+In the proof $T>0$ is fixed, $m$ is a bound for the mass up to the time $T$, $E=\int|v|^2f_0$, and $e=|v|^2$ is the energy of a velocity. $C\ge1$ and $c>0$ depend only on $A$. For a radial $\varphi\in C^2(\R^3)$ let
+\[
+K_\varphi(v,w)=A(|v-w|)\,\Bigl(\int_{\Sph}(\varphi(v')+\varphi(w'))\dd\sigma-\varphi(v)-\varphi(w)\Bigr),
+\]
+and $K_\varphi(v,v)=0$. By Taylor's formula at $\frac12(v+w)$ the absolute value of the bracket is at most $\frac12|v-w|^2\sup|D^2\varphi|$. So if $\varphi$ and $D^2\varphi$ are bounded, then $K_\varphi$ is bounded and continuous, and zero for $v=w$ (here $a<2$).
+
+\emph{Two formulas.} Let $S=|v|^2+|w|^2$ and $\Delta=|v+w|\,|v-w|\le S$. Then $|v'|^2$ is uniformly distributed on $[\frac{S-\Delta}2,\frac{S+\Delta}2]$ (for $\Delta=0$ it is equal to $\frac S2$), and $|w'|^2=S-|v'|^2$. In particular, for $v=0$, $w\ne0$ and $e=|w|^2$ it is uniform on $[0,e]$, and
+\begin{equation}\label{eq:Mzero}
+K_\varphi(0,w)=A(|w|)\,\Bigl(2\int_0^1\varphi(ye)\dd y-\varphi(0)-\varphi(e)\Bigr),
+\end{equation}
+where we write $\varphi(e)$ for the value at the energy $e$.
+\begin{lemma}\label{lem:Mmean}
+If $|v|\le|w|\le1$ and $w\ne0$, then the mean of $A(|v-Rw|)$ over all rotations $R$ is at most $C\,A(|w|)$. For $|w|\ge1$ it is at most $C$.
+\end{lemma}
+\begin{proof}
+Let $\varrho=|w|\le 1$. If $|v|\le\frac12\varrho$, then $\frac12\varrho\le|v-Rw|\le2\varrho$, and we use (A1) (and $A\le C$ on $[1,2]$). If $|v|\ge\frac12\varrho$, then $z=|v-Rw|$ has the density $z/(2|v|\varrho)\le z/\varrho^2$ on a part of $[0,2\varrho]$, and $\int_0^{2\varrho}A(z)z\dd z\le C\varrho^2A(\varrho)$, because $A(z)\le(\varrho/z)^aA(\varrho)$ for $z\le\varrho$ and $a<2$. The second claim is similar.
+\end{proof}
+For $A(r)=r^\gamma$ the first bound holds for all $w\ne0$, since one can scale the lengths.
+
+\subsection{Solutions with a source at rest}
+\begin{proposition}\label{prop:Mexist}
+There is a weakly continuous family of radial measures $\mu_t\ge0$, $t\in[0,T]$, with $\mu_0=f_0\dd v$, with $\int|v|^2\dd\mu_t=E$ and
+\begin{equation}\label{eq:Mweak}
+\int\varphi\dd\mu_t=\int\varphi\,f_0\dd v+\varphi(0)\,J(t)+\frac12\int_0^t\!\iint K_\varphi(v,w)\dd\mu_s(v)\dd\mu_s(w)\dd s
+\end{equation}
+for all radial $\varphi\in C^2$ for which $\varphi$ and $D^2\varphi$ are bounded. The integrals of $|v|^2$ over $\{|v|\ge R\}$ tend to zero for $R\to\infty$, uniformly in $t\in[0,T]$.
+\end{proposition}
+\begin{proof}
+For the kernel $A_n=\min\{A,n\}$ (with any value in $[0,n]$ at $r=0$, where the collision has no effect) the right side is a locally Lipschitz continuous quadratic operator in the space of the measures for which $1+|v|^2$ is integrable, with the norm of the total variation with this weight. Mass and energy are bounded, and so the solution $\mu^n$ exists and is unique, positive (by Duhamel's formula) and radial, with the mass $\int f_0+J(t)$ and the energy $E$. There is a convex function $\Psi\in C^2([0,\infty))$ with $\Psi(0)=0$, $\Psi(e)/e\to\infty$, $0\le\Psi'(e)\le1+\log(1+e)$, $(1+e)\Psi''(e)\le1$ and $\int\Psi(|v|^2)f_0\dd v<\infty$. For a pair with $|v|\le|w|$ and $|v-w|\ge1$ we have $\Psi(|v'|^2)+\Psi(|w'|^2)-\Psi(|v|^2)-\Psi(|w|^2)\le\Psi(S)-\Psi(|w|^2)\le|v|^2\,\Psi'(S)$, and for $|v-w|\le1$ the bracket is at most $C|v-w|^2(1+\log(2+S))$. So the integral of $\Psi(|v|^2)$ grows at most at the rate $C(m+E)^2$, uniformly in $n$. (First we replace $\Psi''$ by $\Psi''\,\mathbf 1_{[0,R]}$, smoothed at $R$. The bounds are the same, and then $R\to\infty$.) Hence the measures $(1+|v|^2)\mu^n_t$ are tight. For each $\varphi$ the functions $\int\varphi\dd\mu_t^n-\varphi(0)J(t)$ are Lipschitz continuous in $t$, uniformly in $n$. So a subsequence converges weakly for all $t$. Since $K_\varphi^n\to K_\varphi$ uniformly ($A$ is larger than $n$ only for small $|v-w|$, where the bracket is $O(|v-w|^2)$), we get \eqref{eq:Mweak}.
+\end{proof}
+Let $M(t)=\mu_t(\{0\})$, and let $\mu'_t$ be the restriction of $\mu_t$ to $\R^3\setminus\{0\}$.
+\begin{lemma}\label{lem:Mdensity}
+For every $t$ the measure $\mu'_t$ has a density $f(t,\cdot)$. If $M(t)=0$ for all $t\in[0,T]$, then $f$ is a renormalized solution on $[0,T]$ with $f(0)=f_0$ and with \eqref{eq:mmass}.
+\end{lemma}
+\begin{proof}
+Let $r>0$. In $\{|v|>r\}$ equation \eqref{eq:Mweak} says that $\mu_t=f_0\dd v+\int_0^t(G_s-\nu_s\mu_s)\dd s$ with $\nu_s(v)=\int A(|v-w|)\dd\mu_s(w)$ and the gain $G_s$. By Lemma~\ref{lem:Mmean} $\nu_s\le C_r\,m$ for $|v|>r$, and $G_s$ is finite there, because one of the two particles before the collision has a speed of at least $r/\sqrt2$. For two radial measures the energy $|v'|^2$ has a distribution with a density, if not both particles are at rest, since $\Delta>0$ for almost all directions. So $G_s$ has a density in $\{|v|>r\}$, and a radial null set there has the measure zero for $\mu_t$ too. Since $\mu_t$ is radial, it has a density there.
+
+Let $M=0$. Then $\mu_t=f(t)\dd v$, and for almost every $v$ the function $f(\cdot,v)$ is absolutely continuous (after a change on a null set) with the derivative $Q(f,f)=Q^+-f\nu$, where both parts are integrable over $[0,T]\times\{|v|>r\}$ for each $r>0$. So the chain rule gives $\partial_t\beta(f)=\beta'(f)\,Q(f,f)$ for almost every $v$. Near $v=0$ we have $Q^-/(1+f)\le\nu$, which is integrable over $[0,T]\times\{|v|\le1\}$, because $A$ is locally integrable and bounded on $[1,\infty)$. The integral of $\partial_t\log(1+f)$ over $[0,T]\times\{\delta<|v|\le1\}$ is bounded for $\delta\to0$. So $Q^+/(1+f)$ is integrable over $[0,T]\times\{|v|\le1\}$ too, and $f$ is a renormalized solution. The mass follows from \eqref{eq:Mweak} with $\varphi=1$. The mass in $\{|v|\le r\}$ tends to zero for $r\to0$ at each $t$, and by weak continuity and compactness uniformly in $t$ (Dini). In $\{|v|>r\}$ $f$ is continuous in $t$ with values in $L^1$. So $f\in C([0,T];L^1)$.
+\end{proof}
+\emph{It remains to show that $M(t)=0$ for all $t$.}
+
+\subsection{No condensation}
+Let $\chi\in C^\infty$ not increase, $\chi=1$ on $[0,1]$ and $\chi=0$ on $[2,\infty)$, and let $\varphi_r(v)=\chi(|v|/r)$.
+\begin{lemma}\label{lem:Mcond}
+\textup{(a)} $K_{\varphi_r}\le C\,A(r)$ for $r\le1$ and all $v,w$ with $|v-w|\le1$, and $K_{\varphi_r}\le Cr^2$ for $|v-w|\ge1$. \textup{(b)} For $0\le s\le t\le T$
+\[
+M(t)\le M(s)+J(t)-J(s).
+\]
+\textup{(c)} If $M\ge\kappa>0$ on $[t_a,t_b]$, then $\int_{t_a}^{t_b}Y(t)\dd t<\infty$ for $Y(t)=\int A(|w|)\dd\mu'_t(w)$.
+\end{lemma}
+\begin{proof}
+(a) Let $z=|v-w|$. The point $v'$ is uniformly distributed on a sphere with the radius $\frac z2$, and so $|v'|\le2r$ has at most the probability $16r^2/z^2$. Hence $K_{\varphi_r}\le32\,r^2z^{-2}A(z)$. For $r\le z\le1$ this is at most $32\,A(r)$ by (A1), and for $z\ge1$ it is at most $Cr^2$. For $z\le r$ the bracket is at most $Cz^2/r^2$, and $z^2r^{-2}A(z)\le A(r)$ by (A1).
+
+(b) By \eqref{eq:Mweak} for $\varphi_r$ and (a) $\int\varphi_r\dd\mu_t\le\int\varphi_r\dd\mu_s+J(t)-J(s)+Cm^2T(A(r)+r^2)$. We let $r\to0$ along a sequence with $A(r)\to0$. \emph{Only here and in (c) we need (A2).}
+
+(c) For $|w|\ge4r$ \eqref{eq:Mzero} gives $K_{\varphi_r}(0,w)\le A(|w|)(2\cdot\frac14-1)=-\frac12A(|w|)$. So as in (b)
+\[
+\frac\kappa2\int_{t_a}^{t_b}\!\int_{\{|w|\ge4r\}}A(|w|)\dd\mu'_t(w)\dd t\le m+J(T)+Cm^2T(A(r)+r^2),
+\]
+and we let $r\to0$ along the same sequence.
+\end{proof}
+
+\subsection{An atom is dissolved at once}
+\begin{proposition}\label{prop:Matom}
+$M(t)=0$ for all $t\in[0,T]$.
+\end{proposition}
+\begin{proof}
+Suppose that $M(t_b)=3\kappa>0$. Then $t_b>0$, and since $J$ is continuous, Lemma~\ref{lem:Mcond}(b) gives $t_a<t_b$ with $M\ge2\kappa$ on $[t_a,t_b]$. The function $M-J$ does not increase there. So $M$ is continuous at some $t_0\in(t_a,t_b)$. \emph{The constant $c_1>0$ may change from line to line. It may depend on $m$, $E$, $T$, $\kappa$ and on $\mu$, but not on $\varrho$.}
+
+\emph{Few slow particles that are not at rest.} Let $\delta>0$. There is $r>0$ with $\int\varphi_{r}\dd\mu_{t_0}\le M(t_0)+\delta$. For a short interval $I=[t_0,t_0+\tau]\subset[t_a,t_b]$ we have $\int\varphi_{r}\dd\mu_t\le M(t_0)+2\delta$ and $M(t)\ge M(t_0)-\delta$, so that $\mu'_t(\{|v|\le r\})\le3\delta$ for $t\in I$. We fix $\delta$ (a small multiple of $\kappa$, see below), $r$ and $\tau$.
+
+\emph{Enough fast particles.} Since the energy is $E>0$ and is uniformly integrable, there are $0<h_0<H$ and $c_1>0$ with $\mu_t(\{h_0\le|v|^2\le H\})\ge c_1$ for $t\in I$.
+
+\emph{The function.} Let $\varrho$ be as in (A3), $s=\varrho^2$ and $s_1=\varrho^8$. Let $\zeta(y)=\chi(\sqrt y)$, so $\zeta=1$ on $[0,1]$, $\zeta=0$ on $[4,\infty)$, and
+\[
+\psi_0(e)=\Bigl(1+\frac e{s_1}\Bigr)^{1/2}-1,\qquad\psi(e)=\psi_0(e)\,\zeta\Bigl(\frac es\Bigr),\qquad\lambda(e)=2\int_0^1\psi(ye)\dd y-\psi(e).
+\]
+So $\psi\ge0$, $\psi(0)=0$, and $\psi$ is a smooth function of $v$ with $\psi\le2\varrho^{-3}$. We claim that there are $C_0$ and $c_0>0$, which are absolute, with
+\begin{equation}\label{eq:Mlambda}
+\lambda(e)\ge0\text{ for all }e,\qquad\lambda(e)\ge c_0\,\psi_\#(e)\text{ for }e\ge C_0s_1,\qquad\psi_\#(e)=\begin{cases}\psi_0(e)&(e\le s)\\\frac se\,\psi_0(s)&(e\ge s).\end{cases}
+\end{equation}
+For $e\le C_0s_1\le s$ this is true, because $\psi_0$ is concave and $\psi_0(0)=0$. Since $2\int_0^1y^{1/2}\dd y=\frac43$, we have $2\int_0^1\psi_0(ye)\dd y\ge\frac54\psi_0(e)$ for $e\ge C_0s_1$. Since $\zeta$ does not increase, $2\int_0^1\psi(ye)\dd y\ge\frac54\psi(e)$ follows. So $\lambda(e)\ge\frac15\cdot2\int_0^1\psi(ye)\dd y$, and this is at least $\frac2{5e}\int_0^{\min\{e,s\}}\psi_0(e')\dd e'\ge c_0\,\psi_\#(e)$.
+
+\emph{The balance.} Let $z(t)=\int\psi\dd\mu_t$. By \eqref{eq:Mweak} (the source does not contribute, because $\psi(0)=0$) and \eqref{eq:Mzero} the function $z$ is differentiable on $I$, because $K_\psi$ is bounded and continuous and $\mu_t$ is weakly continuous, and
+\[
+z'(t)=M(t)\int A(|w|)\,\lambda(|w|^2)\dd\mu'_t(w)+\iint_{\{|v|<|w|\}}K_\psi(v,w)\dd\mu'_t(v)\dd\mu'_t(w).
+\]
+(Pairs with $|v|=|w|\ne0$ have the measure zero, since $\mu'_t$ has a density.) Since $\psi\ge0$, we have $K_\psi\ge-A(|v-w|)(\psi(v)+\psi(w))$. If $|w|^2\ge4s$, then $\psi(w)=0$. If $|w|^2\le4s$, then $\psi(v)+\psi(w)\le C\psi_\#(|w|^2)$, and the mass of the $v\ne0$ with $|v|<|w|$ is at most $3\delta$, if $2\varrho\le r$. So by Lemma~\ref{lem:Mmean} the double integral is at least
+\[
+-C\,\delta\int_{\{|w|^2\le4s\}}A(|w|)\,\psi_\#(|w|^2)\dd\mu'_t(w)-C\,(Y(t)+m)\,z(t).
+\]
+In the first integral the part with $|w|^2\le C_0s_1$ is at most $C\,Y(t)$, because $\psi_\#\le C$ there. For the other part we use $M\ge\kappa$ and \eqref{eq:Mlambda} and \emph{choose $\delta$ so small that $C\delta\le\frac12\kappa c_0$.} Then
+\begin{equation}\label{eq:Mgrowth}
+z'\ge\frac{\kappa c_0}2\int_{\{C_0s_1\le|w|^2\le4s\}}A\,\psi_\#\dd\mu'_t+\kappa c_0\int_{\{|w|^2\ge4s\}}A\,\psi_\#\dd\mu'_t-C\,(Y+m)\,(1+z).
+\end{equation}
+By (A3) and (A1) $A(|w|)\ge c\,\varrho^{-\alpha}$ in the first integral, and $z\le Cm+C\int_{\{C_0s_1\le|w|^2\le4s\}}\psi_\#\dd\mu'_t$. So the first term is at least $\Lambda\,(z-Cm)$ with $\Lambda=c_1\varrho^{-\alpha}$. In the second integral the particles with $h_0\le|w|^2\le H$ (for $4s\le h_0$) contribute at least $c_1\,s\,\psi_0(s)\ge c_1\,\varrho^2\cdot\frac12\varrho^{-3}=\frac{c_1}2\varrho^{-1}$. \emph{Since $\alpha<1$, this is larger than $\Lambda(1+Cm)$ for small $\varrho$.} So $u=1+z$ satisfies almost everywhere
+\[
+u'\ge\Lambda\,u-C\,(Y+m)\,u\qquad\text{on }I,\qquad u(t_0)\ge1 .
+\]
+By Lemma~\ref{lem:Mcond}(c) the integral of $Y$ over $I$ is finite, and it does not depend on $\varrho$. Hence $u(t_0+\tau)\ge c_1\,\mathrm e^{\Lambda\tau}=c_1\exp(c_1\varrho^{-\alpha}\tau)$. But $u\le1+4m\,\varrho^{-3}$. For $\varrho\to0$ this is a contradiction.
+\end{proof}
+Theorem~\ref{thm:matter} follows from Lemma~\ref{lem:Mdensity} and Proposition~\ref{prop:Matom} on each interval $[0,T]$; for $[0,\infty)$ we choose the subsequence in Proposition~\ref{prop:Mexist} for all $T\in\mathbb N$.\qed
+
+\emph{In physical words:} a fast particle that hits particles at rest gives its energy to more and more of them. In the ranges where $A$ is large this happens faster and faster. If the atom stayed, then the number of the slow moving particles (with the weight $\psi$) would grow exponentially, beyond all that the mass allows.
+
+\subsection{What a finite entropy production excludes}\label{sec:finiteD}
+\begin{proof}[Proof of Proposition~\ref{prop:finiteD}]
+We use only (A1), (A2) and that $A$ is bounded on $[1,\infty)$. Let $0\le s<t\le T$, let $m(\cdot)$ be the mass of $f$ and $m$ a bound for it. For $0<r\le1$ let $\varphi_r$ be as before Lemma~\ref{lem:Mcond}, and
+\[
+\delta_r=\varphi_r(v)+\varphi_r(w)-\varphi_r(v')-\varphi_r(w'),\qquad|\delta_r|\le C\min\Bigl\{1,\frac{|v-w|^2}{r^2}\Bigr\}.
+\]
+As in the proof in Remark~\ref{rem:notall} the balance for $1-\varphi_r$ and the known mass give
+\[
+\int\varphi_r\,(f(t)-f(s))\dd v=m(t)-m(s)-\frac12\int_s^t\!\!\int\!\!\int\!\!\int A(|v-w|)\,\delta_r\,ff_*\dd\sigma\dd w\dd v\dd\tau .
+\]
+Let $P_r$ and $R_r$ be the integrals of $A\,(\delta_r)_+ff_*$ and of $A\,(\delta_r)_+f'f'_*$ over $[s,t]\times\R^3\times\R^3\times\Sph$. They are finite. We exchange the velocities before and after the collision: $R_r$ is the integral of $A\,(-\delta_r)_+ff_*$. Here $\int_{\Sph}(-\delta_r)_+\dd\sigma$ is at most $\int_{\Sph}(\varphi_r(v')+\varphi_r(w'))\dd\sigma$, and also at most $C|v-w|^2r^{-2}$. These are the two bounds in the proof of Lemma~\ref{lem:Mcond}(a), and so $R_r\le Cm^2T\,(A(r)+r^2)$. By (A2) there is a sequence $r\to0$ with $R_r\to0$. Since $P_r-R_r$ is the integral of $A\,\delta_r\,ff_*$, and the integral of $\varphi_r\,(f(t)-f(s))$ tends to zero,
+\[
+P_r\to2\,(m(t)-m(s))\qquad\text{along this sequence.}
+\]
+So $m(t)\ge m(s)$. Let $m(t)>m(s)$. The function $\mathsf h[x|y]=x\log\frac xy-x+y\ge0$ (with $\mathsf h[0|y]=y$, and $\mathsf h[x|0]=\infty$ for $x>0$) is convex in $(x,y)$ and homogeneous of degree one. For such a function Jensen's inequality holds without a normalization of the measure. With $(\delta_r)_+\le2$ it gives
+\[
+\mathsf h[P_r|R_r]\le\int_s^t\!\!\int\!\!\int\!\!\int A\,(\delta_r)_+\,\mathsf h[ff_*|f'f'_*]\dd\sigma\dd w\dd v\dd\tau\le4\,\mathsf D_f([s,t]),
+\]
+since the exchange of the velocities shows that $\mathsf D_f$ is one half of the integral of $A\,\mathsf h[ff_*|f'f'_*]$. The left side tends to infinity, because $R_r\to0$ and $P_r$ has a positive limit. So $\mathsf D_f([s,t])=\infty$.
+\end{proof}
+For power laws this bound for $R_r$ is of the order $r^\gamma$ and tends to infinity. But it would be enough to know that $R_r$ is bounded, and in the case (ii) of Proposition~\ref{prop:critical} this is true.
+\begin{proof}[Proof of Proposition~\ref{prop:critical}]
+Let $a=-\gamma$, $0<y\le\frac14$, $p(v)=(1-|v|^2/y^2)_+$ and $\delta=p(v)+p(w)-p(v')-p(w')$. For $0<\varrho\le1$ let $g(\varrho)$ be the supremum of $\varrho^{-a/2}G_\varrho(t)$ over all $t$. In both cases $g$ is bounded, and in (i) $g(\varrho)\to0$ for $\varrho\to0$. In this proof $C$ may depend on the bounds for $g$ and for the mass, but not on $y$ and $t$. Let $S_y(t)$ be the integral of $A(|v-w|)\,|\delta|\,ff_*$ over $v$, $w$ and $\sigma$ at the time $t$. We claim that
+\begin{equation}\label{eq:Mcount}
+S_y(t)\le C,\qquad\text{and in (i) }\ \sup_tS_y(t)\to0\ \text{ for }y\to0 .
+\end{equation}
+
+\emph{Proof of \eqref{eq:Mcount}.} If all four speeds are at most $y$, then $\delta=0$, because $p$ is linear in the energy there. If all four are at least $y$, then $\delta=0$ too. So let one of them be larger and one smaller than $y$, and let $|v|\le|w|$. Then $|v|^2+|w|^2>y^2$ and $|w|\ge y/\sqrt2$. By dyadic summation
+\[
+\int_{\{y/\sqrt2\le|w|\le1\}}|w|^{-a}f(w)\dd w\le C\,y^{-a/2}.
+\]
+Since $f$ is radial, Lemma~\ref{lem:Mmean} shows that the pairs with $|v|\le2y$ contribute at most a constant times $G_{2y}(t)\,y^{-a/2}$, and so at most $C\,g(2y)$. (The ones with $|w|>1$ contribute at most $C\,G_{2y}(t)$.) There remain the pairs with $|w|\ge|v|>2y$, for which $v'$ or $w'$ has a speed below $y$. Both have at most the distance $|v-w|$ from $w$, so that $|v-w|\ge\frac12|w|$. For given $v,w$ this has at most the probability $C\,y^2|w|^{-2}$. So the pairs with $2^iy<|w|\le2^{i+1}y\le1$, $i\ge1$, contribute at most
+\[
+C\,4^{-i}\,(2^iy)^{-a}\,G_{2^{i+1}y}(t)^2\le C\,4^{-i}\,g(2^{i+1}y)^2,
+\]
+and the ones with $|w|\ge\frac12$ at most $C\,y^2$. The sum over $i$ is bounded, and it tends to zero for $y\to0$ if $g$ does.
+
+\emph{The balance.} Since $f$ is radial, $(1-p)Q^\pm(f,f)$ are integrable: for the loss this follows from Lemma~\ref{lem:Mmean} and $1-p(v)\le|v|^2/y^2$, because $a<2$. For the gain it follows from the balance of $(1-p)\,nf/(n+f)$ for $n\to\infty$. So we get as above for $0\le s<t\le T$
+\begin{equation}\label{eq:Mpbalance}
+\int p\,(f(t)-f(s))\dd v=m(t)-m(s)-\tfrac12\,(P_y-R_y),
+\end{equation}
+where $P_y$ and $R_y$ are the integrals of $A\,\delta_+ff_*$ and of $A\,\delta_+f'f'_*$ over the times in $[s,t]$. By the exchange of the velocities $P_y+R_y$ is the integral of $S_y$ over $[s,t]$. The left side of \eqref{eq:Mpbalance} tends to zero for $y\to0$. So \eqref{eq:Mcount} gives $|m(t)-m(s)|\le C\,|t-s|$ in (ii), and $m(t)=m(s)$ in (i).
+
+Now let the entropy production be finite in (ii). By Jensen's inequality as above
+\[
+\mathsf h[P_y|R_y]\le2\int_s^t\!\!\int\!\!\int\!\!\int_{\{\delta\ne0\}}A\,\mathsf h[ff_*|f'f'_*]\dd\sigma\dd w\dd v\dd\tau .
+\]
+If $\delta\ne0$, then one of the four speeds is smaller than $y$. So the right side tends to zero for $y\to0$, because $A\,\mathsf h[ff_*|f'f'_*]$ is integrable. We have $\mathsf h[x_1|x_2]\ge(\sqrt{x_1}-\sqrt{x_2})^2$ for $x_1,x_2\ge0$. Since $P_y$ and $R_y$ are bounded, $P_y-R_y\to0$, and \eqref{eq:Mpbalance} gives $m(t)=m(s)$.
+\end{proof}
+\emph{The last step shows more.} Let $A(r)=r^\gamma$ with $-2<\gamma<0$, and let $f$ be any radial renormalized solution with a finite entropy production. If $m(s)\ne m(t)$, then $P_y\to\infty$ for $y\to0$. For, $P_y$ and $R_y$ are finite for each $y$ (since $|\delta|$ is at most the sum of the four values of $1-p$, and $(1-p)Q^\pm(f,f)$ are integrable), and if $P_y$ were bounded for a sequence $y\to0$, then $R_y$ would be bounded too by \eqref{eq:Mpbalance}, and $P_y-R_y\to0$ would follow for this sequence as above.
+
+If at all times $f\le C_0|v|^{-3-\gamma/2}$ for $|v|\le1$ and $f\le C_0$ for $|v|\ge1$, then the same proof works for functions $f$ that are not radial. In place of Lemma~\ref{lem:Mmean} one uses that for $|v|\le2y$ the integral of $|v-w|^{-a}f(w)$ over $\{|w|\ge y/\sqrt2\}$ is at most $C\,y^{-a/2}$.
+
+\begin{remark}[Power laws]
+For $A(r)=r^\gamma$ with $-2<\gamma<0$ the conditions (A1) and (A3) hold (with a small $\alpha$), but not (A2). Lemma~\ref{lem:Mmean}, Proposition~\ref{prop:Mexist}, Lemma~\ref{lem:Mdensity} and Lemma~\ref{lem:Mcond}(a) remain true. For Lemma~\ref{lem:Mcond}(b) and (c) our proof fails, and we do not know whether they are true for every solution of \eqref{eq:Mweak}. In Section~\ref{sec:power} we go another way.
+\end{remark}
+
+\section{Power laws}\label{sec:power}
+In this section $A(r)=r^{-a}$ with $0<a<2$. \emph{These are the soft potentials with $\gamma=-a$ and Grad's cut-off.} They satisfy (A1) and (A3), but not (A2). So the proof of Lemma~\ref{lem:Mcond}(b) and~(c) fails, and we do not know whether an arbitrary weak solution can condense at $v=0$. But we can choose the source and the approximation, and then the entropy forbids it. From Section~\ref{sec:matter} we use Lemma~\ref{lem:Mmean}, Proposition~\ref{prop:Mexist} and Lemma~\ref{lem:Mdensity}. Their proofs need only that $A$ is continuous on $(0,\infty)$, that $A(r)\le Cr^{-a}$ with $a<2$ and that $A$ is bounded on $[1,\infty)$, and for the first one (A1).
+We prove Theorem~\ref{thm:power}. So let $f_0$ and $T$ be as there, and let $\mathcal J_T$ be the set of all continuous functions $J:[0,\infty)\to[0,\infty)$ that do not decrease, with $J(0)=0$ and $J(t)=J(T)$ for $t\ge T$, with the supremum norm.
+
+\emph{Idea.} The function $J$ will be a devil's staircase. Between two steps nothing is injected for a while, and then the entropy of the approximate solutions does not increase. We show that a gas forgets in a short time how dense it was at $v=0$: \emph{after the time $h$ without a source its entropy is bounded by a number that depends on $h$, but not on the entropy at the beginning.} (The number depends on $f_0$ and on the total mass, which are fixed.)
+
+\subsection{Approximate solutions}
+For $0<\epsilon\le\epsilon_0$, where $\epsilon_0\le\frac12$ is a small number that depends on $f_0$, let $A_\epsilon(r)=r^{-a}$ for $r\ge\epsilon$ and $A_\epsilon(r)=\epsilon^{-a-2}r^2$ for $r\le\epsilon$. So $A_\epsilon\le\min\{A,\epsilon^{-a}\}$. Let $b_\epsilon(v)=\frac3{4\pi}\epsilon^{-3}\,\mathbf 1_{\{|v|\le\epsilon\}}$. Let $\lambda=\sum_ip_i\,\delta_{\tau_i}$ be a finite sum with $p_i>0$ and $0<\tau_1<\tau_2<\dots$ in $(0,T]$. Let $f=f^{\epsilon,\lambda}$ be the solution of $\partial_tf=Q_\epsilon(f,f)$, with the kernel $A_\epsilon$, with $f(0)=f_0\,\mathbf 1_{\{|v|\ge\epsilon\}}$, to which we add $p_ib_\epsilon$ at the time $\tau_i$. Since $A_\epsilon$ is bounded, $f$ exists, is unique and radial, and it is continuous in $L^1$ except for these jumps. Between the jumps mass and energy are constant, and
+\begin{equation}\label{eq:PH}
+\mathsf H(t)+\int_s^t\mathfrak D(\tau)\dd\tau\le\mathsf H(s),\qquad\mathsf H(t)=\int f(t)\log f(t)\dd v,
+\end{equation}
+where $\mathfrak D(\tau)$ is the entropy production of $f(\tau)$ for the kernel $A_\epsilon$. This is well known for bounded kernels, and it holds from each time $s$ on, also directly after an injection, where $\mathsf H(s)$ is finite too. Let $T'=T+1$ and let $m\ge1$ be a number with $\int f_0\dd v+\lambda([0,T])\le m$. We consider times $t\le T'$. \emph{Constants $C\ge1$ and $c>0$ depend on $a$, $f_0$, $m$ and $T'$, but not on $\epsilon$ and $\lambda$.}
+
+\emph{Notation.} Let $G_u(t)$ be the mass of $f(t)$ in $\{|v|\le u\}$ and $Y_u(t)=\int_{\{|w|>u\}}|w|^{-a}f(t,w)\dd w$. We use $\mathsf X=ff_*$, $\mathsf X'=f'f'_*$ and $\mathsf h[x|y]=x\log\frac xy-x+y\ge0$, so that
+\[
+\mathfrak D=\frac12\int A_\epsilon(|v-w|)\,\mathsf h[\mathsf X|\mathsf X']\dd\sigma\dd w\dd v .
+\]
+As in Proposition~\ref{prop:Mexist} the integral of $\Psi(|v|^2)f(t)$ is bounded by $C$ for a function $\Psi$ with $\Psi(e)/e\to\infty$. The energy lies between two positive constants. So there are $0<h_0<H_0$ with
+\begin{equation}\label{eq:Pfast}
+\int_{\{h_0\le|w|\le H_0\}}f(t)\dd w\ge c\qquad(0\le t\le T').
+\end{equation}
+
+\subsection{The entropy is a logarithmic moment}
+\begin{lemma}\label{lem:Pmoment}
+For $t\le T'$ we have $\int|v|^{-1}f(t)\dd v\le C\epsilon^{-a-1}$ and
+\[
+\int f(t)\log^+f(t)\dd v\le C+C\sum_{j\ge0}G_{2^{-j}}(t)\le C\log\frac1\epsilon .
+\]
+Moreover $\mathsf H(t)\ge-C$.
+\end{lemma}
+\begin{proof}
+\emph{The first bound.} The mean of $|v'|^{-1}$ over $\sigma$ is $\min\{|V|^{-1},\frac2{z}\}$ with $V=\frac{v+w}2$ and $z=|v-w|$, and this is at most $2/\mu$ with $\mu=\max\{|v|,|w|\}$. We have $A_\epsilon(z)/\mu\le\epsilon^{-a-1}$ for $\mu\ge\epsilon$, and for $\mu\le\epsilon$ we use $z\le2\mu$ and get $A_\epsilon(z)/\mu\le4\epsilon^{-a-2}\mu\le4\epsilon^{-a-1}$. So the integral of $|v|^{-1}f$ grows at most at the rate $C\epsilon^{-a-1}$. At the time $0$ it is at most $m/\epsilon$, and the source adds at most $Cm/\epsilon$.
+
+\emph{The gain.} Let $v$, $w$ have the energies $e\ge e_*$, let $S=e+e_*$, $y=|v+w|$ and $\Delta=zy$. The energy $|v'|^2$ is uniformly distributed on an interval of the length $\Delta$ with the center $\frac S2$. We take the mean over the angle between $v$ and $w$. If $e_*\le\frac e4$, then $z,y\ge\frac12\sqrt e$, and $A_\epsilon(z)/\Delta\le Ce^{-1-a/2}$. If $e_*\ge\frac e4$, then $z$ has a density of at most $Cz/e$. Where $z\le y$, we have $y^2\ge S$, and $|v'|^2=e'$ is possible only for $z\ge\zeta=c\,|e'-\frac S2|\,e^{-1/2}$. So this part of the density of $|v'|^2$ at $e'$, multiplied by the kernel, is at most $Ce^{-3/2}\int_\zeta^{C\sqrt e}z^{-a}\dd z$. Where $y\le z$, we use the density $Cy/e$ of $y$ and get at most $Ce^{-1-a/2}$. Altogether the density is at most
+\[
+C\,e^{-1-a/2}\Bigl(1+\bigl|\log|\xi|\bigr|+|\xi|^{1-a}\Bigr),\qquad\xi=\frac{e'-S/2}e .
+\]
+There is $q>1$ with $q(a-1)<1$. Here $e'\le S\le2e$, so that $e\ge\frac12u^2$ if $|v'|\ge u$, and $\dd v'=2\pi|v'|\dd e'$ for radial functions of $v'$. So the gain $Q_\epsilon^+(f,f)$ has a norm of at most $Cu^{-C}$ in $L^q(\{u\le|v|\le2u\})$ for $u\le1$, and of at most $C$ in $L^q(\{|v|\ge1\})$, by Minkowski's inequality.
+
+\emph{The second bound.} We have $f(t)\le f_0+mb_\epsilon+g$ with $g=\int_0^{T'}Q_\epsilon^+(f,f)\dd s$. So $f\le3\max\{f_0,mb_\epsilon,g\}$. Where $f\le3f_0$, the integral of $f\log^+f$ is at most $C$. Where $f\le3mb_\epsilon$, we have $\log^+f\le C+3\log\frac1{|v|}$. Let $R$ be the part of the shell $\{u\le|v|\le2u\}$, $u\le1$, or of $\{|v|\ge1\}$ (then we write $u=1$) where $f\le3g$, and let $x$ be the mass of $f$ in $R$. By Jensen's inequality for the logarithm
+\[
+(q-1)\int_Rf\log^+f\dd v\le x\log\Bigl(\frac1x\int_Rf\,(1+f)^{q-1}\dd v\Bigr)\le x\log\frac{Cu^{-C}}x\le C\,x\,\Bigl(1+\log\frac1u\Bigr)+C\,u^{1/2} .
+\]
+We add these inequalities for $u=2^{-j}$. This is the first inequality, since $\sum_{j\ge0}G_{2^{-j}}$ is at least the integral of $f\log_2^+\frac1{|v|}$ and at most this integral plus $m$. The last inequality follows from $G_{2^{-j}}\le\min\{m,2^{-j}C\epsilon^{-a-1}\}$. The bound from below is well known.
+\end{proof}
+
+\subsection{Hits cost entropy}
+For $j\ge1$ let $\delta=2^{-j}$, $m_j=j^{-3}$ and $\Theta=\Theta_j=\exp(C_1\sqrt j)$ with a large constant $C_1$, which depends only on $a$ and $m$ and is chosen in Lemma~\ref{lem:Phits}. \emph{So $\Theta$ is smaller than every power of $\frac1\delta$ and larger than every power of $j$, if $j$ is large.}
+\begin{lemma}\label{lem:Phits}
+Let $j\ge C$, $\epsilon\le\delta\le u\le1$ and $G_u(t)\ge\frac14m_j$. Then $m_j\,Y_{\Theta u}(t)\le C\,(\mathfrak D(t)+\delta)$.
+\end{lemma}
+\begin{proof}
+For $i\ge2$ let $n_i$ be the mass of $f(t)$ in the shell $W_i=\{2^iu\le|w|<2^{i+1}u\}$, $a_i=(2^iu)^{-a}$ and for $i\ge3$ let $\mathcal S_i=\{(v,w,\sigma):|v|\le u,\ w\in W_i\}$. Let $\mathcal A_i$ and $\mathcal B_i$ be the integrals of $A_\epsilon(|v-w|)\mathsf X$ and of $A_\epsilon(|v-w|)\mathsf X'$ over $\mathcal S_i$. Then $\mathcal A_i\ge c\,a_i\,G_u\,n_i$. We exchange the velocities before and after the collision: $\mathcal B_i$ is the integral of $A_\epsilon(|v-w|)\mathsf X$ over the collisions with $|v'|\le u$ and $w'\in W_i$. For these $|v-w|\ge2^{i-1}u$, the larger one of $|v|$ and $|w|$ lies between $2^{i-1}u$ and $2^{i+2}u$, and for given $v,w$ the probability of $|v'|\le u$ is at most $4u^2|v-w|^{-2}\le16\cdot4^{-i}$. So $\mathcal B_i\le C\,4^{-i}a_i\,(n_{i-1}+n_i+n_{i+1})$. The sets $\mathcal S_i$ are disjoint, and by Jensen's inequality (for the homogeneous function $\mathsf h$, as in Section~\ref{sec:finiteD}) $\mathfrak D\ge\frac12\sum_i\mathsf h[\mathcal A_i|\mathcal B_i]$.
+
+Let $2^{i/2}\ge C\,j^3$ with a large $C$. Either $n_i\le2^{-i/2}(n_{i-1}+n_i+n_{i+1})$, or $\mathcal A_i\ge\mathrm e^2\,2^i\,\mathcal B_i$, and then $\mathsf h[\mathcal A_i|\mathcal B_i]\ge c\,i\,a_iG_un_i$. Let $X_I=\sum_{i\ge I}i\,a_in_i$. This is finite. We add the inequalities for $i\ge I$ and get, for $I\ge I_0=C(1+\log j)$,
+\[
+G_uX_I\le C\,\mathfrak D+\tfrac12G_uX_I+C\,2^{-I/3}\,G_uX_{I-1},\qquad\text{so}\quad G_uX_I\le C\,\mathfrak D+C\,2^{-I/3}\,G_uX_{I-1} .
+\]
+Since $X_{I_0}\le Cu^{-a}\le C\delta^{-2}$, we get by induction $G_uX_I\le C\mathfrak D+C\delta^{-2}\prod_{I_0<i\le I}(C2^{-i/3})$. For $I=C\sqrt j$ the last term is less than $\delta$. We choose $C_1$ such that $\Theta\ge2^I$.
+\end{proof}
+
+\subsection{A dense core was there before}
+Let $\theta=\frac a{12}$. In this subsection and the next one we suppose that there is no injection in $(\tau,\tau_\bullet]\subset[0,T']$, and that
+\begin{equation}\label{eq:PL}
+\mathsf H(\tau)\le L,\qquad L\ge1,\qquad K\ge1,\qquad(KL)^4\le\delta^{-\theta}=2^{j\theta},\qquad\delta\ge\epsilon,\qquad j\ge C .
+\end{equation}
+Then $\int_\tau^{\tau_\bullet}\mathfrak D\dd s\le CL$. We call a time $t\in[\tau,\tau_\bullet]$ \emph{ordinary} if $\mathfrak D(t)\le KLj^2$ and $\int_{t-s}^t\mathfrak D\le KLj^2s$ for $0<s\le t-\tau$. By the theorem on the one-sided maximal function (with $\mathfrak D=0$ before $\tau$) the other times have at most the measure $C/(Kj^2)$. Let $s_*=\delta^\theta$ and $U=\Theta^3\delta$.
+\begin{lemma}\label{lem:Pcore}
+Let $t\ge\tau+s_*$ be ordinary with $G_\delta(t)\ge m_j$. Then for all $t'\in I=[t-s_*,t]$
+\[
+G_U(t')\ge\tfrac14m_j,\qquad\int_IY_{U/2}(s)\dd s\le\delta^{\theta/2},\qquad G_{\delta^{1/6}}(t')-G_U(t')\le\delta^{\theta/2}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{The state at the time $t$.} Lemma~\ref{lem:Phits} with $u=\delta$ gives $Y_{\Theta\delta}(t)\le CKLj^5$. So for $x\ge\Theta\delta$ the mass of $f(t)$ in $\{x\le|v|\le2x\}$ is at most $CKLj^5x^a$. Hence
+\begin{equation}\label{eq:Penergy}
+\int_{\{|v|\le U\}}|v|^2f(t)\dd v\le m\,\Theta^2\delta^2+CKLj^5\,U^{2+a}\le\Theta^{-3}U^2 .
+\end{equation}
+
+\emph{Backwards.} Let $t_1\in I$ be such that $G_{U/(2\Theta)}\ge\frac14m_j$ on $[t_1,t]$. For $s\in[t_1,t]$ Lemma~\ref{lem:Phits} with $u=\frac U{2\Theta}$ gives $m_jY_{U/2}(s)\le C(\mathfrak D(s)+\delta)$, and since $t$ is ordinary,
+\begin{equation}\label{eq:Pfewhits}
+\int_{t_1}^tY_{U/2}\dd s\le Cj^3\,(KLj^2s_*+\delta)\le\delta^{\frac23\theta}.
+\end{equation}
+A collision in which all four speeds are at most $U$ changes neither the mass nor the energy of the gas in $\{|v|\le U\}$. In every other collision one of the two particles has a speed of at least $\frac U{\sqrt2}$ before. By Lemma~\ref{lem:Mmean} (for $A(r)=r^{-a}$ it holds for all $w$ with the bound $C|w|^{-a}$, by scaling) the number of these collisions in $[t_1,t]$ is at most $Cm\int_{t_1}^tY_{U/2}\le C\delta^{\frac23\theta}$. So for $t'\in[t_1,t]$ we have $G_U(t')\ge m_j-C\delta^{\frac23\theta}$, and the energy in $\{|v|\le U\}$ at the time $t'$ is at most $(\Theta^{-3}+C\delta^{\frac23\theta})\,U^2\le2\,\Theta^{-3}U^2$. So the mass in $\{\frac U{4\Theta}\le|v|\le U\}$ is at most $32\,\Theta^{-1}\le\frac14m_j$, and
+\[
+G_{U/(4\Theta)}(t')\ge\tfrac12m_j .
+\]
+\emph{This is better than what we supposed.} Since $G_{U/(4\Theta)}$ is continuous in $t'$, we may take $t_1=t-s_*$. This proves the first two claims. The mass in $\{U<|v|\le\delta^{1/6}\}$ is at most $CKLj^5\delta^{a/6}$ at the time $t$, and a collision can change it only if one of the two particles has a speed of at least $\frac U{\sqrt2}$ before. So at the time $t'$ it is at most $CKLj^5\delta^{a/6}+C\delta^{\frac23\theta}\le\delta^{\theta/2}$, since $\frac a6=2\theta$ and $KL\le\delta^{-\theta/4}$.
+\end{proof}
+\emph{The reason in words:} if the core had been larger a short time ago, it would have lost energy. This needs collisions in which one of the two particles has at least the speed $\frac U{\sqrt2}$. By Lemma~\ref{lem:Phits} many such collisions would cost too much entropy, as long as the core is there.
+
+\subsection{A dense core is dissolved}
+\begin{lemma}\label{lem:Pgrowth}
+If $j\ge C$, then $G_\delta(t)<m_j$ for all ordinary $t\ge\tau+s_*$.
+\end{lemma}
+\begin{proof}
+Suppose that $G_\delta(t)\ge m_j$, and let $I$ and $U$ be as in Lemma~\ref{lem:Pcore}. Let $\varrho=\delta^{1/6}$, $s_2=\varrho^2$, $s_1=\Theta^2U^2$, and
+\[
+\psi(e)=\frac e{s_1}\ (e\le s_1),\qquad\psi(e)=2\Bigl(\frac e{s_1}\Bigr)^{1/2}-1\ (s_1\le e\le s_2),\qquad\psi(e)=0\ (e>s_2).
+\]
+On $[0,s_2]$ $\psi$ is concave and does not decrease. We write $\psi(v)=\psi(|v|^2)$, and $z(t')=\int\psi f(t')\dd v$. Since $A_\epsilon$ is bounded, the balance holds for the bounded function $\psi$, although it is not continuous. For a pair $v,w$ with $|v|\le|w|$ let $e_v=|v|^2$, $e=|w|^2$, $S=e_v+e$, and let $\Delta\le S$ be as in Lemma~\ref{lem:Pmoment}. (The pairs with $\Delta=0$ are a null set.) Let
+\[
+\mathsf Z(v,w)=\int\bigl(\psi(v')+\psi(w')\bigr)\dd\sigma-\psi(v)-\psi(w)=\frac2\Delta\int_{(S-\Delta)/2}^{(S+\Delta)/2}\psi(x)\dd x-\psi(e_v)-\psi(e).
+\]
+
+\emph{(1) Small energies.} If $S\le s_1$, then $\mathsf Z(v,w)=0$, because $\psi$ is linear there.
+
+\emph{(2) A particle of the core and another one.} Let $|v|\le U$ and $S>s_1$. Then $e_v\le\Theta^{-2}s_1\le2\Theta^{-2}e$. Since $\Delta\ge e-e_v$, the interval contains $[e_v,e]$. With $\ell(e)=\frac2e\int_0^e\psi\dd x-\psi(e)$ we get
+\[
+\mathsf Z(v,w)\ge\frac2S\int_{e_v}^e\psi\dd x-\psi(e_v)-\psi(e)\ge\ell(e)-C\,\Theta^{-2}\Bigl(1+\frac1e\int_0^e\psi\dd x\Bigr).
+\]
+For $e=ys_1\le s_2$ and $y\ge1$ we have $\ell(e)=\frac23\sqrt y-1+\frac1{3y}$. This is zero for $y=1$, it increases, and for $y\ge4$ it is at least $\frac18\psi(e)$. For $e>s_2$ we have $\ell(e)=\frac2e\int_0^{s_2}\psi\dd x\ge\frac{s_2}e\,\psi(s_2)$. So for large $j$
+\[
+\mathsf Z\ge\tfrac1{16}\,\psi(e)\ \ (4s_1\le e\le s_2),\qquad\mathsf Z\ge\frac{s_2}{2e}\,\psi(s_2)-1\ \ (e>s_2),\qquad\mathsf Z\ge-1\ \ (e<4s_1).
+\]
+
+\emph{(3) Two other particles.} Let $U<|v|\le|w|$ and $S>s_1$. Then $\mathsf Z\ge-2\psi(e)$ for $e\le s_2$ (and this is at least $-6$ for $e<4s_1$), and $\mathsf Z\ge-\psi(v)$ for $e>s_2$.
+
+\emph{The balance.} Let $t'\in I$. All $w$ in (2) and (3) have $|w|^2\ge\frac12s_1$, so that $|w|>U$. In (2) $|v-w|$ is between $\frac12|w|$ and $2|w|$, and larger than $\epsilon$. In (3) we use Lemma~\ref{lem:Mmean}. For $4s_1\le e\le s_2$ the particles $v$ in (3) have $U<|v|\le\varrho=\delta^{1/6}$. Their mass is at most $\delta^{\theta/2}$, much less than $m_j$, so that (2) pays for (3). In the terms with $-1$ and in (3) for $e<4s_1$ the mass of the particles $v$ is at most $m$, and they contribute at least $-CY_{U/2}$. The pairs in (3) with $e>s_2$ contribute at least $-CY_{U/2}z$. Hence for almost all $t'\in I$
+\[
+z'\ge c\,m_j\int_{\{4s_1\le|w|^2\le s_2\}}|w|^{-a}\,\psi f\dd w+c\,m_j\int_{\{|w|^2>s_2\}}|w|^{-a}\,\frac{s_2}{|w|^2}\,\psi(s_2)\,f\dd w-C\,Y_{U/2}\,(1+z).
+\]
+In the first integral $|w|^{-a}\ge\varrho^{-a}$, and $z$ is at most $3m$ plus the integral of $\psi f$ over $\{4s_1\le|w|^2\le s_2\}$. With $\Lambda=c\,m_j\,\varrho^{-a}$ the first term is at least $\Lambda(z-3m)$. By \eqref{eq:Pfast} and since $\psi(s_2)\ge\varrho/(\Theta U)$ the second term is at least $c\,m_j\,\varrho^3/(\Theta U)=c\,m_j\,\Theta^{-4}\,\delta^{-1/2}$, and since $\varrho^{-a}=\delta^{-a/6}$ with $\frac a6<\frac13$, this is larger than $\Lambda(1+3m)$. So
+\[
+(1+z)'\ge(\Lambda-C\,Y_{U/2})\,(1+z)\qquad\text{on }I .
+\]
+By Lemma~\ref{lem:Pcore} $1+z(t)\ge\exp(\Lambda s_*-C)$ with $\Lambda s_*=c\,j^{-3}\,\delta^{-a/6+a/12}=c\,j^{-3}\,\delta^{-a/12}$. But $1+z\le1+2m\,\varrho/(\Theta U)\le C\delta^{-1}$. For large $j$ this is a contradiction.
+\end{proof}
+
+\subsection{The gas forgets how dense it was}
+\begin{proposition}\label{prop:Pforget}
+For $0<h\le1$ there is a number $B(h)$, which depends only on $h$, $a$, $f_0$, $m$ and $T'$, such that for all $\epsilon$ and $\lambda$ and for times in $[0,T']$:
+\begin{itemize}
+\item[(i)] If there is no injection in $(\tau,t]$ and $t\ge\tau+h$, then $\int f(t)\log^+f(t)\dd v\le B(h)$.
+\item[(ii)] If there is no injection in $(\tau,\tau+2h]$, then there is $t_1\in[\tau+h,\tau+2h]$ with $G_{2^{-j}}(t_1)<j^{-3}$ for all $j\ge B(h)$ with $2^{-j}\ge\epsilon$.
+\end{itemize}
+We can take $B(h)=C_4\,(1+\log\frac1h)$ with a constant $C_4$ that depends only on $a$, $f_0$, $m$ and $T'$.
+\end{proposition}
+\begin{proof}
+\emph{One step.} Let $0<h'\le h$, let there be no injection in $(\tau,\tau+h']$, and let $\mathsf H(\tau)\le L$, $L\ge1$. We choose $K=\frac C{h'}$ and an integer $J_1\ge C$ with $J_1\le C(1+\log\frac1{h'}+\log L)$, such that \eqref{eq:PL} holds for $j\ge J_1$ with $2^{-j}\ge\epsilon$, and $2^{-\theta J_1}\le\frac{h'}4$. The times that are not ordinary for one of these $j$ have at most the measure $\sum_{j\ge J_1}\frac C{Kj^2}\le\frac{h'}4$. So by Lemma~\ref{lem:Pgrowth} there is $t_1\in[\tau+\frac{h'}2,\tau+h']$ with $G_{2^{-j}}(t_1)<j^{-3}$ for all $j\ge J_1$ with $2^{-j}\ge\epsilon$. Now we consider the $j\ge J_1$ with $2^{-j}<\epsilon$. If $J_1\le\lfloor\log_2\frac1\epsilon\rfloor$, then for each of them $G_{2^{-j}}(t_1)$ is at most $C(\log\frac1\epsilon)^{-3}$, and also at most $2^{-j}C\epsilon^{-a-1}$, so that their sum is at most $C$. If $J_1>\lfloor\log_2\frac1\epsilon\rfloor$, then the sum over all $j\ge0$ is at most $C\log\frac1\epsilon\le CJ_1$. So by Lemma~\ref{lem:Pmoment}
+\begin{equation}\label{eq:Pstep}
+\mathsf H(t_1)\le C_2\Bigl(1+\log\frac1{h'}+\log L\Bigr).
+\end{equation}
+
+\emph{All steps.} Let $\mathsf H(\tau)=L_0$. There are a number $C_3(h)=C(1+\log\frac1h)$ with $C_2(1+\log\frac{2^i}h+\log(C_3(h)\,\mathrm e^i))\le C_3(h)\,\mathrm e^{i-1}$ for all $i\ge1$, and an integer $N\ge0$ with $L_0\le C_3(h)\,\mathrm e^N$. We may suppose $C_3(h)\ge1$. We use \eqref{eq:Pstep} $N$ times, for $i=N,N-1,\dots,1$, with $h'=2^{-i}h$. Since $\mathsf H$ does not increase, we get $\mathsf H\le C_3(h)\,\mathrm e^{i-1}$ after the step $i$, and at the end $\mathsf H(\tau+h)\le C_3(h)$. \emph{The number of the steps depends on $L_0$, but the result does not.} The integral of $f\log^-f$ is at most $C$, since the energy is bounded. This proves (i). For (ii) we use the first part of the proof once more, for the interval $[\tau+h,\tau+2h]$ and with $L=C_3(h)$.
+\end{proof}
+
+\subsection{The devil's staircase}
+\emph{Proof of Theorem~\ref{thm:power}.} Let $J_0\in\mathcal J_T$ and $\eta\in(0,1]$. We look for a function $J$ as in the theorem with $|J-J_0|\le\eta$. There are $N_1\ge1$ numbers $0<\tau^0_1<\dots<\tau^0_{N_1}<T$ and masses $0<p_{1,i}\le\frac\eta3$ such that $|\sum_{\tau^0_i\le t}p_{1,i}-J_0(t)|\le\frac\eta3$ for all $t$. We replace the mass $p_{1,i}$ at $\tau_i^0$ by a block of small injections near $\tau_i^0$.
+
+\emph{The numbers.} Let $B(h)=C_4(1+\log\frac1h)$ be as in Proposition~\ref{prop:Pforget}, for $m=\int f_0\dd v+J_0(T)+1$. We take an exponent $\beta>1$ that depends only on $a$ and $C_4$, and then a small number $g_1\le\frac12$, less than a tenth of the distances between the numbers $0$, $\tau_i^0$ and $T$, and for $k\ge1$
+\begin{equation}\label{eq:Pnumbers}
+d_k=g_k^\beta,\qquad N_{k+1}=\lceil d_k^{-1}\rceil,\qquad g_{k+1}=\frac{d_k}{4N_{k+1}},\qquad R_{k+1}=\frac1{2a}\log_2\frac1{d_k}.
+\end{equation}
+If $\beta$ is large and $g_1$ is small, then for all $k\ge1$
+\begin{equation}\label{eq:Pranges}
+B(g_k)+2\le R_{k+1}\qquad\text{and}\qquad B(g_{k+1})+2\le C\,R_{k+1}.
+\end{equation}
+
+\emph{The blocks.} Let $n\ge1$ and $0<\epsilon\le\min\{\epsilon_0,2^{-R_{n+1}},2^{-B(d_n/2)-1}\}$. A \emph{block of the level} $n$ with the mass $p$ and the start $\tau$ is the injection of $p\,b_\epsilon$ at the time $\tau$. A block of the level $k<n$ with the mass $p$ and the start $\tau$ consists of $N_{k+1}$ blocks of the level $k+1$ with the mass $p/N_{k+1}$. The first one starts at $\tau$. If one of them ends at $\tau'$, then the next one starts at a time $t_1\in[\tau'+g_{k+1},\tau'+2g_{k+1}]$ as in Proposition~\ref{prop:Pforget}(ii) with $h=g_{k+1}$. So it depends on the solution $f$ up to this time. \emph{This is allowed:} we apply Proposition~\ref{prop:Pforget} to the solution whose source ends at $\tau'$. Its source is a finite sum with at most the mass $J_0(T)+1$, and before the injection at the time $t_1$ it is our solution. A block ends with its last injection. By induction from $k=n$ to $k=1$ a block of the level $k$ is not longer than $N_{k+1}(d_{k+1}+2g_{k+1})\le d_k$. The source $\lambda_n$ consists of $N_1$ blocks of the level $1$ with the masses $p_{1,i}$. The block $i$ starts at a time $t_1\in[\tau_i^0,\tau_i^0+g_1]$ as in Proposition~\ref{prop:Pforget}(ii) with $h=g_1$ and $\tau=\tau_i^0-g_1$. (There was no injection for the time $g_1$ before $\tau^0_i$.) So a block of the level $k$ has at most the mass $p_k$ with $p_1=\frac\eta3$ and $p_{k+1}=p_k/N_{k+1}\le d_k$. \emph{At the start $\tau$ of each block of the level $k$ we have}
+\begin{equation}\label{eq:Pstart}
+G_{2^{-j}}(\tau-)<j^{-3}\qquad\text{for all }j\ge B(g_k)\text{ with }2^{-j}\ge\epsilon .
+\end{equation}
+(For the first part of a larger block this is true, because $B(g_k)$ increases with $k$.)
+
+\emph{During the blocks.} The \emph{period} of a block of the level $k$ goes from its start to the time $d_k$ after its end. So it is not longer than $2d_k$. Since $d_k<g_k$, the only injections in it are the ones of the block itself. The period of a block of the level $k+1$ is contained in the one of the block of the level $k$ to which it belongs. Let $t\le T'$ be in the period of a block of the level $k$ with the start $\tau$. For $x>0$ let $\varphi$ be smooth with $\varphi=1$ on $\{|v|\le x\}$, $\varphi=0$ on $\{|v|\ge2x\}$, $0\le\varphi\le1$ and $|D^2\varphi|\le Cx^{-2}$. The collisions change $\int\varphi f$ at most at the rate $Cx^{-a}$, because $A_\epsilon(z)\min\{1,z^2x^{-2}\}\le x^{-a}$. So by \eqref{eq:Pstart} for $j-1$ and for $B(g_k)+1\le j\le R_{k+1}$
+\begin{equation}\label{eq:Pduring}
+G_{2^{-j}}(t)\le p_k+(j-1)^{-3}+C\,2^{aj}d_k\le p_k+(j-1)^{-3}+C\,d_k^{1/2}.
+\end{equation}
+Now let $t$ be in the period of a block of the level $l\le n$. Then it is in the period of a block of each level $k\le l$. For each $j$ we use \eqref{eq:Pduring} for one of these $k$. For the numbers $j$ with $R_k<j<B(g_k)+1$, $2\le k\le l$, we use $G_{2^{-j}}\le G_{2^{-\lfloor R_k\rfloor}}$ and \eqref{eq:Pduring} for the level $k-1$. By \eqref{eq:Pranges} there are at most $CR_k$ of them. So
+\begin{equation}\label{eq:Puniform}
+\sum_{0\le j\le R_{l+1}}G_{2^{-j}}(t)\le m\,(B(g_1)+2)+C\sum_{j\ge1}j^{-3}+C\sum_{k=1}^lR_{k+1}\bigl(p_k+R_{k+1}^{-3}+d_k^{1/2}\bigr)\le C_* .
+\end{equation}
+\emph{The number $C_*$ depends on $a$, $f_0$, $m$, $T'$, $\eta$, $\beta$ and $g_1$, but not on $l$, $n$ and $\epsilon$.} For, $R_{k+1}\le C\log\frac1{d_k}$, the numbers $d_k$ tend to zero faster than any geometric sequence, and $p_{k+1}\log\frac1{d_{k+1}}\le C\,d_k\log\frac1{d_k}$, since $\log\frac1{d_{k+1}}=\beta\log\frac1{g_{k+1}}\le C\log\frac1{d_k}$.
+
+\emph{After the blocks.} Let $t\le T'$ be a time that is not in the period of a block of the level $n$. We show that
+\begin{equation}\label{eq:Pafter}
+\int f(t)\log^+f(t)\dd v\le C_*',
+\end{equation}
+\emph{where $C'_*$ does not depend on $t$, $n$ and $\epsilon$ either.} Before the first injection this is true, because $\mathsf H$ does not increase. If $t$ is not in the period of a block of the level $1$, then there was no injection for the time $d_1$, and we use Proposition~\ref{prop:Pforget}(i). Else let $l<n$ be the largest number for which $t$ is in the period of a block of the level $l$. Let $t-s$ be the time of the last injection. Then $s>d_{l+1}$, and $[t-s,t]$ is contained in the same period of the level $l$. By Proposition~\ref{prop:Pforget}(ii) with $h=\frac s2$ there is $t_1\in[t-\frac s2,t]$ with $G_{2^{-j}}(t_1)<j^{-3}$ for all $j\ge B(\frac s2)$ with $2^{-j}\ge\epsilon$. Since $\log\frac1{d_{l+1}}\le C\log\frac1{d_l}$, we have $B(\frac s2)\le C\,R_{l+1}$. The sum of $G_{2^{-j}}(t_1)$ over $j\le R_{l+1}$ is at most $C_*$ by \eqref{eq:Puniform}. The numbers $j$ between $R_{l+1}$ and $B(\frac s2)$ contribute at most $C\,R_{l+1}\,G_{2^{-\lfloor R_{l+1}\rfloor}}(t_1)\le C$ by \eqref{eq:Pduring} (this $C$ may depend on $\eta$, $\beta$ and $g_1$ too). Since $s>d_{l+1}\ge d_n$ and $\epsilon\le2^{-B(d_n/2)-1}$, we have $B(\frac s2)\le\lfloor\log_2\frac1\epsilon\rfloor$. So the numbers $j$ with $2^{-j}<\epsilon$ contribute at most $C$, as in the first case in the proof of Proposition~\ref{prop:Pforget}. So by Lemma~\ref{lem:Pmoment} $\mathsf H(t_1)$ is bounded, and $\mathsf H(t)\le\mathsf H(t_1)$.
+
+\emph{The limit.} For $n=1,2,\dots$ let $\epsilon_n\to0$ with $\epsilon_n\le\min\{\epsilon_0,2^{-R_{n+1}},2^{-B(d_n/2)-1}\}$, let $f_n$ be the solution with the source $\lambda_n$, and $J_n(t)=\lambda_n([0,t])$. An interval that is shorter than $g_k$ meets at most one block of the level $k\le n$, and so $J_n$ increases in it at most by $p_k$. Hence for a subsequence $J_n$ converges uniformly to a continuous function $J$, and $J\in\mathcal J_T$, because all blocks end before $T$. We have $|J-J_0|\le\eta$, because at each time $J_n$ differs from the step function $\sum_{\tau_i^0\le t}p_{1,i}$ at most by the mass of one block of the level $1$. As in the proof of Proposition~\ref{prop:Mexist}, for a further subsequence the measures $f_n(t)\dd v$ converge weakly for all $t\in[0,T+1]$ to radial measures $\mu_t$, which are weakly continuous in $t$, satisfy \eqref{eq:Mweak} with this $J$ and have the energy of $f_0$. (Here the kernels $K_\varphi$ for $A_\epsilon$ converge uniformly to the one for $A$, because $A_\epsilon=A$ on $[\epsilon,\infty)$ and $A_\epsilon\le A$, and the energy of the source tends to zero. For each $\varphi$ the functions $\int\varphi f_n(t)\dd v-J_n(t)\int\varphi b_{\epsilon_n}\dd v$ are Lipschitz continuous in $t$, uniformly in $n$, and $J_n\to J$ uniformly.)
+
+\emph{$J$ increases only on a Cantor set of measure zero.} For $k\le n$ the source $\lambda_n$ has $P_k$ blocks of the level $k$, where $P_1=N_1$ and $P_{k+1}=P_kN_{k+1}$ do not depend on $n$. They lie in disjoint closed intervals that are not longer than $d_k$. For a further subsequence these intervals converge for each $k$. Let $E_k$ be the union of the $P_k$ limits. Then $E_{k+1}\subset E_k$, and each interval of $E_k$ contains $N_{k+1}\ge2$ intervals of $E_{k+1}$, with distances of at least $g_{k+1}$. Since $N_{k+1}d_{k+1}\le N_{k+1}g_{k+1}=\frac14d_k$, the measure of $E_k$ is at most $P_kd_k\le4^{1-k}N_1d_1$. So $E=\bigcap_kE_k$ is a Cantor set of measure zero. A closed interval that does not meet $E$ does not meet $E_k$ for some $k$. Then $J_n$ is constant on it for large $n$, and so is $J$.
+
+\emph{No atoms.} Let $t\in[0,T+1]$. We show that
+\begin{equation}\label{eq:Plogmoment}
+\int\log^+\frac1{|v|}\dd\mu_t\le C''_*
+\end{equation}
+with a number $C_*''$ that does not depend on $t$. If for infinitely many $n$ the time $t$ is not in the period of a block of the level $n$ of $\lambda_n$, then \eqref{eq:Pafter} holds for these $n$. So $\mu_t$ has a density with the same bound, and \eqref{eq:Plogmoment} follows, because $xy\le x\log^+x+\mathrm e^y$ for $x,y\ge0$, and $\frac1{|v|}$ is integrable over $\{|v|\le1\}$. Else \eqref{eq:Puniform} holds for all large $n$ with $l=n$, and so $\sum_{j\ge0}\mu_t(\{|v|<2^{-j}\})\le C_*$. This gives \eqref{eq:Plogmoment} too. \emph{In particular $\mu_t(\{0\})=0$ for all $t$.} Now Lemma~\ref{lem:Mdensity} shows that $\mu_t=f(t)\dd v$ and that $f$ is a renormalized solution on $[0,T+1]$ with the initial state $f_0$ and the mass $\int f_0\dd v+J(t)$.
+
+\emph{The entropy.} For almost every $v$ we have $f(t)\le f_0+\int_0^tQ^+(f,f)\dd s$. The proof of Lemma~\ref{lem:Pmoment} works for $f$ (with $A$ in place of $A_\epsilon$, and without $b_\epsilon$), and with \eqref{eq:Plogmoment} it gives a bound for $\int f(t)\log^+f(t)\dd v$ that does not depend on $t\in[0,T+1]$. The integral of $f\log^-f$ is bounded, because the energy is.
+
+\emph{Later times.} After the time $T$ there is no source. So for $t\ge T+1$ the entropy $\mathsf H$ of $f_n(t)$ is at most the one at the time $T+1$, which is bounded by Proposition~\ref{prop:Pforget}, and the integral of $f_n\log^-f_n$ is bounded by a number that depends only on the energy. We use the compactness on $[0,N]$ for each $N\in\mathbb N$ (only the uniform integrability of $|v|^2f_n$ depends on $N$), and take a diagonal sequence. So all claims hold for $t\ge T+1$ too.\qed
+
+\begin{corollary}[An atom at rest is dissolved at once]\label{cor:Patom}
+Let $A(r)=r^{-a}$, $0<a<2$, let $f_0$ be as in Theorem~\ref{thm:power}, and let $M>0$. There is a function $f\in C((0,\infty);L^1(\R^3))$ that satisfies the renormalized equation for $t>0$, has the constant mass $\int f_0\dd v+M$, the energy of $f_0$ and a finite entropy at each time $t>0$, and for which the measures $f(t)\dd v$ converge weakly to $f_0\dd v+M\delta_0$ for $t\to0$.
+\end{corollary}
+\begin{proof}
+We take the approximate solutions with the initial state $f_0\,\mathbf 1_{\{|v|\ge\epsilon\}}+M\,b_\epsilon$ and without a source. Lemma~\ref{lem:Pmoment} and Proposition~\ref{prop:Pforget} hold for them with the same proofs, where $m$ is now a bound for $\int f_0\dd v+M$. By Proposition~\ref{prop:Pforget}(i) the integral of $f\log^+f$ at the time $t\in(0,1]$ is at most $B(t)$, uniformly in $\epsilon$, and after that the entropy does not increase. As above, a subsequence converges weakly for all $t$ to measures $\mu_t$ with $\mu_0=f_0\dd v+M\delta_0$, which are weakly continuous in $t$ and have no atom for $t>0$. The proof of Lemma~\ref{lem:Mdensity} gives the claim on each interval $[s,T]$ with $s>0$.
+\end{proof}
+\begin{remark}\label{rem:Pneeded}
+Let $f$ be a solution as in Theorem~\ref{thm:power} with $J\ne0$. Since its mass is not constant, the number of its collisions in $[0,T]$ is infinite. About the entropy of $f$ at the times at which $J$ increases we show only that it is bounded. By Corollary~\ref{cor:Hfails} the inequality for the entropy is false for some initial states. We have not shown that the entropy production is infinite.
+\end{remark}
+
+\part{Finitely many collisions: Boltzmann's H-theorem with equality}\label{part:finite}
+
+\section{What the identity says about uniqueness and about steady solutions}\label{sec:consequences}
+In this part we prove the theorems of Section~\ref{sec:fstatements}. The proofs use nothing from Part~\ref{part:matter}, and several letters have a new meaning. The kernel is now $\mathsf B$, see \eqref{eq:kernel}, and $A$, $a$ and $J$ are no longer a kernel, its exponent and the added mass. In Section~\ref{sec:lemma} $A\ge a$ and $A'\ge a'$ are the values of the density before and after a collision. By the entropy of the gas we mean in this part, as in physics, the number $-\iint f\log f\dd v\dd x$, which does not decrease for classical solutions.
+
+\subsection{The entropy does not choose}\label{sec:choice}
+Can the H-theorem tell which solution is the right one? For renormalized solutions uniqueness fails, already for hard spheres. \emph{Without a position} Wennberg \cite{We} and Lu and Wennberg \cite{LW} found solutions whose energy increases, beside the solution with a constant energy and the same initial state. For these solutions the identity is due to Lu \cite{Lu}, if the entropy is finite at the beginning. \emph{With a position} the preprint \cite{OA} gave an initial state with two solutions, in a periodic box with three space variables. These two satisfy the inequality for the energy. The two solutions in \cite{OA2} satisfy the local conservation laws too, for all times. By \cite[Theorem 1.2]{OA2} their initial state is admissible, and their gain and loss terms are integrable over bounded intervals of times. In \cite{Q} we show that there is a dense set of admissible initial states with a continuum of different solutions, in $\R^3$ and in $\T^d$, $d=1,2,3$. On an interval $[0,T]$ with $T>0$, on which they already differ, their collision terms are integrable, and their energy is constant.
+
+\emph{So by Theorem~\ref{thm:entropy} the solutions in \textup{\cite{OA2}} satisfy \eqref{eq:identity} for all times, and the ones in \textup{\cite{Q}} up to the time $T$.} (In \cite{OA2} the collisions are written with the kernel $|(v-w)\cdot\omega|$ and the surface measure $\dd\omega$ on the sphere of the unit vectors $\omega$. This is \eqref{eq:kernel} with $\gamma=1$ and $b=2\pi$. The equation is renormalized there with a Maxwellian as a weight, but since the gain and the loss are integrable, this is \eqref{eq:B} in the sense of distributions too.) The H-theorem, even as an equality, excludes none of these solutions on these intervals of time. For the solutions in \cite{Q} with one space variable this is proved there, for all times. (We do not discuss criteria that compare the solutions with each other, for example the largest entropy at a given time.)
+
+\emph{In the other direction,} a solution as in Theorem~\ref{thm:entropy}, but without the hypothesis on the collisions, for which the identity fails, must have infinitely many collisions in a bounded time. For $-2<\gamma<0$ the solutions of Theorem~\ref{thm:power} in Corollary~\ref{cor:Hfails} are of this kind.
+
+\subsection{The conjecture on steady solutions}
+Gismondi, Golding and Novack \cite[Section 1.2]{GGN} conjectured that there are nonnegative, steady, renormalized solutions of the equations of Landau and Boltzmann with finite mass, momentum, energy and entropy that are not Maxwellians. They do not name a domain or a kernel. If one supposes the inequality for the entropy, and the entropy is finite, then the entropy production of a steady solution is zero, and it is well known that in a periodic box only zero and Maxwellians are left, see \cite{De}. But the conjecture does not mention this inequality. So one has to ask whether a steady solution can hide a sink of entropy, for example at a point where the density is infinite.
+
+\emph{Theorems~\ref{thm:steady} and~\ref{thm:onevariable} say where an example $f\ne0$ for hard spheres in a periodic box cannot be found:} not among the solutions with one space variable, and not among the ones with a finite number of collisions in a unit of time. With two or three space variables and infinitely many collisions the question is open, and we say nothing about Landau's equation. \emph{There is a reason why one space variable is different.} In one space variable the integral of the density along the way of a particle through an interval (over the position, not over the time) is the mass of the gas there. In two and three variables this integral can be infinite although the mass is finite (Remark~\ref{rem:critical}). In \cite{Q} we have Theorem~\ref{thm:onevariable} for solutions with a finite entropy, with a longer proof. The bound for the number of the collisions was proved there already without this hypothesis.
+
+\section{The entropy}\label{sec:lemma}
+\subsection{Setting}\label{sec:setting}
+We write $v\cdot\nabla_x=\sum_{i\le d}v_i\partial_{x_i}$, also for $d<3$. By $C$ we denote constants that may change from line to line. They depend only on the kernel and, in this subsection, on the fixed functions $\Phi$, $\psi$, $\chi$ and $\psi_1$, and never on the parameters that tend to a limit. (The collisions with $v=w$ have the measure zero, and we leave them out.) Let
+\[
+\dd\mu=\mathsf B\dd\sigma\dd w\dd v ,
+\]
+a measure on the set of all collisions $(v,w,\sigma)$. The exchange of the velocities before and after a collision exchanges $k$ and $\sigma$ and does not change $|v-w|$ and $\mathsf B$. So it preserves $\mu$. The exchange of the two particles, where $k$ and $\sigma$ change their signs, preserves $\mu$ too. Hence, if $\int\mathsf X\dd\mu$ is finite at a point $(t,x)$, then there for every bounded function $\psi(v)$
+\begin{equation}\label{eq:weak}
+\int Q(f,f)\,\psi\dd v=\frac12\int\mathsf X\,(\psi'+\psi'_*-\psi-\psi_*)\dd\mu .
+\end{equation}
+In particular the gain term and the loss term have the same integral over $v$. For a function $f\ge0$ of $v$ let
+\[
+\mathfrak D(f)=\frac14\int(\mathsf X'-\mathsf X)\log\frac{\mathsf X'}{\mathsf X}\dd\mu\in[0,\infty]
+\]
+be the entropy production at one point, with the integrand as in \eqref{eq:D}. The integral of $\mathfrak D(f)$ over $I\times\Omega$ is $\mathsf D_f(I)$.
+
+\emph{Which functions we test.} Let $f$ be a renormalized solution on $[0,T]$ with a bounded energy, $\sup_{t\le T}\iint|v|^2f(t)\dd v\dd x<\infty$, and with $\mathsf N_f([0,T])<\infty$. In this subsection we suppose nothing else.
+\begin{lemma}\label{lem:test}
+Let $\Phi\in C^1([0,\infty))$ with $\Phi(0)=0$ and a bounded derivative, and let $\psi(x)$ be a bounded smooth function with a bounded gradient. Then for $0\le s\le t\le T$
+\[
+\iint\psi\,\Phi(f(t))\dd v\dd x-\iint\psi\,\Phi(f(s))\dd v\dd x=\int_s^t\!\iint\bigl(\Phi(f)\,v\cdot\nabla_x\psi+\psi\,\Phi'(f)\,Q(f,f)\bigr)\dd v\dd x\dd\tau .
+\]
+\end{lemma}
+\begin{proof}
+Let $\chi$ be a smooth function with $\chi=1$ on $[0,1]$ and $\chi=0$ on $[2,\infty)$. The function $\Phi_j(a)=\int_0^a\Phi'(r)\,\chi(r/j)\dd r$ is allowed in \eqref{eq:mren}. We test the equation for $\Phi_j(f)$ with functions of $t$ times $\psi(x)\,\chi(|v|/R)$, and for $\Omega=\R^3$ also times $\chi(|x|/R)$. Since $|\Phi_j(f)|\le Cf$, and since $f$, $|v|f$ and the collision terms are integrable over $[0,T]\times\Omega\times\R^3$, we may let $R\to\infty$ and $j\to\infty$. The functions $\Phi_j(f)$ and $\Phi(f)$ are continuous in $t$ with values in $L^1$, and so we get the claim for all $s$ and $t$.
+\end{proof}
+With $\Phi(a)=a$ and $\psi=1$ we see that \emph{the mass is constant.} For $\Omega=\R^3$ let $\psi_R(x)=R^2\,\psi_1(|x|/R)$, where $\psi_1$ is smooth and not decreasing, $\psi_1(a)=a^2$ for $a\le1$, $\psi_1$ is constant for $a\ge2$, and $|\psi_1'|\le C\psi_1^{1/2}$. So $\psi_R(x)\le C|x|^2$ for all $R$. Since $\psi_R$ does not depend on $v$, the collisions do not contribute, and the integral $y_R(t)$ of $\psi_R\,f(t)$ satisfies $y_R'\le C\iint|v|\,\psi_R^{1/2}f\le C\,(\sup_t\iint|v|^2f)^{1/2}\,y_R^{1/2}$. We let $R\to\infty$: \emph{if the integral of $|x|^2f(0)$ is finite, then the one of $|x|^2f(t)$ is bounded on $[0,T]$.}
+
+\subsection{Good pairs}\label{sec:good}
+In a collision the point $v'$ lies on the sphere that has the segment from $v$ to $w$ as a diameter, and $w'$ is the opposite point. So by the theorem of Thales
+\[
+|v'-v|^2+|v'-w|^2=|v-w|^2,\qquad|w'-v|=|v'-w|,\qquad|w'-w|=|v'-v| .
+\]
+We call a pair of a velocity $p\in\{v,w\}$ before the collision and a velocity $u'\in\{v',w'\}$ after it \emph{good} if $|p-u'|\ge2^{-1/2}|v-w|$. \emph{So in each collision both pairs $(v,v')$ and $(w,w')$ are good, or both pairs $(v,w')$ and $(w,v')$ are good.} For a good pair the velocity $u'$ depends in a nondegenerate way on the velocity of the partner of $p$, if $p$ and $\sigma$ are fixed. This gives the following bound.
+\begin{lemma}\label{lem:good}
+Let $\bar b=\int b(k\cdot\sigma)\dd\sigma=\frac12\int_{-1}^1b(s)\dd s$. For all measurable $g,h\ge0$ on $\R^3$ and for each choice of $p$ and $u'$
+\[
+\int_{\{(p,u')\textup{ is good}\}}g(p)\,h(u')\dd\mu\le C_\gamma\,\bar b\iint|v-w|^\gamma\,g(v)\,h(w)\dd w\dd v ,
+\]
+where $C_\gamma$ depends only on $\gamma$.
+\end{lemma}
+\begin{proof}
+If we exchange $v$ and $w$ or replace $\sigma$ by $-\sigma$, then we only have to replace $b(s)$ by $b(-s)$. So let $p=v$ and $u'=v'$. For fixed $v$ let $n=w-v$, and let $2\phi\in[0,\pi]$ be the angle between $n$ and $\sigma$. Then $\phi$ is the angle between $v'-v=\frac12(n+|n|\sigma)$ and $\sigma$ (if $v'\ne v$), so that $k\cdot\sigma=-\cos2\phi$ and $|v'-v|=|n|\cos\phi$, and the pair is good for $\phi\le\frac\pi4$. For fixed $\sigma$ the map $n\mapsto v'$ is injective on this set, because for $z=v'-v$ we have $|n|=\frac{|z|^2}{z\cdot\sigma}$ and $n=2z-|n|\sigma$. It has the Jacobian $\frac18(1+\cos2\phi)=\frac14\cos^2\phi\ge\frac18$. Moreover $|v-w|^\gamma\le2^{|\gamma|/2}\,|v-v'|^\gamma$. So for fixed $v$ we may integrate over $u=v'$ in place of $w$, and then over $\sigma$, whose angle $\phi$ to the direction of $u-v$ has the density $\frac12\sin\phi$. We get
+\begin{equation}\label{eq:halfangle}
+\int\!\!\int_{\{\phi\le\pi/4\}}|v-w|^\gamma\,b(k\cdot\sigma)\,h(v')\dd\sigma\dd w\le8\cdot2^{|\gamma|/2}\int|v-u|^\gamma\,h(u)\dd u\int_0^{\pi/4}b(-\cos2\phi)\,\tfrac12\sin\phi\dd\phi .
+\end{equation}
+For $\phi\le\frac\pi4$ we have $\sin\phi\le\sin2\phi$. So the last integral is at most $\frac14\int_{-1}^0b(s)\dd s\le\frac12\bar b$. We multiply by $g(v)$ and integrate over $v$.
+\end{proof}
+
+\subsection{Quotients}\label{sec:quotients}
+Let $Z$ be a measure space (for us $\Omega$ or $[s,t]\times\Omega$), and let $f\ge0$ be a measurable function on $Z\times\R^3$ with
+\[
+\mathsf N=\int_Z\int\mathsf X\dd\mu<\infty .
+\]
+In Sections~\ref{sec:quotients} and~\ref{sec:cutoff} all integrals over $\mu$ are also integrals over $Z$, and we do not write this. For a collision let $A\ge a$ be the two numbers $f$ and $f_*$, and $A'\ge a'$ the two numbers $f'$ and $f'_*$. So $\mathsf X=Aa$ and $\mathsf X'=A'a'$.
+\begin{lemma}\label{lem:quotients}
+There is a constant $C$ that depends only on $\gamma$ with
+\[
+\int_{\{\mathsf X>0\}}\mathsf X\,\Bigl(\frac{A'}A+\frac{a'}a\Bigr)\dd\mu\le\int(aA'+Aa')\dd\mu\le C\,\mathsf N .
+\]
+\end{lemma}
+\begin{proof}
+Since $\mathsf X=Aa$, the integrands of the first two integrals are equal where $\mathsf X>0$. The sums $f(v)f(v')+f(w)f(w')$ and $f(v)f(w')+f(w)f(v')$ are the two numbers $AA'+aa'$ and $aA'+Aa'$ in some order, and
+\[
+(AA'+aa')-(aA'+Aa')=(A-a)(A'-a')\ge0 .
+\]
+\emph{So $aA'+Aa'$ is at most each of the two sums, and at least one of them consists of two good pairs.} Hence the second integral is at most the sum of the integrals of $f(p)\,f(u')$ over the collisions for which $(p,u')$ is good, for the four choices of $p$ and $u'$. Now the claim follows from Lemma~\ref{lem:good}, because $\mathsf N=\bar b\int_Z\iint|v-w|^\gamma ff_*\dd w\dd v$.
+\end{proof}
+\emph{The lemma compares only values of $f$ at velocities that belong to the same collision. It says nothing about the size of $f$ itself, and we do not need this.}
+
+\subsection{The logarithm, cut off from both sides}\label{sec:cutoff}
+For $0<\lambda\le1\le K$ let $\mathsf T(s)=\max\{\min\{s,K\},\lambda\}$. This function does not decrease, and
+\begin{equation}\label{eq:truncquotient}
+\frac{\mathsf T(s)}{\mathsf T(r)}\le\max\Bigl\{1,\frac sr\Bigr\}\qquad(r>0,\ s\ge0).
+\end{equation}
+\begin{proposition}\label{prop:limit}
+For $\lambda\to0$ and $K\to\infty$
+\[
+-\int_Z\int Q(f,f)\,\log\mathsf T(f)\dd v\ \longrightarrow\ \int_Z\mathfrak D(f)\in[0,\infty] .
+\]
+\end{proposition}
+\begin{proof}
+Let $Y=\mathsf T(f)\,\mathsf T(f_*)=\mathsf T(A)\,\mathsf T(a)$ and $Y'=\mathsf T(f')\,\mathsf T(f'_*)=\mathsf T(A')\,\mathsf T(a')$. By \eqref{eq:weak} the left side is
+\begin{equation}\label{eq:twoparts}
+\frac12\int\mathsf X\,\log^+\frac Y{Y'}\dd\mu-\frac12\int\mathsf X\,\log^+\frac{Y'}Y\dd\mu .
+\end{equation}
+Where $\mathsf X>0$, we have $Y\to\mathsf X$ and $Y'\to\mathsf X'$. Integrands with the factor $\mathsf X$ are zero where $\mathsf X=0$, and in the same way for $\mathsf X'$. As usual $\log^+0=0$.
+
+\emph{The second integral.} By \eqref{eq:truncquotient} $\log^+\frac{Y'}Y\le\log^+\frac{A'}A+\log^+\frac{a'}a\le\frac{A'}A+\frac{a'}a$ where $\mathsf X>0$. This does not depend on $\lambda$ and $K$, and by Lemma~\ref{lem:quotients} it gives a majorant. So the second integral converges to $\mathsf I_2=\int\mathsf X\log^+\frac{\mathsf X'}{\mathsf X}\dd\mu<\infty$.
+
+\emph{The first integral.} Let $\mathsf I_1=\int\mathsf X\log^+\frac{\mathsf X}{\mathsf X'}\dd\mu$, with the integrand $+\infty$ where $\mathsf X>0=\mathsf X'$. By Fatou's lemma the lower limit of the first integral is at least $\mathsf I_1$. So it converges to $\mathsf I_1$ if $\mathsf I_1=\infty$. Let $\mathsf I_1<\infty$. Then $\mathsf X'>0$ almost everywhere on $\{\mathsf X>0\}$. There \eqref{eq:truncquotient} and the formula $\log^+s=\log s+\log^+\frac1s$ give
+\[
+\log^+\frac Y{Y'}\le\log^+\frac A{A'}+\log^+\frac a{a'}=\log\frac{\mathsf X}{\mathsf X'}+\log^+\frac{A'}A+\log^+\frac{a'}a\le\log^+\frac{\mathsf X}{\mathsf X'}+\frac{A'}A+\frac{a'}a .
+\]
+The product of the right side with $\mathsf X$ does not depend on $\lambda$ and $K$, and it is integrable by Lemma~\ref{lem:quotients}, and since $\mathsf I_1<\infty$. Hence the first integral converges to $\mathsf I_1$ in this case too.
+
+\emph{The limit.} So the limit is $\frac12(\mathsf I_1-\mathsf I_2)$. If we exchange the velocities before and after the collision, we get $\mathsf I_2=\int\mathsf X'\log^+\frac{\mathsf X}{\mathsf X'}\dd\mu$. Since $\mathsf I_2$ is finite, the limit is $\frac12\int(\mathsf X-\mathsf X')\log^+\frac{\mathsf X}{\mathsf X'}\dd\mu$. The integrand is nonnegative, and by the same exchange this is $\frac14\int(\mathsf X-\mathsf X')\log\frac{\mathsf X}{\mathsf X'}\dd\mu=\int_Z\mathfrak D(f)$.
+\end{proof}
+\emph{A direct calculation with $\log f$, in which the gain and the loss are integrated separately, would need that $Q^\pm(f,f)\log f$ is integrable, and this we do not know. For the proposition only the quotients of Lemma~\ref{lem:quotients} are needed.}
+
+\subsection{Proof of Theorem~\ref{thm:entropy}}\label{sec:entropyproof}
+The mass is constant, see Section~\ref{sec:setting}. Let $\Phi(r)=\int_0^r\log\mathsf T(\tau)\dd\tau$. By Lemma~\ref{lem:test} with $\psi=1$ and Proposition~\ref{prop:limit}, for $0\le s\le t\le T$,
+\begin{equation}\label{eq:balance}
+\iint\Phi(f(s))\dd v\dd x-\iint\Phi(f(t))\dd v\dd x\ \longrightarrow\ \mathsf D_f([s,t])\in[0,\infty]\qquad(\lambda\to0,\ K\to\infty).
+\end{equation}
+We have $\Phi(r)\to r\log r-r$, and for all $\lambda$ and $K$
+\begin{equation}\label{eq:Phi}
+|\Phi(r)|\le r\,(1+|\log r|),\qquad\Phi(r)\ge-r-r\log^-r .
+\end{equation}
+The integral of $f(t)\log^-f(t)$ is finite for every $t$, because $r\log^-r\le ry+Ce^{-y/2}$ for all $r,y\ge0$. (Consider $r\ge e^{-y}$ and $r<e^{-y}$ separately.) We take $y=|v|^2$ for $\Omega=\T^d$ and $y=|x|^2+|v|^2$ for $\Omega=\R^3$, with the bound for the integral of $|x|^2f(t)$ in Section~\ref{sec:setting}.
+
+So $\mathsf H(t)=\iint f(t)\log f(t)\dd v\dd x\in(-\infty,\infty]$ is defined. Let $m$ be the mass, which is constant. Then
+\begin{equation}\label{eq:onetime}
+\iint\Phi(f(t))\dd v\dd x\ \longrightarrow\ \mathsf H(t)-m\in(-\infty,\infty]\qquad\text{for every }t\in[0,T].
+\end{equation}
+For, by \eqref{eq:Phi} we can use dominated convergence if $\mathsf H(t)<\infty$, and Fatou's lemma if $\mathsf H(t)=\infty$.
+
+Let $0\le s\le t\le T$. If $\mathsf H(s)=\mathsf H(t)=\infty$, then \eqref{eq:identity} is true, because $\mathsf D_f([s,t])\ge0$. Otherwise the left side of \eqref{eq:balance} tends to $\mathsf H(s)-\mathsf H(t)$ by \eqref{eq:onetime}, where one of the two numbers may be infinite. So $\mathsf H(s)-\mathsf H(t)=\mathsf D_f([s,t])\in[0,\infty]$, and this is \eqref{eq:identity}. In particular $\mathsf H(t)\le\mathsf H(0)$. If $f(0)$ is admissible, then $\mathsf H(0)<\infty$, and so $\mathsf H(t)$ is finite for every $t$, $f(t)$ is admissible, and $\mathsf D_f([0,T])=\mathsf H(0)-\mathsf H(T)<\infty$. \emph{We have not supposed this.}\qed
+
+\begin{remark}[Forces]\label{rem:forces}
+Theorem~\ref{thm:entropy} is also true for a gas under a force $G_1(t,x)+v\times G_2(t,x)$, given or made by the gas itself. In \eqref{eq:mren} we then have the additional term $\operatorname{div}_v\bigl((G_1+v\times G_2)\,\beta(f)\bigr)$ on the left side, for $\beta(0)=0$. Besides the hypotheses of the theorem, among them the bounded energy, we suppose that $|G_1|f$ is integrable over $[0,T]\times\Omega\times\R^3$ and that $|v|\,|G_2|f$ is locally integrable. \emph{The transport enters the proof only in Section~\ref{sec:setting}.} In the proof of Lemma~\ref{lem:test} there is now also the integral of $\Phi_j(f)\,\psi\,(G_1+v\times G_2)\cdot\nabla_v\chi(|v|/R)$, for $\Omega=\R^3$ with the factor $\chi(|x|/R)$. Since $v\times G_2$ is orthogonal to $v$, the integrand is at most $C|G_1|f/R$, and the integral tends to zero for $R\to\infty$. The bound for the integral of $|x|^2f(t)$ is derived with functions of $x$ only, and so it does not change.
+\end{remark}
+
+
+\section{Steady and periodic solutions}\label{sec:steady}
+\emph{Proof of Theorem~\ref{thm:steady}.} A steady solution has every period. Let $\tau>0$ be a period of $f$. Let $\mathsf T$ and $\Phi$ be the functions of Sections~\ref{sec:cutoff} and~\ref{sec:entropyproof}. Since $\Phi$ has a bounded derivative, the integrals of $\Phi(f)$ at the times $0$ and $\tau$ are finite, and they are equal. \emph{Here we do not need a finite entropy.} So by Lemma~\ref{lem:test} the integral of $Q(f,f)\log\mathsf T(f)$ over $[0,\tau]\times\Omega\times\R^3$ is zero for all $\lambda$ and $K$. By Proposition~\ref{prop:limit} the integral of $\mathfrak D(f)$ is zero, and so $f'f'_*=ff_*$ for almost all collisions with $b(k\cdot\sigma)>0$. Hence for almost all $(t,x)$ the function $g=f(t,x,\cdot)$ is zero or a Maxwellian. For $b>0$ this is well known. We give a proof that uses only that $g\ge0$ has a finite mass and a finite energy, and in which $g$ and $b$ may have zeros.
+
+\emph{A function without entropy production is a Maxwellian.} Let $g\ne0$. For almost all $V\in\R^3$ and $q>0$ the function $\varphi(\sigma)=g(V+\frac q2\sigma)\,g(V-\frac q2\sigma)$ on $\Sph$ satisfies $\varphi(k)=\varphi(\sigma)$ for almost all $(k,\sigma)$ with $b(k\cdot\sigma)>0$. The same is true for the bounded function $\psi=\varphi/(1+\varphi)$, and so
+\begin{equation}\label{eq:sphere}
+\int_{\Sph}b(k\cdot\sigma)\,\psi(\sigma)\dd\sigma=\bar b\,\psi(k)\qquad\text{for almost every }k,\qquad\bar b=\frac12\int_{-1}^1b(s)\dd s>0 .
+\end{equation}
+By the formula of Funk and Hecke (first for bounded $b$, and then for all integrable $b$, because the norm of the operator on $L^2(\Sph)$ is at most $\bar b$) the operator on the left multiplies the spherical harmonics of the degree $l$ by $\frac12\int_{-1}^1b(s)P_l(s)\dd s$ with the Legendre polynomial $P_l$. For $l\ge1$ we have $|P_l(s)|<1$ for $|s|<1$, and so the absolute value of this number is less than $\bar b$. Hence $\psi$ has only the component with $l=0$, that is, \emph{$\varphi$ is constant almost everywhere on $\Sph$.} So for the Fourier transform the product $\hat g(\xi)\,\hat g(\eta)$ depends only on $\xi+\eta$ and $|\xi-\eta|$. The function $\hat g$ is twice continuously differentiable, because the energy is finite, and $\hat g(0)>0$. So in a small ball around zero it has a logarithm $P=\log\hat g$ (with the values near $\log\hat g(0)$, and with an imaginary part of at most $1$, so that a sum of two values is determined by the product). For fixed $\xi+\eta$ the sum $P(\xi)+P(\eta)$ depends only on $|\xi-\eta|$, and so $\nabla P(\xi)-\nabla P(\eta)$ is a multiple of $\xi-\eta$. For $\eta\to\xi$ we see that every vector is an eigenvector of $D^2P(\xi)$, that is, $D^2P=c(\xi)\,I$ with a complex number $c(\xi)$. The mixed derivatives are zero, so $P$ is a sum of functions of one coordinate each. Their second derivatives are all equal to $c$, and hence $c$ is constant. So near zero $\hat g(\xi)=\hat g(0)\,\exp(-\mathrm iU\cdot\xi-\frac\vartheta2|\xi|^2)$. If this holds for $|\xi|<r$, then it holds for $|\xi|<\sqrt2\,r$: let $e$ be orthogonal to $\xi$ with $|e|=|\xi|$, then $\hat g(\xi)\,\hat g(0)=\hat g(\frac{\xi+e}2)\,\hat g(\frac{\xi-e}2)$. So it holds everywhere. Here $U$ is the mean velocity and $\vartheta$ the variance of $g/\hat g(0)$ in each direction, which is positive, because $g$ is a function. So $g$ is a Maxwellian.
+
+\emph{No dependence on $t$ and $x$.} Now $Q(f,f)=0$, and so \eqref{eq:mren} says that $\beta=f/(1+f)$ satisfies $\partial_t\beta+v\cdot\nabla_x\beta=0$. Let $\Omega=\R^3$. For almost every $v$ we have $f(t,x,v)=f(0,x-tv,v)$ for all $t=n\tau$, $n\in\mathbb N$, with an integrable function $f(0,\cdot,v)$. For $t=n\tau$ and $n\to\infty$ its integral over $|x|\le R$ tends to zero if $v\ne0$, and since $f$ is periodic in $t$, it is zero. So $f=0$. Let $\Omega=\T^d$. For almost every $v$ we have $\frac m\tau+\sum_{i\le d}v_i\zeta_i\ne0$ for all $(m,\zeta)\in\mathbb Z\times\mathbb Z^d$ except zero. For these $v$ all Fourier coefficients of $\beta(\cdot,\cdot,v)$ except the one for $m=0$, $\zeta=0$ are zero, and so $f(\cdot,\cdot,v)$ is constant. Hence $f$ is zero or one Maxwellian. This proves Theorem~\ref{thm:steady}.\qed
+
+\begin{corollary}\label{cor:density}
+Let $0\le\gamma\le1$, for example for hard spheres. Let $f$ be a steady renormalized solution on $\T^d\times\R^3$, $d\in\{1,2,3\}$, with finite mass and energy. If its density $\rho(x)=\int f(x,v)\dd v$ belongs to $L^3(\T^d)$, then $f$ is zero or a Maxwellian that does not depend on $x$.
+\end{corollary}
+\begin{proof}
+Let $\varepsilon(x)=\int|v|^2f(x,v)\dd v$. By the Cauchy--Schwarz inequality, used twice,
+\[
+\iiint|v-w|\,ff_*\dd w\dd v\dd x\le2\int\rho\int|v|\,f\dd v\dd x\le2\int\rho^{3/2}\,\varepsilon^{1/2}\dd x\le2\,\Bigl(\int\rho^3\dd x\Bigr)^{1/2}\Bigl(\int\varepsilon\dd x\Bigr)^{1/2}.
+\]
+Since $|v-w|^\gamma\le1+|v-w|$, $\rho\in L^2(\T^d)$ and $\bar b<\infty$, the number of the collisions in a unit of time is finite, and we can use Theorem~\ref{thm:steady}.
+\end{proof}
+
+\section{One space variable}\label{sec:onevariable}
+In this section we have hard spheres, $\Omega=\T$ and $x\in\T$, and $f\ge0$ is a steady renormalized solution with finite mass and energy. So $(1+f)^{-1}Q^\pm(f,f)$ are locally integrable, and
+\begin{equation}\label{eq:onesteady}
+v_1\,\partial_x\beta(f)=\beta'(f)\,Q(f,f)
+\end{equation}
+holds in the sense of distributions for all $\beta\in C^1([0,\infty))$ with $\sup(1+s)|\beta'(s)|<\infty$. \emph{We show that the collision terms of $f$ are integrable.} Then Theorem~\ref{thm:onevariable} follows from Theorem~\ref{thm:steady}.
+
+\emph{The idea.} For almost every single velocity $v$ nothing can be lost or created, because $f(\cdot,v)$ is bounded. So a hidden source or a hidden sink could only consist of particles for which $|v_1|/(1+|v|)$ tends to zero. We follow the particles through an interval that contains little mass. \emph{There almost all particles leave after finitely many collisions, however cold the gas is, and so there is no hidden sink. But on a circle a source needs a sink.}
+
+Let $f\ne0$, $\nu(x,v)=\int|v-w|\,f(x,w)\dd w$, $\rho(x)=\int f(x,v)\dd v$ and $\mathsf j(x)=\int|v|f(x,v)\dd v$. We have $Q^-(f,f)=f\,\nu$ and $\nu(x,v)\le|v|\rho(x)+\mathsf j(x)$. All constants $C$ are absolute.
+
+\subsection*{Step 1: each velocity separately}
+The integral $N_0(v)=\int_\T\nu(x,v)\dd x$ is finite for every $v$. We use \eqref{eq:onesteady} with $\beta(s)=\log(1+s)$. For almost every $v$ the function $\beta(f(\cdot,v))$ belongs to $W^{1,1}(\T)$, and $v_1\partial_x\beta(f)$ is the difference of the two integrable functions $Q^+(f,f)/(1+f)$ and $f\nu/(1+f)$. Its integral over $\T$ is zero. So both functions have the same integral, and this is at most $N_0(v)$. Hence $\beta(f(\cdot,v))$ is bounded for almost every $v$, and then $f(\cdot,v)$ is bounded and absolutely continuous itself, with
+\begin{equation}\label{eq:onemild}
+v_1\,\partial_xf=Q^+(f,f)-f\,\nu,\qquad\int_\T Q^+(f,f)\dd x=\int_\T f\,\nu\dd x<\infty\qquad\text{for almost every }v .
+\end{equation}
+From now on $f(\cdot,v)$ is this continuous function. (It is the limit of the means of $f(\cdot,v)$ over small intervals. So it is measurable in $(x,v)$, and we change $f$ only on a set of the measure zero.) If we go from $y$ to $x$ in the direction of $v$, then \eqref{eq:onemild} gives $f(x,v)\ge f(y,v)\,e^{-N_0(v)/|v_1|}$. So $f(\cdot,v)$ is zero everywhere or positive everywhere, and since $f\ne0$, we have $\rho(x)>0$ for every $x$.
+
+\subsection*{Step 2: slow children are rare}
+For $v,w\in\R^3$ with $q=|v-w|>0$ and $V=\frac12(v+w)$ let $v'=V+\frac q2\sigma$, and let $\mathsf E$ be the mean over $\sigma$ in the unit sphere. We call $v'$ a \emph{child} of the collision. The second particle after the collision, $V-\frac q2\sigma$, has the same distribution.
+\begin{lemma}\label{lem:onechild}
+Let $\varpi\ne0$ be a measure on $\R^3$ with the mass $m\le1$ and a finite first moment, and let $N(u)=\int|u-w|\,\varpi(\dd w)$. Then
+\[
+\mathsf E\Bigl[\frac1{|v'_1|}\,\exp\Bigl(-\frac{N(v')}{|v'_1|}\Bigr)\Bigr]\le\frac Cq\,\Bigl(1+\log\frac1m\Bigr) .
+\]
+\end{lemma}
+\begin{proof}
+Let $w_0$ be the mean velocity of $\varpi$. Then $N(v')\ge|\int(v'-w)\,\varpi(\dd w)|=m\,|v'-w_0|$. The component $a=v'_1$ is uniformly distributed on an interval $J$ of the length $q$, and for a given $a$ the other two components are uniformly distributed on a circle with a radius $\varrho(a)$. The part with $|a|\ge q$ contributes at most $\frac1q$, and the part with $m^2q\le|a|\le q$ at most $\frac2q\log\frac1{m^2}$. Let $|a|\le m^2q$. The fraction of a circle with the radius $\varrho$ that has at most the distance $r$ from a given point is at most $Cr/\varrho$. So the mean of $\exp(-m|v'-w_0|/|a|)$ over the circle is at most $\frac{C|a|}{m\,\varrho(a)}$. If $d(a)$ is the distance of $a$ to the nearer end of $J$, then $\varrho(a)^2\ge\frac q2\,d(a)$. So this part contributes at most
+\[
+\frac Cq\int_{J\cap\{|a|\le m^2q\}}\frac{\dd a}{m\,\sqrt{q\,d(a)}}\le\frac Cq\cdot\frac{\sqrt{m^2q}}{m\,\sqrt q}=\frac Cq .\qedhere
+\]
+\end{proof}
+\emph{The number $\frac1{|v'_1|}$ is the time that the child needs for a unit of length, and $\exp(-N(v')/|v'_1|)$ is the probability that it has no collision on its way, if $\varpi$ is the gas there. On the average over $\sigma$ a very slow child does not come far. This is why the integral converges at $v'_1=0$.}
+
+\subsection*{Step 3: the ancestors}
+For almost every $a\in\T$ the integral $\int(1+|v|)f(a,v)\dd v$ is finite. Let $I=[a,b]\subset\T$ be an interval whose ends have this property, and with $\int_I\rho\dd x\le\epsilon_0$, where $\epsilon_0\le1$ is a small absolute constant. For $u\ge0$ let
+\[
+Q^+(u,f)=\frac12\int\!\!\int|v-w|\,(u'f'_*+f'u'_*)\dd\sigma\dd w .
+\]
+Since the two particles after a collision have the same distribution, we have for every $\varphi\ge0$
+\begin{equation}\label{eq:onetagged}
+\int Q^+(u,f)\,\varphi\dd v=\int\!\!\int|v-w|\,u(v)\,f(w)\;\mathsf E[\varphi(v')]\dd w\dd v .
+\end{equation}
+\emph{So we may think that a particle of the gas $u$ that collides with a particle of $f$ becomes one of the two children.} For $x\in I$ and $v_1>0$ let
+\[
+\begin{aligned}
+\mathsf e(x,v)&=f(a,v)\,\exp\Bigl(-\int_a^x\nu(z,v)\,\frac{\dd z}{v_1}\Bigr),\\
+\mathsf Su(x,v)&=\int_a^xQ^+(u,f)(y,v)\,\exp\Bigl(-\int_y^x\nu(z,v)\,\frac{\dd z}{v_1}\Bigr)\frac{\dd y}{v_1},
+\end{aligned}
+\]
+and for $v_1<0$ in the same way from the end $b$. By \eqref{eq:onemild} $f=\mathsf e+\mathsf Sf$ in $I$, and so $f=\sum_{j<J}\mathsf S^j\mathsf e+\mathsf S^Jf$ for every $J$. Let
+\[
+g=\sum_{j\ge0}\mathsf S^j\mathsf e\le f,\qquad r=f-g=\lim_{J\to\infty}\mathsf S^Jf .
+\]
+The functions $\mathsf S^Jf$ decrease in $J$, because $\mathsf Sf\le f$ and $\mathsf S$ is monotone. By monotone convergence $g=\mathsf e+\mathsf Sg$. We subtract this from $f=\mathsf e+\mathsf Sf$, for almost every $v$, where these numbers are finite, and get $r=\mathsf Sr$. \emph{The gas $g$ consists of the particles that have come into $I$ through its ends, and $r$ would be created inside.}
+
+For $u\ge0$ let $\rho_u=\int u\dd v$, and let $\mathsf m(x,y)$ be the mass of $f$ between the points $x$ and $y$ of $I$. For a child $v'$ of a collision at $y$ that moves towards $x$, the integral of $\nu(z,v')$ over the points $z$ between $x$ and $y$ is the number $N(v')$ of Lemma~\ref{lem:onechild}, where $\varpi$ is the integral of the measures $f(z,v)\dd v$ over the same points $z$, with the mass $\mathsf m(x,y)$, which is positive for $x\ne y$. By \eqref{eq:onetagged} and the lemma, \emph{in which the factor $\frac1q$ cancels the relative velocity} (here we need hard spheres),
+\begin{equation}\label{eq:onegeneration}
+\rho_{\mathsf Su}(x)\le C\int_I\rho_u(y)\,\rho(y)\,\mathsf k(x,y)\dd y,\qquad\mathsf k(x,y)=1+\log\frac1{\mathsf m(x,y)} .
+\end{equation}
+The image of the measure $\rho(y)\dd y$ under the map $y\mapsto\mathsf m(x,y)$ is at most twice the Lebesgue measure on $[0,\epsilon_0]$. So, for a small $\epsilon_0$,
+\begin{equation}\label{eq:onekernel}
+C\int_I\rho(y)\,\mathsf k(x,y)\dd y\le\tfrac14\qquad\text{for all }x\in I ,
+\end{equation}
+and hence $\sup\rho_{\mathsf Su}\le\frac14\sup\rho_u$. Since $\rho_{\mathsf e}\le A=\int(f(a,v)+f(b,v))\dd v$, we get $\rho_{\mathsf S^j\mathsf e}\le4^{-j}A$ and $\rho_g\le2A$.
+
+\subsection*{Step 4: almost all particles of $g$ leave the interval}
+Let $u_j=\mathsf S^j\mathsf e$, and let $\mathsf R_j=\int_I\int u_j\,\nu\dd v\dd x$ be the number of its collisions. Let $\mathsf{In}$ be the flux of $f$ into $I$ through both ends, and for $u\le f$ let $\mathsf{Out}(u)$ be the flux of $u$ out of $I$, that is,
+\[
+\begin{aligned}
+\mathsf{In}&=\int_{\{v_1>0\}}v_1f(a,v)\dd v+\int_{\{v_1<0\}}|v_1|f(b,v)\dd v,\\
+\mathsf{Out}(u)&=\int_{\{v_1>0\}}v_1u(b,v)\dd v+\int_{\{v_1<0\}}|v_1|u(a,v)\dd v .
+\end{aligned}
+\]
+These fluxes are finite by the choice of $a$ and $b$. Each particle collides or leaves: we integrate the equation $v_1\partial_xu_j=Q^+(u_{j-1},f)-u_j\,\nu$ (without the gain for $j=0$) over $I$ for almost every $v$, and then over $v$. By \eqref{eq:onetagged} with $\varphi=1$ the integral of $Q^+(u_{j-1},f)$ is $\mathsf R_{j-1}$. So
+\[
+\mathsf R_0+\mathsf{Out}(u_0)=\mathsf{In},\qquad\mathsf R_j+\mathsf{Out}(u_j)=\mathsf R_{j-1}\quad(j\ge1),
+\]
+all these numbers are finite, and $\sum_{j\le J}\mathsf{Out}(u_j)=\mathsf{In}-\mathsf R_J$.
+
+We show $\mathsf R_J\to0$. With $\mathsf j_u=\int|v|\,u\dd v$ we have $\mathsf R_j\le\int_I(\mathsf j_{u_j}\rho+\rho_{u_j}\,\mathsf j)\dd x$. The integral of $\rho_{u_j}\mathsf j$ is at most $4^{-j}A\int_I\mathsf j\dd x$. Let $\mathsf s_j=\int_I\mathsf j_{u_j}\rho\dd x$. Since $|v'|\le|v|+|w|$, we get as in \eqref{eq:onegeneration}, with \eqref{eq:onekernel} for the integral over $x$,
+\[
+\mathsf s_{j+1}\le C\int_I\int_I\rho(x)\,\mathsf k(x,y)\,\bigl(\mathsf j_{u_j}\rho+\rho_{u_j}\,\mathsf j\bigr)(y)\dd y\dd x\le\tfrac14\Bigl(\mathsf s_j+4^{-j}A\int_I\mathsf j\dd x\Bigr).
+\]
+Moreover $\mathsf s_0$ is finite, because $\mathsf j_{\mathsf e}\le\int|v|(f(a,v)+f(b,v))\dd v$. So $\mathsf s_j\to0$ and $\mathsf R_j\to0$. Hence $\mathsf{Out}(g)=\mathsf{In}$.
+
+\subsection*{Step 5: nothing is created}
+The flux $\mathsf J(x)=\int v_1f(x,v)\dd v$ is finite at the ends of $I$, and
+\[
+\mathsf J(b)-\mathsf J(a)=\mathsf{Out}(f)-\mathsf{In}=\mathsf{Out}(f)-\mathsf{Out}(g)=\mathsf{Out}(r)\ge0 .
+\]
+We divide $\T$ into finitely many intervals of this kind. (This is possible, because $\rho$ is integrable and almost every point is allowed as an end.) \emph{On the circle the sum of these differences is zero, and so each of them is zero.} Since $r=\mathsf Sr$, we have $r(b,v)\ge r(x,v)\,\exp(-\int_x^b\nu\frac{\dd z}{v_1})$ for $v_1>0$ and the same at $a$ for $v_1<0$. So $r=0$, and $f=g$ in each interval. In particular $\rho$ is bounded on $\T$, and
+\[
+\int_\T\int Q^-(f,f)\dd v\dd x=\int_\T\int f\,\nu\dd v\dd x\le2\int_\T\rho\,\mathsf j\dd x<\infty .
+\]
+So the collision terms of $f$ are integrable, and Theorem~\ref{thm:steady} shows that $f$ is a Maxwellian that does not depend on $x$. This proves Theorem~\ref{thm:onevariable}.\qed
+
+\begin{remark}[Two mirrors]\label{rem:mirrors}
+Let a gas between two parallel walls that reflect each particle like a mirror depend only on the distance $x\in(0,\frac12)$ from one of them. The function that is $f(x,v)$ for $x\in(0,\frac12)$ and $f(-x,\mathsf Rv)$ for $x\in(-\frac12,0)$, with $\mathsf Rv=(-v_1,v_2,v_3)$, is then a function on $\T\times\R^3$. If it is a steady renormalized solution with finite mass and energy, then it is zero or a Maxwellian with the mean velocity $(0,U_2,U_3)$. Between two walls that exchange heat with the gas and have different temperatures there are of course other steady states.
+\end{remark}
+\begin{remark}[Why one variable is different]\label{rem:critical}
+In one space variable the integral of the density along the way of a particle through an interval (over the position, not over the time) is the mass of the gas there, and so it is small in a short interval. This is the reason for \eqref{eq:onekernel}. \emph{In two and three variables this integral can be infinite although the mass is finite,} for example on the lines through a point $x_0$ if the density is $|x-x_0|^{-1}$ near this point. So Step~3 has no direct analogue. (The example shows only that our method fails: for $d=3$ this density is in $L^2$ near $x_0$, and with bounded velocities the number of the collisions is finite.) For hard spheres we do not know whether the hypothesis on the number of the collisions in Theorem~\ref{thm:steady} can be omitted for $d=2$ and $d=3$.
+\end{remark}
+
+\section{One space variable: when does the identity hold?}\label{sec:equivalence}
+In this section we prove Theorem~\ref{thm:equivalence}. So we have hard spheres and $\Omega=\T$. \emph{This is the only proof in this paper that uses a result of another paper of ours,} namely \cite[Proposition 9.3]{Q}:
+\begin{quote}\sloppy
+\emph{Let $f$ be a renormalized solution, and let $I$ be a bounded interval with $\iint(1+|v|^2)f(t)\dd v\dd x\le C$ and $\iint f(t)\,|\log f(t)|\dd v\dd x<\infty$ for $t\in I$ and with $\mathsf D(I)<\infty$. Then}
+\[
+\mathsf N(I)\le C\,(1+|I|+\mathsf D(I)) .
+\]
+\end{quote}
+There $\mathsf D(I)=\mathsf D_f(I)$ and $\mathsf N(I)=\mathsf N_f(I)$, and the constant in the result depends only on the bounds for the mass and the energy. (A general remark in \cite{Q} allows constants to depend also on the entropy of the initial state. In the proof of this proposition this does not occur: the estimates at one point have absolute constants, and the other ones use only the mass and the energy.) The proof counts how often two particles pass each other, and this needs one space variable. \emph{The finite entropy of $f(t)$ is used in it only at single points $(t,x)$:} at the beginning of \cite[Section 9.3]{Q} and in the last paragraph of \cite[Section 9.4]{Q} one needs that $\int f\,|\log f|\dd v$ is finite for almost all $(t,x)$. So we use its proof, under this weaker hypothesis. The following lemma shows that the weaker hypothesis is true if the entropy production is finite. (The lemmas behind this proposition use also that a function without entropy production is a Maxwellian, for functions that may have zeros. This is proved in Section~\ref{sec:steady}.)
+\begin{lemma}\label{lem:pointentropy}
+Let $g\ge0$ be an integrable function on $\R^3$ whose entropy production $\mathfrak D(g)$ for hard spheres is finite. Then $\int g\log^+g\dd v$ is finite.
+\end{lemma}
+\begin{proof}
+Let $g\ne0$. There are $\kappa\in(0,1)$ and $R$ for which the set $Z=\{|w|\le R,\ \kappa\le g(w)\le\frac1\kappa\}$ has a positive measure $|Z|$. For fixed $v$ and $\sigma$ the map $w\mapsto v'$ is injective where $k\cdot\sigma<1$, with the Jacobian $\frac18(1-k\cdot\sigma)$, see the proof of Lemma~\ref{lem:good}. So for a measurable set $S\subset\R^3$ and $0<\delta<1$ the set of all $(w,\sigma)\in Z\times\Sph$ with $v'\in S$ has at most the measure $8|S|/\delta+|Z|\,\delta/2$, where the second term belongs to the $\sigma$ with $1-k\cdot\sigma<\delta$. The same is true for $w'$. With $\delta=|S|^{1/2}$ (or $\delta\to0$ if $|S|=0$) we see that \emph{for $|S|\to0$ this measure tends to zero, uniformly in $v$.}
+
+Let $r=g(v)$, and let $S=\{g\ge r^{1/4}\}$, so that $|S|\le r^{-1/4}\int g$. If $r\ge r_0$ with a large number $r_0$, then $g(v')$ and $g(w')$ are less than $r^{1/4}$ for at least half of $Z\times\Sph$. There $\mathsf X'\le r^{1/2}$ and $\mathsf X\ge\kappa r$, and so $\mathsf X/\mathsf X'\ge r^{1/4}\ge2$ and
+\[
+(\mathsf X-\mathsf X')\log\frac{\mathsf X}{\mathsf X'}\ge\frac{\mathsf X}2\cdot\frac{\log r}4\ge\frac\kappa8\,r\log r .
+\]
+Moreover $|v-w|\ge c_Z$ except for at most a quarter of $Z\times\Sph$, with a number $c_Z>0$ that does not depend on $v$. Hence $\mathfrak D(g)\ge c\int_{\{g\ge r_0\}}g\log g\dd v$ with a number $c>0$, and this proves the claim.
+\end{proof}
+\emph{Proof of Theorem~\ref{thm:equivalence}.} (i) Let $\mathsf D_f([0,T])$ be finite. Then for almost all $(t,x)$ the mass, the energy and the entropy production of $f(t,x,\cdot)$ are finite. By Lemma~\ref{lem:pointentropy} the integral of $f\log^+f$ over $v$ is finite there, and the one of $f\log^-f$ is finite because the energy is. So we can use the result from \cite{Q} for $I=[0,T]$, without a hypothesis on the entropy of $f(t)$.
+
+(ii) (a)$\Rightarrow$(b): the energy is bounded, and so the integral of $f(t)\log f(t)$ is bounded from below, see Section~\ref{sec:entropyproof}. (b)$\Rightarrow$(c) is (i), (c)$\Rightarrow$(d) is Theorem~\ref{thm:entropy}, and (d)$\Rightarrow$(a) is clear.\qed
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+
+
+\begin{thebibliography}{99}
+\bibitem{AN} L. Arkeryd and A. Nouri, \emph{$L^1$ solutions to the stationary Boltzmann equation in a slab}, Ann. Fac. Sci. Toulouse Math. (6) \textbf{9} (2000), 375--413.
+\bibitem{De} L. Desvillettes, \emph{Convergence to equilibrium in large time for Boltzmann and B.G.K. equations}, Arch. Rational Mech. Anal. \textbf{110} (1990), 73--91.
+\bibitem{DL} R. J. DiPerna and P.-L. Lions, \emph{On the Cauchy problem for Boltzmann equations: global existence and weak stability}, Ann. of Math. (2) \textbf{130} (1989), 321--366.
+\bibitem{DL2} R. J. DiPerna and P.-L. Lions, \emph{Global solutions of Boltzmann's equation and the entropy inequality}, Arch. Rational Mech. Anal. \textbf{114} (1991), 47--55.
+\bibitem{EGS} M. Escobedo, F. Golse and L. Saint-Raymond, \emph{Powerlaws in ``soft Boltzmann'' equations via Landau currents}, slides of a talk by M. Escobedo, WIAS Berlin, January 2025, \href{https://www.wias-berlin.de/workshops/csps25/Escobedo.pdf}{www.wias-berlin.de/workshops/csps25/Escobedo.pdf}.
+\bibitem{EMV} M. Escobedo, S. Mischler and J. J. L. Vel\'azquez, \emph{Singular solutions for the Uehling--Uhlenbeck equation}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{138} (2008), 67--107.
+\bibitem{Fi} J. Fischer, \emph{Weak--strong uniqueness of solutions to entropy-dissipating reaction--diffusion equations}, Nonlinear Anal. \textbf{159} (2017), 181--207.
+\bibitem{Fo} N. Fournier, \emph{A new regularization possibility for the Boltzmann equation with soft potentials}, arXiv:0712.3458, 2007.
+\bibitem{Ge} P. G\'erard, \emph{Solutions globales du probl\`eme de Cauchy pour l'\'equation de Boltzmann (d'apr\`es R. J. DiPerna et P.-L. Lions)}, S\'eminaire Bourbaki, exp. no. 699, Ast\'erisque \textbf{161--162} (1988), 257--281.
+\bibitem{GGN} N. Gismondi, W. Golding and M. Novack, \emph{A sharp rigidity/flexibility threshold for the isotropic Landau equation}, arXiv:2608.13758, 2026.
+\bibitem{Q} D. Goel, \emph{The Gismondi--Golding--Novack (2026) nonuniqueness conjecture holds for hard spheres: a Boltzmann gas can have many futures}, version 2, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25797212}{doi:10.5281/zenodo.25797212}.
+\bibitem{Go} F. Golse, \emph{From the kinetic theory of gases to continuum mechanics}, arXiv:1009.4502, 2010.
+\bibitem{Li2} P.-L. Lions, \emph{Compactness in Boltzmann's equation via Fourier integral operators and applications. II}, J. Math. Kyoto Univ. \textbf{34} (1994), 429--461.
+\bibitem{Lu} X. Lu, \emph{Conservation of energy, entropy identity, and local stability for the spatially homogeneous Boltzmann equation}, J. Stat. Phys. \textbf{96} (1999), 765--796.
+\bibitem{LW} X. Lu and B. Wennberg, \emph{Solutions with increasing energy for the spatially homogeneous Boltzmann equation}, Nonlinear Anal. Real World Appl. \textbf{3} (2002), 243--258.
+\bibitem{LN} Y.-L. Luo and J.-X. Nie, \emph{Global renormalized solutions to Boltzmann systems modeling mixture gases of monatomic and polyatomic species}, arXiv:2601.07480, 2026.
+\bibitem{MZ} E. D. McGrady and R. M. Ziff, \emph{``Shattering'' transition in fragmentation}, Phys. Rev. Lett. \textbf{58} (1987), 892--895.
+\bibitem{MW} S. Mischler and B. Wennberg, \emph{On the spatially homogeneous Boltzmann equation}, Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{16} (1999), 467--501.
+\bibitem{MWY} Y. Morimoto, S. Wang and T. Yang, \emph{Measure valued solutions to the spatially homogeneous Boltzmann equation without angular cutoff}, J. Stat. Phys. \textbf{165} (2016), 866--906.
+\bibitem{OA} OpenAI, \emph{Nonuniqueness for the periodic hard-sphere Boltzmann equation}, preprint, September 23, 2026, \href{https://github.com/openai/math}{github.com/openai/math}.
+\bibitem{OA2} OpenAI, \emph{Nonuniqueness with local conservation for the hard-sphere Boltzmann equation}, preprint, October 5, 2026, \href{https://github.com/openai/math}{github.com/openai/math}.
+\bibitem{We} B. Wennberg, \emph{An example of nonuniqueness for solutions to the homogeneous Boltzmann equation}, J. Stat. Phys. \textbf{95} (1999), 469--477.
+\end{thebibliography}
+
+\end{document}
