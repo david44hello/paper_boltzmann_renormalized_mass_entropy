@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Matter.oscillating_creation",
+    "Matter.strict_increase",
+    "Matter.entropy_identity",
+    "Matter.periodic_classification",
+    "Matter.one_variable",
+    "Matter.rate_and_equivalence",
+    "Matter.cubic_density"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
