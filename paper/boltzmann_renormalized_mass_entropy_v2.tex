@@ -51,11 +51,12 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-DiPerna and Lions proved in 1989 that the Boltzmann equation has global renormalized solutions for initial data of any size. The solutions that they construct conserve the mass. Does this follow from the renormalized equation itself? We show that it does not. For the soft potentials $|v-w|^\gamma$, $-2<\gamma<0$, with Grad's cut-off and the angles of hard spheres, every radial initial state that does not depend on the position and has finite mass, energy and entropy, except zero, has infinitely many renormalized solutions, continuous in time with values in $L^1$, whose mass increases, while their energy is constant and their entropy is bounded. The matter comes in at a single velocity, and the renormalized equation, which is an equation for almost every velocity, does not see it. So this equation alone does not give uniqueness, not even for a Maxwellian as the initial state, and for some Maxwellians the additional solutions violate Boltzmann's H-theorem. A finite number of collisions excludes the creation of matter and the failure of the H-theorem. For hard spheres and for all power laws with Grad's cut-off we show that every renormalized solution with a bounded energy and finitely many collisions in a bounded time conserves the mass and satisfies the H-theorem with equality, in a periodic box and in the whole space (there the initial state needs a finite second moment in the position). We do not suppose any inequality for the entropy. For solutions that do not depend on the position, with finite entropy at the beginning, this equality is due to Lu (1999), for hard spheres and other kernels that are not soft. Gismondi, Golding and Novack conjectured in 2026 that there are steady renormalized solutions with finite mass, energy and entropy that are not Maxwellians. By our theorems an example for hard spheres in a periodic box, other than zero, needs at least two space variables and infinitely many collisions in a unit of time. Between the two results lies the finite entropy production that Lions demanded in 1994. For radial solutions without a position we show that it gives a constant mass for one explicit kernel, and for soft potentials if the density near $v=0$ is at all times at most of the order of the known power law $|v|^{-3-\gamma/2}$. For soft potentials in general this is open.\footnotemark[2]
+DiPerna and Lions proved in 1989 that the Boltzmann equation has global renormalized solutions for initial data of any size. The solutions that they construct conserve the mass. Does this follow from the renormalized equation itself? We show that it does not, and we prove which conditions restore the conservation of mass. For the soft potentials $|v-w|^\gamma$, $-2<\gamma<0$, with Grad's cut-off and the angles of hard spheres, every radial initial state that does not depend on the position and has finite mass, energy and entropy, except zero, has infinitely many renormalized solutions, continuous in time with values in $L^1$, whose mass increases, while their energy is constant and their entropy is bounded. The matter comes in at a single velocity, and the renormalized equation, which is an equation for almost every velocity, does not see it. So this equation alone does not give uniqueness, not even for a Maxwellian as the initial state, and for some Maxwellians the additional solutions violate Boltzmann's H-theorem. In 1994 Lions demanded in addition that the entropy production is finite. We prove for the same kernels (soft potentials, $-2<\gamma<0$, with Grad's cut-off and the angles of hard spheres) that this condition alone excludes the creation of matter: every radial renormalized solution without a position and with a finite entropy production conserves the mass, without any bound for the energy or the entropy. For solutions that depend on the position we show that finitely many collisions are enough. For hard spheres and for all power laws with Grad's cut-off every renormalized solution with a bounded energy and finitely many collisions in a bounded time conserves the mass and satisfies the H-theorem even with equality, in a periodic box and in the whole space (there the initial state needs a finite second moment in the position). Without a position this equality is due to Lu (1999), for hard spheres and other kernels that are not soft. It follows that steady solutions for hard spheres in a periodic box that are not Maxwellians, whose existence Gismondi, Golding and Novack conjectured in 2026, need at least two space variables and infinitely many collisions in a unit of time.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/WJCQJ.DZDFB}{mathpreprints.org/WJCQJ.DZDFB} and \href{https://github.com/david44hello/paper_boltzmann_renormalized_mass_entropy/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-30, 20:50 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25808124}{doi:10.5281/zenodo.25808124} (latest \href{https://doi.org/10.5281/zenodo.25808123}{25808123}) \textperiodcentered{} \href{https://github.com/david44hello/paper_boltzmann_renormalized_mass_entropy/tree/v1}{GitHub v1}
+\item \textbf{2026-12-31, 04:05 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25820903}{doi:10.5281/zenodo.25820903} \textperiodcentered{} \href{https://github.com/david44hello/paper_boltzmann_renormalized_mass_entropy/tree/v2}{GitHub v2}
 \end{itemize}}
 \footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_boltzmann_renormalized_mass_entropy/tree/main/lean}}
 \setcounter{footnote}{2}
@@ -72,7 +73,7 @@ Condition on the renormalized solution & Mass & Boltzmann's H-theorem\\
 \midrule
 Only a constant energy and a bounded entropy; soft potentials, $-2<\gamma<0$ & \textbf{can increase}\newline (Theorem~\ref{thm:power}) & \textbf{can fail}\newline (Corollary~\ref{cor:Hfails})\\
 \addlinespace
-Finite entropy production; radial, without a position & constant for one explicit kernel, \textbf{partly open} for soft potentials (Propositions~\ref{prop:finiteD}, \ref{prop:critical}) & not studied here\\
+Finite entropy production; radial, without a position; soft potentials ($-2<\gamma<0$) and the oscillating kernel & \textbf{constant}\newline (Theorem~\ref{thm:production}, Proposition~\ref{prop:finiteD}) & not studied here\\
 \addlinespace
 Finite entropy production, bounded energy, admissible initial state; hard spheres in a periodic box, one space variable & \textbf{constant}\newline (Theorems~\ref{thm:equivalence}, \ref{thm:entropy}) & \textbf{holds with equality}\newline (Theorem~\ref{thm:equivalence})\\
 \addlinespace
@@ -80,14 +81,14 @@ Finitely many collisions in a bounded time, bounded energy; all power laws with 
 \bottomrule
 \end{tabular}
 \vspace{4pt}
-\caption{Which condition excludes the creation of matter? All kernels have Grad's cut-off, and in the first two rows the angles of hard spheres. An initial state is admissible if its mass, energy and entropy are finite. In the whole space also its second moment in the position has to be finite, see \eqref{eq:data}, and we suppose this in the last row too.}\label{tab:conditions}
+\caption{Which condition excludes the creation of matter? All kernels have Grad's cut-off, and in the first two rows the angles of hard spheres. An initial state is admissible if its mass, energy and entropy are finite. In the whole space also its second moment in the position has to be finite, see \eqref{eq:data}, and we suppose this finite second moment in the position in the last row too.}\label{tab:conditions}
 \end{table}
 \begin{itemize}
 \item \emph{Solutions of the renormalized Boltzmann equation can create matter.} For soft potentials $|v-w|^\gamma$, $-2<\gamma<0$, with Grad's cut-off and with the angles of hard spheres, every radial initial state without a position, not zero, with finite mass, energy and entropy, has infinitely many renormalized solutions whose mass increases, with a constant energy and with an entropy that is bounded in time (Theorem~\ref{thm:power}). So without a further condition there is no uniqueness, not even for a Maxwellian as the initial state, and the H-theorem can fail (Corollary~\ref{cor:Hfails}).
 \item \emph{With a finite number of collisions in a bounded time the mass is constant, and Boltzmann's H-theorem holds with equality,} for every renormalized solution with a bounded energy, for hard spheres and for all power laws with Grad's cut-off, in a periodic box and in the whole space (Theorem~\ref{thm:entropy}). In the whole space we suppose a finite second moment in the position at the beginning. The inequality for the entropy is not a hypothesis, it is a result. For $-2<\gamma<0$ the solutions of Theorem~\ref{thm:power} show that the hypothesis on the number of the collisions cannot be omitted, in a periodic box and for the angles of hard spheres.
 \item \emph{But the entropy cannot choose between solutions.} There are initial states with several solutions that have a finite number of collisions in a bounded time \cite{We,LW,OA2,Q}. By Theorem~\ref{thm:entropy} all of them satisfy the H-theorem with equality (Section~\ref{sec:choice}).
-\item \emph{Between the first two results lies a finite entropy production,} which Lions demanded in 1994. For radial solutions without a position we show that it gives a constant mass for one explicit kernel (Proposition~\ref{prop:finiteD}), and for soft potentials up to a critical power of the density near $v=0$ (Proposition~\ref{prop:critical}). For soft potentials in general the question is open.
-\item \emph{A cluster of particles at rest can be dissolved by the gas at once.} For soft potentials, $-2<\gamma<0$, there is a solution in which this happens, although a gas with a bounded density in the velocity hits each particle at rest only at a finite rate (Corollary~\ref{cor:Patom}). This is an effect of the nonlinear equation. In the solutions whose mass increases the new particles come in at rest, and they are dissolved in this way.
+\item \emph{Between the first two results lies a finite entropy production,} which Lions demanded in 1994 \cite{Li2}. For soft potentials, $-2<\gamma<0$, with Grad's cut-off and the angles of hard spheres, we show that this condition alone excludes the creation of matter: every radial renormalized solution without a position and with a finite entropy production conserves the mass, with no bound for the energy or the entropy (Theorem~\ref{thm:production}; and Proposition~\ref{prop:finiteD} for one explicit oscillating kernel). So for these solutions the creation of matter always costs an infinite entropy production.
+\item \emph{A cluster of particles at rest can be dissolved by the gas at once.} For soft potentials, $-2<\gamma<0$, with Grad's cut-off and the angles of hard spheres, there is a radial solution without a position in which this happens, although a gas with a bounded density in the velocity hits each particle at rest only at a finite rate (Corollary~\ref{cor:Patom}). This is an effect of the nonlinear equation. In the solutions whose mass increases the new particles come in at rest, and they are dissolved in this way.
 \item \emph{A steady renormalized solution in a periodic box with finite mass and energy and a finite number of collisions in a unit of time is zero or a Maxwellian,} for all power laws with Grad's cut-off (Theorem~\ref{thm:steady}). For hard spheres and one space variable the last condition is always satisfied (Theorem~\ref{thm:onevariable}). Gismondi, Golding and Novack \cite{GGN} expect that there are steady solutions that are not Maxwellians. For hard spheres in a periodic box such a solution with finite mass and energy, if it is not zero, needs at least two space variables, infinitely many collisions in a unit of time, and a spatial density that is not in $L^3$ (Corollary~\ref{cor:density}).
 \item \emph{In one space variable the inequality for the entropy, whenever it holds, is an equality,} for hard spheres in a periodic box and for solutions with a bounded energy and an initial state with finite mass, energy and entropy. On a bounded interval of time it holds if and only if the entropy production is finite, and also if and only if the number of the collisions is finite (Theorem~\ref{thm:equivalence}).
 \end{itemize}
@@ -103,7 +104,7 @@ where $f=f(t,x,v)\ge0$, $f_*=f(w)$, $f'=f(v')$, $f'_*=f(w')$ at the same point $
 \[
 v'=\tfrac12(v+w)+\tfrac12|v-w|\,\sigma,\qquad w'=\tfrac12(v+w)-\tfrac12|v-w|\,\sigma .
 \]
-So the angles of the collisions are distributed as for hard spheres, for which $A(r)=r$. The gain $Q^+$ is the part with $f'f'_*$, and the loss $Q^-$ is the part with $ff_*$. \emph{The solutions in Theorems~\ref{thm:power} and~\ref{thm:matter} do not depend on $x$.} So they are solutions in the periodic box $\T^d$ for $d=1,2,3$, where $\T=\R/\Z$ and $v\cdot\nabla_x=\sum_{i\le d}v_i\partial_{x_i}$. A state is called radial if it depends only on $|v|$. A Maxwellian is a function $v\mapsto ae^{-c|v-u|^2}$ with $a,c>0$ and $u\in\R^3$. By the entropy we mean in this introduction and in Part~\ref{part:matter} the integral of $f\log f$, which does not increase for classical solutions. (In Part~\ref{part:finite} it is, as in physics, the negative of this integral. A finite or a bounded entropy means the same in both cases.)
+So the angles of the collisions are distributed as for hard spheres, for which $A(r)=r$. The gain $Q^+$ is the part with $f'f'_*$, and the loss $Q^-$ is the part with $ff_*$. \emph{The solutions in Theorems~\ref{thm:power} and~\ref{thm:matter} do not depend on $x$.} So they are solutions in the periodic box $\T^d$ for $d=1,2,3$, where $\T=\R/\Z$ and $v\cdot\nabla_x=\sum_{i\le d}v_i\partial_{x_i}$. A state is called radial if it depends only on $|v|$. A Maxwellian is a function $v\mapsto ae^{-c|v-u|^2}$ with $a,c>0$ and $u\in\R^3$. Throughout this paper, by the entropy we mean the integral of $f\log f$ (which does not increase for classical solutions; physical entropy is its negative).
 
 \emph{Definition.} A \emph{renormalized solution} on an interval $I\subset\R$ (if we name none, then $I=[0,\infty)$) is a function $f\ge0$, continuous in $t\in I$ with values in $L^1(\T^d\times\R^3)$, or in $L^1(\R^3)$ if it does not depend on $x$, such that $Q^\pm(f,f)/(1+f)$ are locally integrable and
 \begin{equation}\label{eq:mren}
@@ -123,6 +124,17 @@ for which $\int f(t)\,|\log f(t)|\dd v$ is bounded for $t\ge0$.
 Let $A(r)=r^{-\sin\log\log(1/r)}$ for $r\le\frac1{\mathrm e}$ and $A(r)=1$ for $r\ge\frac1{\mathrm e}$. Let $f_0\ge0$ be a radial function, not zero, for which $\int f_0(1+|v|^2)\dd v$ is finite, and let $J:[0,\infty)\to[0,\infty)$ be any continuous function that does not decrease, with $J(0)=0$. Then there is a renormalized solution $f$, independent of $x$ and radial in $v$, with $f(0)=f_0$ and with \eqref{eq:mmass}.
 \end{theorem}
 \emph{The second kernel oscillates between the one of hard spheres, $r$, and a soft potential, $r^{-1}$.} Both kernels belong to the class of DiPerna and Lions.
+
+\emph{Which condition excludes the creation of matter?} In \cite{Li2} Lions demands also that the entropy production
+\begin{equation}\label{eq:mD}
+\mathsf D_f([0,T])=\frac14\int_0^T\!\!\int\!\!\int\!\!\int A(|v-w|)\,(f'f'_*-ff_*)\log\frac{f'f'_*}{ff_*}\dd\sigma\dd w\dd v\dd t
+\end{equation}
+is finite for each $T$. (The integrand is zero where both products vanish, and infinite where exactly one of them does.)
+
+\begin{theorem}[A finite entropy production conserves the mass]\label{thm:production}
+Let $A(r)=r^\gamma$ with $-2<\gamma<0$, and let $f(t,v)$ be a radial renormalized solution on $[0,T]$ that does not depend on the position. If $\mathsf D_f([0,T])$ is finite, then the mass of $f(t)$ is constant.
+\end{theorem}
+\emph{So the entropy production of the solutions in Theorem~\ref{thm:power} is infinite in every interval of times in which the mass increases.} In Theorem~\ref{thm:production} the mass could a priori go up and down, and we suppose nothing on the energy and the entropy. The proof is in Section~\ref{sec:production}. For the kernel of Theorem~\ref{thm:matter} a finite entropy production also gives a constant mass, with a short proof (Proposition~\ref{prop:finiteD}). The proof of Theorem~\ref{thm:production} shows a little more: if $\int f(0)\log^+f(0)\dd v$ is finite too, then the integral of $f(t,v)\log\frac1{|v|}$ over $\{|v|<r\}$ tends to zero for $r\to0$, uniformly in time (Corollary~\ref{cor:Gnoentropy}).
 
 \begin{corollary}[Boltzmann's H-theorem can fail]\label{cor:Hfails}
 Let $f_0$ be a Maxwellian with the mean velocity zero and with $f_0(0)\ge\frac1{\mathrm e}$, and let $f$ be a solution as in Theorem~\ref{thm:power} or~\ref{thm:matter}. Then
@@ -147,19 +159,15 @@ For the proof let $0<r\le1$ and let $\varphi_r$ be a smooth radial function with
 \[
 \int\varphi_rf(t)\dd v\ge J(t)-J(t-h)-C\,h\,r^{-2}\ge J(t)-J(t-r^3)-C\,r .
 \]
-We add these inequalities for $r=2^{-j}$, $j\ge0$. On the left side we get at most $C\int f(t)\,(1+\log^+\frac1{|v|})\dd v$, and this is finite, because $xy\le x\log^+x+\mathrm e^y$ for $x,y\ge0$. Since $J(t)-J(t-h)$ does not decrease in $h$, the sum of the numbers $J(t)-J(t-8^{-j})$ is at least $\frac1{\log8}\int_0^1(J(t)-J(t-h))\frac{\dd h}h$. By Fubini's theorem this integral is equal to the one in \eqref{eq:logpot}.
+We add these inequalities for $r=2^{-j}$, $j\ge0$. On the left side we get at most $C\int f(t)\,(1+\log^+\frac1{|v|})\dd v$, and this is finite, because $xy\le x\log^+x+\mathrm e^y$ for $x,y\ge0$ and $\frac1{|v|}$ is integrable over $\{|v|\le1\}$. Since $J(t)-J(t-h)$ does not decrease in $h$, the sum of the numbers $J(t)-J(t-8^{-j})$ is at least $\frac1{\log8}\int_0^1(J(t)-J(t-h))\frac{\dd h}h$. By Fubini's theorem this integral is equal to the one in \eqref{eq:logpot}.
 \end{remark}
 
-For the second kernel a finite entropy production restores the conservation of mass:
-\begin{proposition}[Finite entropy production]\label{prop:finiteD}
-Let $A$ be the kernel of Theorem~\ref{thm:matter}, and let $f(t,v)$ be a radial renormalized solution on $[0,T]$. Then its mass does not decrease. If its entropy production
-\begin{equation}\label{eq:mD}
-\mathsf D_f([0,T])=\frac14\int_0^T\!\!\int\!\!\int\!\!\int A(|v-w|)\,(f'f'_*-ff_*)\log\frac{f'f'_*}{ff_*}\dd\sigma\dd w\dd v\dd t
-\end{equation}
-is finite, then its mass is constant. (The integrand is zero where both products vanish, and infinite where exactly one of them does.)
+For the second kernel the mass cannot even decrease:
+\begin{proposition}[The oscillating kernel]\label{prop:finiteD}
+Let $A$ be the kernel of Theorem~\ref{thm:matter}, and let $f(t,v)$ be a radial renormalized solution on $[0,T]$. Then its mass does not decrease. If its entropy production $\mathsf D_f([0,T])$ is finite, then its mass is constant.
 \end{proposition}
 \emph{So the entropy production of the solutions in Theorem~\ref{thm:matter} is infinite in every interval of times in which the mass increases.} The proof is in Section~\ref{sec:finiteD}. 
-For power laws we prove the same for solutions that are at small speeds at most as dense as the stationary solution with a point source at $v=0$ \cite{EGS} (see Section~\ref{sec:midea}).
+For power laws there is a short proof of Theorem~\ref{thm:production} too, if the solution is at small speeds at most as dense as the stationary solution with a point source at $v=0$ \cite{EGS} (see Section~\ref{sec:idea}).
 \begin{proposition}[The critical power]\label{prop:critical}
 Let $A(r)=r^\gamma$ with $-2<\gamma<0$, let $f(t,v)$ be a radial renormalized solution on $[0,T]$, and let $G_y(t)$ be the mass of $f(t)$ in $\{|v|\le y\}$.
 \begin{itemize}
@@ -167,7 +175,7 @@ Let $A(r)=r^\gamma$ with $-2<\gamma<0$, let $f(t,v)$ be a radial renormalized so
 \item[(ii)] If there is a number $C_0$ with $G_y(t)\le C_0\,y^{|\gamma|/2}$ for all $t$ and all $0<y\le1$, then the mass is a Lipschitz continuous function of $t$. If in addition the entropy production \eqref{eq:mD}, with this $A$, is finite, then the mass is constant.
 \end{itemize}
 \end{proposition}
-The condition in (ii) is satisfied if $f(t,v)\le C|v|^{-3-\gamma/2}$, and this is the power of the stationary solution. \emph{So below this power no matter can come in at $v=0$, and at this power it costs an infinite entropy production.} We do not know whether there is a solution as in (ii) whose mass is not constant. \emph{The solutions that we construct for Theorem~\ref{thm:power} are not of this kind if $J\ne0$:} there $J$ increases only on a set of measure zero (Section~\ref{sec:power}), and so it is not Lipschitz continuous. We do not know whether their entropy production is infinite. The proof of the proposition is in Section~\ref{sec:finiteD} too.
+The condition in (ii) is satisfied if $f(t,v)\le C|v|^{-3-\gamma/2}$, and this is the power of the stationary solution. \emph{So below this power no matter can come in at $v=0$, and at this power it costs an infinite entropy production.} We do not know whether there is a solution as in (ii) whose mass is not constant. \emph{The solutions that we construct for Theorem~\ref{thm:power} are not of this kind if $J\ne0$:} there $J$ increases only on a set of measure zero (Section~\ref{sec:power}), and so it is not Lipschitz continuous. The proof of the proposition is in Section~\ref{sec:finiteD}. It works also for some functions that are not radial.
 
 
 \subsection{Finitely many collisions: the H-theorem with equality}\label{sec:fstatements}
@@ -235,28 +243,36 @@ Let $\Omega=\T$, and let $f$ be a renormalized solution for hard spheres on $[0,
 \subsection{The definition of a renormalized solution}\label{sec:mversions}
 Equation \eqref{eq:mren} is an equation for almost every $v$, and in the examples of Theorems~\ref{thm:power} and~\ref{thm:matter} its terms are integrable across $v=0$. (The functions $Q^\pm(f,f)$ themselves are not integrable there, over any interval of times in which the mass increases.) So a source of particles at this single velocity leaves no trace in it. For the solutions that DiPerna and Lions construct the conservation of mass is obtained from the construction \cite{DL,DL2}. \emph{Theorems~\ref{thm:power} and~\ref{thm:matter} show that one cannot obtain it from the equation \eqref{eq:mren} alone,} not even if the energy is constant and the entropy is bounded. The literature has different versions of the definition.
 \begin{itemize}
-\item[(1)] Equation \eqref{eq:mren} with $Q^\pm(f,f)/(1+f)\in L^1_{\mathrm{loc}}$ and without a conservation law or a bound for the entropy. For integrable functions on the whole space this is the definition in the Bourbaki talk of G\'erard on the work of DiPerna and Lions \cite[Definition 2]{Ge}. There $\beta$ is Lipschitz continuous with the same bound for $\beta'$. The solutions in Theorems~\ref{thm:power} and~\ref{thm:matter} satisfy this too, because $f(\cdot,v)$ is absolutely continuous for almost every $v$ (Lemma~\ref{lem:Mdensity}). G\'erard supposes that the integral of the kernel over the angles is locally bounded, and he remarks that this hypothesis is not present in \cite{DL}. Luo and Nie \cite[Definition 1.1, Remark 1.1]{LN} use an equivalent form of the definition (1), with $\beta(s)=\log(1+s)$, for mixtures of gases with a cut-off. In both works the continuity in $L^1$, the bounds for the energy and the entropy, and a finite entropy production are properties of the solution in the existence theorem.
+\item[(1)] Equation \eqref{eq:mren} for a locally integrable $f\ge0$ with $Q^\pm(f,f)/(1+f)\in L^1_{\mathrm{loc}}$, and without a conservation law or a bound for the entropy. For integrable functions on the whole space this is the definition in the Bourbaki talk of G\'erard on the work of DiPerna and Lions \cite[Definition 2]{Ge}. There $\beta$ is Lipschitz continuous with the same bound for $\beta'$. The solutions in Theorems~\ref{thm:power} and~\ref{thm:matter} satisfy this too, because $f(\cdot,v)$ is absolutely continuous for almost every $v$ (Lemma~\ref{lem:Mdensity}). G\'erard supposes that the integral of the kernel over the angles is locally bounded, and he remarks that this hypothesis is not present in \cite{DL}. Luo and Nie \cite[Definition 1.1, Remark 1.1]{LN} use an equivalent form of the definition (1), with $\beta(s)=\log(1+s)$, for mixtures of gases with a cut-off. In both works the continuity in $L^1$, the bounds for the energy and the entropy, and a finite entropy production are properties of the solution in the existence theorem.
 \item[(2)] In addition the entropy is finite at each time. The notes of Golse \cite{Go} have such a condition. He considers hard spheres and a gas in $\R^3$ that tends to a Maxwellian $\mathcal M$ for $|x|\to\infty$. There the entropy relative to $\mathcal M$ is finite, and the equation is renormalized with $\beta(f/\mathcal M)$, for the larger class of all $\beta\in C^1$ with $\beta'(s)\le C(1+s)^{-1/2}$. We read this as a bound for $|\beta'|$, as in \cite[(79)]{Li2}. (Else $\beta(s)=-s$ would be allowed, and this gives the equation without a renormalization.) For the kernels of Theorems~\ref{thm:power} and~\ref{thm:matter} we consider the same conditions in the periodic box.
-\item[(3)] Lions \cite[(12)--(15)]{Li2} considers the whole space and demands in addition to (1) that mass, energy and entropy are bounded on each bounded interval of times, that $Q^-(f,f)/(1+f)$ is bounded in time with values in $L^1$, for bounded $v$, that $Q^+(f,f)/(1+f)$ is integrable on bounded intervals of times, for bounded $v$, and that the \emph{entropy production} is finite on each bounded interval of times. (In the whole space he also demands a bound for a moment in the position, which is not needed in a box.) He mentions the conservation of mass as an additional property of the solutions that are constructed.
+\item[(3)] Lions \cite[(12)--(15)]{Li2} considers the whole space and demands in addition to (1) that $f$ is continuous in time with values in $L^1$, that mass, energy and the integral of $f|\log f|$ are bounded on each bounded interval of times, that $Q^-(f,f)/(1+f)$ is bounded for all $t>0$ with values in $L^1$, for bounded $v$, that $Q^+(f,f)/(1+f)$ is integrable on bounded intervals of times, for bounded $v$, and that the \emph{entropy production} is finite on each bounded interval of times. (In the whole space he also demands a bound for a moment in the position, which is not needed in a box.) He mentions the conservation of mass as an additional property of the solutions that are constructed.
 \end{itemize}
-\emph{All solutions in Theorems~\ref{thm:power} and~\ref{thm:matter} satisfy \textup{(1)}. The ones in Theorem~\ref{thm:power}, in the periodic box, satisfy also every condition in \textup{(3)} except perhaps the last one, the finite entropy production.} For, mass, energy and entropy are bounded, and $Q^-(f,f)/(1+f)\le\nu\le C|v|^\gamma$, where $\nu(t,v)=\int|v-w|^\gamma f(t,w)\dd w$ (Lemma~\ref{lem:Mmean}). The condition on the gain is shown in the proof of Lemma~\ref{lem:Mdensity}. For $-\frac32<\gamma<0$ they also satisfy \eqref{eq:mren} for the larger class in (2). For, the loss is $f\nu$, and $f^{1/2}\nu$ is locally integrable by the Cauchy--Schwarz inequality, because $2|\gamma|<3$. The balance for $\beta(s)=(1+s)^{1/2}$ on $\{|v|>\delta\}$ with $\delta\to0$ gives the same for the gain. This remains true with $f/\mathcal M$ in place of $f$, because $\mathcal M$ does not depend on $t$ and $x$ and is bounded from above and from below on bounded sets. If $J\ne0$, we expect that their entropy production is infinite, because matter that comes in at a single velocity should cost this. We have not proved it, and for power laws we do not know whether (3) implies the conservation of mass. For the kernel of Theorem~\ref{thm:matter} and for radial solutions without a position it does, by Proposition~\ref{prop:finiteD}, and for power laws Proposition~\ref{prop:critical} gives a partial answer.
+\emph{All solutions in Theorems~\ref{thm:power} and~\ref{thm:matter} satisfy \textup{(1)}. The ones in Theorem~\ref{thm:power}, in the periodic box, satisfy also every condition in \textup{(3)} except the last one, the finite entropy production.} For, mass, energy and entropy are bounded, and $Q^-(f,f)/(1+f)\le\nu\le C|v|^\gamma$, where $\nu(t,v)=\int|v-w|^\gamma f(t,w)\dd w$ (Lemma~\ref{lem:Mmean}). The condition on the gain is shown in the proof of Lemma~\ref{lem:Mdensity}. For $-\frac32<\gamma<0$ they also satisfy \eqref{eq:mren} for the larger class in (2). For, the loss is $f\nu$, and $f^{1/2}\nu$ is locally integrable by the Cauchy--Schwarz inequality, because $2|\gamma|<3$. The balance for $\beta(s)=(1+s)^{1/2}$ on $\{|v|>\delta\}$ with $\delta\to0$ gives the same for the gain. This remains true with $f/\mathcal M$ in place of $f$, because $\mathcal M$ does not depend on $t$ and $x$ and is bounded from above and from below on bounded sets. If $J\ne0$, then their entropy production is infinite by Theorem~\ref{thm:production}. \emph{So for radial solutions without a position it is the last condition in \textup{(3)} that gives the conservation of mass, and it gives it without the other ones.} For the kernel of Theorem~\ref{thm:matter} this is Proposition~\ref{prop:finiteD}. We do not know whether a finite entropy production is enough for the H-theorem or for uniqueness.
 
 \emph{Weak solutions.} For these kernels there is also a weak form of the equation, in which the collision term is symmetrized: \eqref{eq:Mweak} with $J=0$ for all radial $\varphi\in C^2$ for which $\varphi$ and $D^2\varphi$ are bounded. The function $K_\varphi$ is defined in Section~\ref{sec:matter}. It is bounded, and $\varphi=1$ gives a constant mass. \emph{So our solutions with $J\ne0$ are renormalized solutions, but not weak solutions in this sense.} They satisfy \eqref{eq:Mweak} with the additional term $\varphi(0)J(t)$, and the renormalized equation does not contain this term.
 
-\emph{Uniqueness.} Lions \cite[Section V]{Li2} proved that a strong solution is unique among those renormalized solutions that satisfy certain differential inequalities, and he says that he does not show these inequalities for every renormalized solution. \emph{Our examples show that with \textup{(1)}, and also with a bounded entropy, some additional condition is needed.} For instance let $f_0$ be a Maxwellian. Then $f=f_0$ is a classical solution, and there are infinitely many renormalized solutions with the same initial state whose mass increases. In the notes \cite{Go}, for hard spheres in $\R^3$, uniqueness beside a classical solution is stated without these inequalities, with a reference to \cite{Li2}. We do not consider that case, but for $-\frac32<\gamma<0$ and in a periodic box the same statement for the definition (2) is false. The conservation of mass alone is not enough for uniqueness either: see \cite{We,LW} for solutions without a position whose energy increases, and \cite{OA2,Q} for hard spheres with a position.
+\emph{Uniqueness.} Lions \cite[Section V]{Li2} proved that a strong solution is unique among those renormalized solutions that satisfy certain differential inequalities, and he says that he does not show these inequalities for every renormalized solution. \emph{Our examples show that with \textup{(1)}, and also with a bounded entropy, some additional condition is needed.} For instance let $f_0$ be a Maxwellian with the mean velocity zero. Then $f=f_0$ is a classical solution, and there are infinitely many renormalized solutions with the same initial state whose mass increases. In the notes \cite{Go}, for hard spheres in $\R^3$, uniqueness beside a classical solution is stated without these inequalities, with a reference to \cite{Li2}. We do not consider that case, but for $-\frac32<\gamma<0$ and in a periodic box the same statement for the definition (2) is false. The conservation of mass alone is not enough for uniqueness either: see \cite{We,LW} for solutions without a position whose energy increases, and \cite{OA2,Q} for hard spheres with a position.
 
 \emph{Finitely many collisions are enough.} If $Q^+(f,f)$ and $Q^-(f,f)$ are integrable over $[0,T]\times\T^d\times\R^3$, then the mass is constant, because the integral of $Q(f,f)$ over $v$ is zero. For $A(r)=r^\gamma$ Boltzmann's theorem on the entropy then holds too, even with equality, if the energy is bounded (Theorem~\ref{thm:entropy}). \emph{So in our examples the number of the collisions is infinite in every interval of times in which the mass increases.} If $J(t)>0$, then the solutions in Corollary~\ref{cor:Hfails} violate even the inequality for the entropy between the times $0$ and $t$. So the solutions of Theorem~\ref{thm:power} show that the hypothesis of finitely many collisions in Theorem~\ref{thm:entropy} cannot be omitted for $-2<\gamma<0$, in a periodic box and for the angles of hard spheres.
 
 \subsection{Idea of the proofs}\label{sec:idea}
-\paragraph{How matter can come in (Part~\ref{part:matter})}\label{sec:midea} We add a source $\delta_0\dd J(t)$ of particles at rest and look for a solution without an atom at $v=0$. If there is no atom, then the source is not visible for almost every $v$, and \eqref{eq:mren} holds without a source. So two things must be excluded.
+\paragraph{How matter can come in (Part~\ref{part:matter})} We add a source $\delta_0\dd J(t)$ of particles at rest and look for a solution without an atom at $v=0$. If there is no atom, then the source is not visible for almost every $v$, and \eqref{eq:mren} holds without a source. So two things must be excluded.
 
 \emph{An atom that stays.} Let $M$ be the mass of the particles at rest. A particle with the energy $e$ that hits one of them gives two particles with the energies $ye$ and $(1-y)e$, where $y$ is uniformly distributed in $(0,1)$. So an atom acts on the gas like an operator of fragmentation with the rate $M\,A(\sqrt e)$. If $A$ is large at small speeds, then the number of the fragments grows faster and faster. A similar effect in the theory of fragmentation is called shattering \cite{MZ}. \emph{Here each new moving particle has to be taken from the atom, and so the atom is used up before.} This argument is the same for Theorems~\ref{thm:power} and~\ref{thm:matter}.
 
 \emph{An atom that is formed by the gas.} Collisions of moving particles also give slow particles. For a power law we do not know whether an arbitrary weak solution can condense at $v=0$. We choose the source: $J$ is a devil's staircase, so that there are pauses without a source, on all scales of time. During a pause the entropy of the approximate solutions does not increase, and we show that after a pause of the length $h$ it is bounded by a number that depends on $h$, but not on the entropy before the pause (Section~\ref{sec:power}). For the kernel of Theorem~\ref{thm:matter} there is a simpler reason: at the speeds $r$ at which $A(r)$ is small, almost no particle becomes slower than $r$ (Section~\ref{sec:matter}). Then no pause is needed.
 
+\emph{Why a finite entropy production conserves the mass.} For Theorem~\ref{thm:production} we fix a large number $n$ and compare the dense part of the gas at each time with a finite number of Maxwellians $\mathrm e^{\alpha_j-\theta_j|v|^2}$ with $0\le\alpha_j\le n$, one for each cluster. Let $\kappa(|v|^2)$ be the maximum of $0$ and of the exponents. We choose them such that
+\[
+\int f(t)\,\kappa(|v|^2)\dd v-\sum_j\int\mathrm e^{\alpha_j-\theta_j|v|^2}\dd v
+\]
+is as large as possible. (In the proof the number $\mathrm e^{\alpha_j}$ is changed a little for $\alpha_j$ near $n$.) Let $V_n(t)$ be this maximum. Matter that comes in or goes out at $v=0$ changes it by $\kappa(0)$ for each unit of mass, and $\kappa(0)=n$ if the density is very large near $v=0$. The change of the $\alpha_j$ and $\theta_j$ in time does not contribute, because they are optimal. (In the proof we compare the optimal choices at two times and differentiate nothing.) Two particles of the same cluster cannot lower $\int f\kappa\dd v$ in a collision, because the exponent is linear in the energy there and the other ones can only raise the new values. The other collisions can change it in both directions. \emph{We show that the entropy production pays for all of them: they change $V_n$ at most at the rate $C(1+V_n+\text{entropy production})$, where $C$ does not depend on $n$} (Section~\ref{sec:production}). On the other hand $V_n(t)\le\int f\min\{\log^+f,n\}\dd v$, and for each integrable function this is small in comparison with $n$. So little matter can come in or go out while the density near $v=0$ is very large.
+
+While the mean density in all small balls around $v=0$ is bounded, none can come in or go out. \emph{The difficulty is that the gas may change infinitely often between these two states.} Then we use the flux through small spheres. Matter that comes in at $v=0$ and goes out there a short time later is seen by the sphere $|v|=y$ only through collisions in which one speed is at least about $y$, and these cost entropy production. The powers that appear fit together exactly for $\gamma>-2$.
+
 \emph{The size of the density near $v=0$, a count without proof.} Let $n(u)$ be the mass of the particles with speeds between $u$ and $2u$. They collide with each other at a rate of the order $n(u)^2u^\gamma$. If in each unit of time the same mass flows through all small speeds, and if collisions of particles with comparable speeds carry it, then $n(u)$ should be of the order $u^{|\gamma|/2}$, and the mean value of $f$ at these speeds of the order $|v|^{-3-\gamma/2}$. This power law is known. Escobedo, Golse and Saint-Raymond \cite{EGS} showed for $-3<\gamma<0$ and a bounded function of the angle that it solves $Q(f,f)=c_0\delta_0$ in the sense of distributions, up to the sign of the constant, and they state that the mass flows from $v=0$ outwards. They also refer to work of the 1970s on such spectra. This solution does not depend on the time, and it has an infinite mass at large speeds. \emph{We do not use it, and we do not know whether our solutions are near to it at small speeds.}
 
-\paragraph{Why finitely many collisions exclude it (Part~\ref{part:finite})}\label{sec:fidea} If the collision terms are integrable, then the mass is constant, because the integral of $Q(f,f)$ over $v$ is zero. The point is the entropy. Formally one multiplies the equation by $\log f$. For a renormalized solution this is not allowed, neither where $f$ is large nor where it is small. We take $\log F$ with $F=\max\{\min\{f,K\},\lambda\}$, a bounded function. Let $Y=FF_*$ and $Y'=F'F'_*$. The symmetry of the collisions gives
+\paragraph{Why finitely many collisions exclude it (Part~\ref{part:finite})} If the collision terms are integrable, then the mass is constant, because the integral of $Q(f,f)$ over $v$ is zero. The point is the entropy. Formally one multiplies the equation by $\log f$. For a renormalized solution this is not allowed, neither where $f$ is large nor where it is small. We take $\log F$ with $F=\max\{\min\{f,K\},\lambda\}$, a bounded function. Let $Y=FF_*$ and $Y'=F'F'_*$. The symmetry of the collisions gives
 \[
 -\int Q(f,f)\log F=\frac12\int \mathsf B\,\mathsf X\,\log^+\frac Y{Y'}-\frac12\int \mathsf B\,\mathsf X\,\log^+\frac{Y'}Y .
 \]
@@ -277,12 +293,12 @@ For steady and periodic solutions with a finite number of collisions in a period
 
 Steady solutions with one space variable between two walls were constructed by Arkeryd and Nouri \cite{AN}. There the walls can keep the gas away from equilibrium. Gismondi, Golding and Novack \cite[Theorem 1.5]{GGN} constructed nonzero stationary solutions with a low integrability, in a sense that is defined by mollification, for the equation of Krieger and Strain, a model of Landau's equation.
 
-\emph{Nonuniqueness.} For solutions that do not depend on the position Wennberg \cite{We} and Lu and Wennberg \cite{LW} found solutions whose energy increases, beside the one with a constant energy. There the energy comes from $|v|=\infty$. \emph{Here the mass comes from $v=0$.} For hard spheres with a position there is an initial state with two solutions that satisfy all local conservation laws \cite{OA2}. In \cite{Q} there is a continuum of solutions for each initial state in a dense set. For the equation of bosons Escobedo, Mischler and Vel\'azquez \cite{EMV} constructed solutions with a singularity like a power law at $v=0$, for data with this singularity. The mass of these solutions decreases.
+\emph{Nonuniqueness.} For solutions that do not depend on the position Wennberg \cite{We} and Lu and Wennberg \cite{LW} found solutions whose energy increases, beside the one with a constant energy. There the energy comes from $|v|=\infty$. \emph{Here the mass comes from $v=0$.} For hard spheres with a position there is an initial state with two solutions that satisfy all local conservation laws \cite{OA2}. In \cite{Q} there is a continuum of solutions for each initial state in a dense set. For the equation of bosons Escobedo, Mischler and Vel\'azquez \cite{EMV} constructed solutions with a singularity like a power law at $v=0$, for data with this singularity and for a short time. The mass of these solutions decreases.
 
 \emph{Atoms.} Fournier \cite{Fo} considered an equation in two dimensions, with a cut-off and linearized around the initial state, for $-2<\gamma<-1$. The initial state is the uniform measure on a circle, and he constructed a solution in which the singularity of $|v-w|^\gamma$ turns it into a function for almost every $t>0$. For the nonlinear equation he gave a formal argument and wrote that he could not justify the test functions in it. In the linearized equation an atom beside a bounded density stays, as he remarks with a formal argument. \emph{For the nonlinear equation in three dimensions there is a solution in which such an atom is dissolved at once} (Corollary~\ref{cor:Patom}). Without a cut-off there are solutions that start from a measure and are smooth for $t>0$, under some conditions \cite[Theorem 1.4]{MWY}. There the reason is the grazing collisions, and this is another effect.
 
 \subsection{What we do not prove}
-We do not say that a real gas creates matter: the approximate solutions of DiPerna and Lions conserve the mass. For power laws we do not know whether every function $J$ is possible (for radial solutions with a finite entropy it is not, see Remark~\ref{rem:notall}), and we do not know whether an atom at rest is dissolved in every weak solution. In Part~\ref{part:matter} we do not treat $\gamma\le-2$, data that are not radial (except in a remark at the end of Section~\ref{sec:finiteD}), other distributions of the angles, kernels without a cut-off, or solutions that depend on the position. For $0\le\gamma\le1$, for example for hard spheres, the mass of a renormalized solution that does not depend on the position and has a bounded energy is constant, because then the number of the collisions in a bounded time is finite.
+We do not say that a real gas creates matter: the approximate solutions of DiPerna and Lions conserve the mass. For power laws we do not know whether every function $J$ is possible (for radial solutions with a finite entropy it is not, see Remark~\ref{rem:notall}), and we do not know whether an atom at rest is dissolved in every weak solution. Theorem~\ref{thm:production} says that the mass is conserved, not that the solution is unique, and we do not know whether its solutions satisfy the H-theorem. In Part~\ref{part:matter} we do not treat $\gamma\le-2$, data that are not radial (except in a short remark near the end of Section~\ref{sec:finiteD}), other distributions of the angles, kernels without a cut-off, or solutions that depend on the position. For $0\le\gamma\le1$, for example for hard spheres, the mass of a renormalized solution that does not depend on the position and has a bounded energy is constant, because then the number of the collisions in a bounded time is finite.
 
 For hard spheres we do not know whether the solutions of DiPerna and Lions have a finite number of collisions in a bounded time if there are two or three space variables. If the number is infinite, then Theorems~\ref{thm:entropy} and~\ref{thm:steady} say nothing. For hard spheres and one space variable we do not know whether there is a renormalized solution with a bounded energy and an admissible initial state for which the entropy production is infinite. The energy of a solution in Theorem~\ref{thm:entropy} need not be constant: solutions without a position whose energy increases \cite{We,LW} have a finite number of collisions in a bounded time. Kernels without a cut-off and Landau's equation are not treated. Our theorems speak about the equation and not about a gas of finitely many particles.
 
@@ -300,7 +316,7 @@ In this section we prove Theorem~\ref{thm:matter}, for a larger class of kernels
 Since $A(r)\le Cr^{-a}$ near $0$, with $a<3$, and $A$ is bounded on $[1,\infty)$, the kernel is in the class of DiPerna and Lions.
 \emph{We put particles at rest into the gas, at $v=0$, $J(t)$ of them up to the time $t$. If they never form an atom at $v=0$, then the source is not visible for almost every $v$.}
 
-In the proof $T>0$ is fixed, $m$ is a bound for the mass up to the time $T$, $E=\int|v|^2f_0$, and $e=|v|^2$ is the energy of a velocity. $C\ge1$ and $c>0$ depend only on $A$. For a radial $\varphi\in C^2(\R^3)$ let
+In the proof $T>0$ is fixed, $m$ is a bound for the mass up to the time $T$, $E=\int|v|^2f_0$, and $e=|v|^2$ is the energy of a velocity. $C\ge1$ and $c>0$ depend only on $A$, if we do not say something else. For a radial $\varphi\in C^2(\R^3)$ let
 \[
 K_\varphi(v,w)=A(|v-w|)\,\Bigl(\int_{\Sph}(\varphi(v')+\varphi(w'))\dd\sigma-\varphi(v)-\varphi(w)\Bigr),
 \]
@@ -337,7 +353,7 @@ For every $t$ the measure $\mu'_t$ has a density $f(t,\cdot)$. If $M(t)=0$ for a
 \begin{proof}
 Let $r>0$. In $\{|v|>r\}$ equation \eqref{eq:Mweak} says that $\mu_t=f_0\dd v+\int_0^t(G_s-\nu_s\mu_s)\dd s$ with $\nu_s(v)=\int A(|v-w|)\dd\mu_s(w)$ and the gain $G_s$. By Lemma~\ref{lem:Mmean} $\nu_s\le C_r\,m$ for $|v|>r$, and $G_s$ is finite there, because one of the two particles before the collision has a speed of at least $r/\sqrt2$. For two radial measures the energy $|v'|^2$ has a distribution with a density, if not both particles are at rest, since $\Delta>0$ for almost all directions. So $G_s$ has a density in $\{|v|>r\}$, and a radial null set there has the measure zero for $\mu_t$ too. Since $\mu_t$ is radial, it has a density there.
 
-Let $M=0$. Then $\mu_t=f(t)\dd v$, and for almost every $v$ the function $f(\cdot,v)$ is absolutely continuous (after a change on a null set) with the derivative $Q(f,f)=Q^+-f\nu$, where both parts are integrable over $[0,T]\times\{|v|>r\}$ for each $r>0$. So the chain rule gives $\partial_t\beta(f)=\beta'(f)\,Q(f,f)$ for almost every $v$. Near $v=0$ we have $Q^-/(1+f)\le\nu$, which is integrable over $[0,T]\times\{|v|\le1\}$, because $A$ is locally integrable and bounded on $[1,\infty)$. The integral of $\partial_t\log(1+f)$ over $[0,T]\times\{\delta<|v|\le1\}$ is bounded for $\delta\to0$. So $Q^+/(1+f)$ is integrable over $[0,T]\times\{|v|\le1\}$ too, and $f$ is a renormalized solution. The mass follows from \eqref{eq:Mweak} with $\varphi=1$. The mass in $\{|v|\le r\}$ tends to zero for $r\to0$ at each $t$, and by weak continuity and compactness uniformly in $t$ (Dini). In $\{|v|>r\}$ $f$ is continuous in $t$ with values in $L^1$. So $f\in C([0,T];L^1)$.
+Let $M=0$. Then $\mu_t=f(t)\dd v$, and for almost every $v$ the function $f(\cdot,v)$ is absolutely continuous (after a change on a null set) with the derivative $Q(f,f)=Q^+-f\nu$, where both parts are integrable over $[0,T]\times\{|v|>r\}$ for each $r>0$. So the chain rule gives $\partial_t\beta(f)=\beta'(f)\,Q(f,f)$ for almost every $v$. Near $v=0$ we have $Q^-/(1+f)\le\nu$, which is integrable over $[0,T]\times\{|v|\le1\}$, because $A$ is locally integrable and bounded on $[1,\infty)$. We integrate $\partial_t\log(1+f)$ over $[0,T]\times\{\delta<|v|\le1\}$. Since $\log(1+f)\le f$, the integral of $Q^+/(1+f)$ over this set is at most $\int f(T)\dd v+\int_0^T\int_{\{|v|\le1\}}\nu\dd v\dd t$, for each $\delta>0$. So $Q^+/(1+f)$ is integrable over $[0,T]\times\{|v|\le1\}$ too, and $f$ is a renormalized solution. The mass follows from \eqref{eq:Mweak} with $\varphi=1$. The mass in $\{|v|\le r\}$ is a continuous function of $t$, because $\mu_t$ is weakly continuous and has a density. For $r\to0$ it decreases to zero at each $t$, and so uniformly in $t$ by Dini's theorem. In $\{|v|>r\}$ $f$ is continuous in $t$ with values in $L^1$. So $f\in C([0,T];L^1)$.
 \end{proof}
 \emph{It remains to show that $M(t)=0$ for all $t$.}
 
@@ -391,7 +407,7 @@ z'(t)=M(t)\int A(|w|)\,\lambda(|w|^2)\dd\mu'_t(w)+\iint_{\{|v|<|w|\}}K_\psi(v,w)
 \[
 -C\,\delta\int_{\{|w|^2\le4s\}}A(|w|)\,\psi_\#(|w|^2)\dd\mu'_t(w)-C\,(Y(t)+m)\,z(t).
 \]
-In the first integral the part with $|w|^2\le C_0s_1$ is at most $C\,Y(t)$, because $\psi_\#\le C$ there. For the other part we use $M\ge\kappa$ and \eqref{eq:Mlambda} and \emph{choose $\delta$ so small that $C\delta\le\frac12\kappa c_0$.} Then
+In the first integral the part with $|w|^2\le C_0s_1$ is at most $C\,Y(t)$, because $\psi_\#\le C$ there. For the other part we use $M\ge\kappa$ and \eqref{eq:Mlambda} and \emph{choose $\delta\le1$ so small that $C\delta\le\frac12\kappa c_0$.} Then
 \begin{equation}\label{eq:Mgrowth}
 z'\ge\frac{\kappa c_0}2\int_{\{C_0s_1\le|w|^2\le4s\}}A\,\psi_\#\dd\mu'_t+\kappa c_0\int_{\{|w|^2\ge4s\}}A\,\psi_\#\dd\mu'_t-C\,(Y+m)\,(1+z).
 \end{equation}
@@ -405,7 +421,7 @@ Theorem~\ref{thm:matter} follows from Lemma~\ref{lem:Mdensity} and Proposition~\
 
 \emph{In physical words:} a fast particle that hits particles at rest gives its energy to more and more of them. In the ranges where $A$ is large this happens faster and faster. If the atom stayed, then the number of the slow moving particles (with the weight $\psi$) would grow exponentially, beyond all that the mass allows.
 
-\subsection{What a finite entropy production excludes}\label{sec:finiteD}
+\subsection{A finite entropy production forbids the creation of matter}\label{sec:finiteD}
 \begin{proof}[Proof of Proposition~\ref{prop:finiteD}]
 We use only (A1), (A2) and that $A$ is bounded on $[1,\infty)$. Let $0\le s<t\le T$, let $m(\cdot)$ be the mass of $f$ and $m$ a bound for it. For $0<r\le1$ let $\varphi_r$ be as before Lemma~\ref{lem:Mcond}, and
 \[
@@ -454,9 +470,7 @@ Now let the entropy production be finite in (ii). By Jensen's inequality as abov
 \]
 If $\delta\ne0$, then one of the four speeds is smaller than $y$. So the right side tends to zero for $y\to0$, because $A\,\mathsf h[ff_*|f'f'_*]$ is integrable. We have $\mathsf h[x_1|x_2]\ge(\sqrt{x_1}-\sqrt{x_2})^2$ for $x_1,x_2\ge0$. Since $P_y$ and $R_y$ are bounded, $P_y-R_y\to0$, and \eqref{eq:Mpbalance} gives $m(t)=m(s)$.
 \end{proof}
-\emph{The last step shows more.} Let $A(r)=r^\gamma$ with $-2<\gamma<0$, and let $f$ be any radial renormalized solution with a finite entropy production. If $m(s)\ne m(t)$, then $P_y\to\infty$ for $y\to0$. For, $P_y$ and $R_y$ are finite for each $y$ (since $|\delta|$ is at most the sum of the four values of $1-p$, and $(1-p)Q^\pm(f,f)$ are integrable), and if $P_y$ were bounded for a sequence $y\to0$, then $R_y$ would be bounded too by \eqref{eq:Mpbalance}, and $P_y-R_y\to0$ would follow for this sequence as above.
-
-If at all times $f\le C_0|v|^{-3-\gamma/2}$ for $|v|\le1$ and $f\le C_0$ for $|v|\ge1$, then the same proof works for functions $f$ that are not radial. In place of Lemma~\ref{lem:Mmean} one uses that for $|v|\le2y$ the integral of $|v-w|^{-a}f(w)$ over $\{|w|\ge y/\sqrt2\}$ is at most $C\,y^{-a/2}$.
+If at all times $f\le C_0|v|^{-3-\gamma/2}$ for $|v|\le1$ and $f\le C_0$ for $|v|\ge1$, then the same proof works for functions $f$ that are not radial, and the claims in (ii) hold for them. In place of Lemma~\ref{lem:Mmean} one uses that for $|v|\le2y$ the integral of $|v-w|^{-a}f(w)$ over $\{|w|\ge y/\sqrt2\}$ is at most $C\,y^{-a/2}$.
 
 \begin{remark}[Power laws]
 For $A(r)=r^\gamma$ with $-2<\gamma<0$ the conditions (A1) and (A3) hold (with a small $\alpha$), but not (A2). Lemma~\ref{lem:Mmean}, Proposition~\ref{prop:Mexist}, Lemma~\ref{lem:Mdensity} and Lemma~\ref{lem:Mcond}(a) remain true. For Lemma~\ref{lem:Mcond}(b) and (c) our proof fails, and we do not know whether they are true for every solution of \eqref{eq:Mweak}. In Section~\ref{sec:power} we go another way.
@@ -466,7 +480,7 @@ For $A(r)=r^\gamma$ with $-2<\gamma<0$ the conditions (A1) and (A3) hold (with a
 In this section $A(r)=r^{-a}$ with $0<a<2$. \emph{These are the soft potentials with $\gamma=-a$ and Grad's cut-off.} They satisfy (A1) and (A3), but not (A2). So the proof of Lemma~\ref{lem:Mcond}(b) and~(c) fails, and we do not know whether an arbitrary weak solution can condense at $v=0$. But we can choose the source and the approximation, and then the entropy forbids it. From Section~\ref{sec:matter} we use Lemma~\ref{lem:Mmean}, Proposition~\ref{prop:Mexist} and Lemma~\ref{lem:Mdensity}. Their proofs need only that $A$ is continuous on $(0,\infty)$, that $A(r)\le Cr^{-a}$ with $a<2$ and that $A$ is bounded on $[1,\infty)$, and for the first one (A1).
 We prove Theorem~\ref{thm:power}. So let $f_0$ and $T$ be as there, and let $\mathcal J_T$ be the set of all continuous functions $J:[0,\infty)\to[0,\infty)$ that do not decrease, with $J(0)=0$ and $J(t)=J(T)$ for $t\ge T$, with the supremum norm.
 
-\emph{Idea.} The function $J$ will be a devil's staircase. Between two steps nothing is injected for a while, and then the entropy of the approximate solutions does not increase. We show that a gas forgets in a short time how dense it was at $v=0$: \emph{after the time $h$ without a source its entropy is bounded by a number that depends on $h$, but not on the entropy at the beginning.} (The number depends on $f_0$ and on the total mass, which are fixed.)
+\emph{Idea.} The function $J$ will be a devil's staircase. Between two steps nothing is injected for a while, and then the entropy of the approximate solutions does not increase. We show that a gas forgets in a short time how dense it was at $v=0$: \emph{after the time $h$ without a source its entropy is bounded by a number that depends on $h$, but not on the entropy at the beginning.} (This is a statement about the approximate solutions with a fixed $f_0$. The number depends on $f_0$, $T$ and the total mass.)
 
 \subsection{Approximate solutions}
 For $0<\epsilon\le\epsilon_0$, where $\epsilon_0\le\frac12$ is a small number that depends on $f_0$, let $A_\epsilon(r)=r^{-a}$ for $r\ge\epsilon$ and $A_\epsilon(r)=\epsilon^{-a-2}r^2$ for $r\le\epsilon$. So $A_\epsilon\le\min\{A,\epsilon^{-a}\}$. Let $b_\epsilon(v)=\frac3{4\pi}\epsilon^{-3}\,\mathbf 1_{\{|v|\le\epsilon\}}$. Let $\lambda=\sum_ip_i\,\delta_{\tau_i}$ be a finite sum with $p_i>0$ and $0<\tau_1<\tau_2<\dots$ in $(0,T]$. Let $f=f^{\epsilon,\lambda}$ be the solution of $\partial_tf=Q_\epsilon(f,f)$, with the kernel $A_\epsilon$, with $f(0)=f_0\,\mathbf 1_{\{|v|\ge\epsilon\}}$, to which we add $p_ib_\epsilon$ at the time $\tau_i$. Since $A_\epsilon$ is bounded, $f$ exists, is unique and radial, and it is continuous in $L^1$ except for these jumps. Between the jumps mass and energy are constant, and
@@ -643,7 +657,7 @@ Now let $t$ be in the period of a block of the level $l\le n$. Then it is in the
 \end{equation}
 \emph{where $C'_*$ does not depend on $t$, $n$ and $\epsilon$ either.} Before the first injection this is true, because $\mathsf H$ does not increase. If $t$ is not in the period of a block of the level $1$, then there was no injection for the time $d_1$, and we use Proposition~\ref{prop:Pforget}(i). Else let $l<n$ be the largest number for which $t$ is in the period of a block of the level $l$. Let $t-s$ be the time of the last injection. Then $s>d_{l+1}$, and $[t-s,t]$ is contained in the same period of the level $l$. By Proposition~\ref{prop:Pforget}(ii) with $h=\frac s2$ there is $t_1\in[t-\frac s2,t]$ with $G_{2^{-j}}(t_1)<j^{-3}$ for all $j\ge B(\frac s2)$ with $2^{-j}\ge\epsilon$. Since $\log\frac1{d_{l+1}}\le C\log\frac1{d_l}$, we have $B(\frac s2)\le C\,R_{l+1}$. The sum of $G_{2^{-j}}(t_1)$ over $j\le R_{l+1}$ is at most $C_*$ by \eqref{eq:Puniform}. The numbers $j$ between $R_{l+1}$ and $B(\frac s2)$ contribute at most $C\,R_{l+1}\,G_{2^{-\lfloor R_{l+1}\rfloor}}(t_1)\le C$ by \eqref{eq:Pduring} (this $C$ may depend on $\eta$, $\beta$ and $g_1$ too). Since $s>d_{l+1}\ge d_n$ and $\epsilon\le2^{-B(d_n/2)-1}$, we have $B(\frac s2)\le\lfloor\log_2\frac1\epsilon\rfloor$. So the numbers $j$ with $2^{-j}<\epsilon$ contribute at most $C$, as in the first case in the proof of Proposition~\ref{prop:Pforget}. So by Lemma~\ref{lem:Pmoment} $\mathsf H(t_1)$ is bounded, and $\mathsf H(t)\le\mathsf H(t_1)$.
 
-\emph{The limit.} For $n=1,2,\dots$ let $\epsilon_n\to0$ with $\epsilon_n\le\min\{\epsilon_0,2^{-R_{n+1}},2^{-B(d_n/2)-1}\}$, let $f_n$ be the solution with the source $\lambda_n$, and $J_n(t)=\lambda_n([0,t])$. An interval that is shorter than $g_k$ meets at most one block of the level $k\le n$, and so $J_n$ increases in it at most by $p_k$. Hence for a subsequence $J_n$ converges uniformly to a continuous function $J$, and $J\in\mathcal J_T$, because all blocks end before $T$. We have $|J-J_0|\le\eta$, because at each time $J_n$ differs from the step function $\sum_{\tau_i^0\le t}p_{1,i}$ at most by the mass of one block of the level $1$. As in the proof of Proposition~\ref{prop:Mexist}, for a further subsequence the measures $f_n(t)\dd v$ converge weakly for all $t\in[0,T+1]$ to radial measures $\mu_t$, which are weakly continuous in $t$, satisfy \eqref{eq:Mweak} with this $J$ and have the energy of $f_0$. (Here the kernels $K_\varphi$ for $A_\epsilon$ converge uniformly to the one for $A$, because $A_\epsilon=A$ on $[\epsilon,\infty)$ and $A_\epsilon\le A$, and the energy of the source tends to zero. For each $\varphi$ the functions $\int\varphi f_n(t)\dd v-J_n(t)\int\varphi b_{\epsilon_n}\dd v$ are Lipschitz continuous in $t$, uniformly in $n$, and $J_n\to J$ uniformly.)
+\emph{The limit.} For $n=1,2,\dots$ let $\epsilon_n\to0$ with $\epsilon_n\le\min\{\epsilon_0,2^{-R_{n+1}},2^{-B(d_n/2)-1}\}$, let $f_n$ be the solution with the source $\lambda_n$, and $J_n(t)=\lambda_n([0,t])$. An interval that is shorter than $g_k$ meets at most one block of the level $k\le n$, and so $J_n$ increases in it at most by $p_k$. Hence by Helly's theorem for a subsequence $J_n$ converges uniformly to a continuous function $J$, and $J\in\mathcal J_T$, because all blocks end before $T$. We have $|J-J_0|\le\eta$, because at each time $J_n$ differs from the step function $\sum_{\tau_i^0\le t}p_{1,i}$ at most by the mass of one block of the level $1$. As in the proof of Proposition~\ref{prop:Mexist}, for a further subsequence the measures $f_n(t)\dd v$ converge weakly for all $t\in[0,T+1]$ to radial measures $\mu_t$, which are weakly continuous in $t$, satisfy \eqref{eq:Mweak} with this $J$ and have the energy of $f_0$. (Here the kernels $K_\varphi$ for $A_\epsilon$ converge uniformly to the one for $A$, because $A_\epsilon=A$ on $[\epsilon,\infty)$ and $A_\epsilon\le A$, and the energy of the source tends to zero. For each $\varphi$ the functions $\int\varphi f_n(t)\dd v-J_n(t)\int\varphi b_{\epsilon_n}\dd v$ are Lipschitz continuous in $t$, uniformly in $n$, and $J_n\to J$ uniformly.)
 
 \emph{$J$ increases only on a Cantor set of measure zero.} For $k\le n$ the source $\lambda_n$ has $P_k$ blocks of the level $k$, where $P_1=N_1$ and $P_{k+1}=P_kN_{k+1}$ do not depend on $n$. They lie in disjoint closed intervals that are not longer than $d_k$. For a further subsequence these intervals converge for each $k$. Let $E_k$ be the union of the $P_k$ limits. Then $E_{k+1}\subset E_k$, and each interval of $E_k$ contains $N_{k+1}\ge2$ intervals of $E_{k+1}$, with distances of at least $g_{k+1}$. Since $N_{k+1}d_{k+1}\le N_{k+1}g_{k+1}=\frac14d_k$, the measure of $E_k$ is at most $P_kd_k\le4^{1-k}N_1d_1$. So $E=\bigcap_kE_k$ is a Cantor set of measure zero. A closed interval that does not meet $E$ does not meet $E_k$ for some $k$. Then $J_n$ is constant on it for large $n$, and so is $J$.
 
@@ -664,23 +678,562 @@ Let $A(r)=r^{-a}$, $0<a<2$, let $f_0$ be as in Theorem~\ref{thm:power}, and let 
 We take the approximate solutions with the initial state $f_0\,\mathbf 1_{\{|v|\ge\epsilon\}}+M\,b_\epsilon$ and without a source. Lemma~\ref{lem:Pmoment} and Proposition~\ref{prop:Pforget} hold for them with the same proofs, where $m$ is now a bound for $\int f_0\dd v+M$. By Proposition~\ref{prop:Pforget}(i) the integral of $f\log^+f$ at the time $t\in(0,1]$ is at most $B(t)$, uniformly in $\epsilon$, and after that the entropy does not increase. As above, a subsequence converges weakly for all $t$ to measures $\mu_t$ with $\mu_0=f_0\dd v+M\delta_0$, which are weakly continuous in $t$ and have no atom for $t>0$. The proof of Lemma~\ref{lem:Mdensity} gives the claim on each interval $[s,T]$ with $s>0$.
 \end{proof}
 \begin{remark}\label{rem:Pneeded}
-Let $f$ be a solution as in Theorem~\ref{thm:power} with $J\ne0$. Since its mass is not constant, the number of its collisions in $[0,T]$ is infinite. About the entropy of $f$ at the times at which $J$ increases we show only that it is bounded. By Corollary~\ref{cor:Hfails} the inequality for the entropy is false for some initial states. We have not shown that the entropy production is infinite.
+Let $f$ be a solution as in Theorem~\ref{thm:power} with $J\ne0$. Since its mass is not constant, the number of its collisions in $[0,T]$ is infinite. About the entropy of $f$ at the times at which $J$ increases we show only that it is bounded. By Corollary~\ref{cor:Hfails} the inequality for the entropy is false for some initial states. The entropy production is infinite by Theorem~\ref{thm:production}.
 \end{remark}
+
+\section{The creation of matter costs entropy production}\label{sec:production}
+In this section we prove Theorem~\ref{thm:production}. Let $A(r)=r^{-a}$ with $0<a<2$, and let $f(t,v)$ be a radial renormalized solution on $[0,T]$ with a finite entropy production. Let $m(t)\le m$ be its mass. We make no hypothesis on the sign of its change, and none on the entropy. We write $e=|v|^2$ for the energy, $\mathsf X=ff_*$, $\mathsf X'=f'f'_*$, and
+\[
+\mathfrak D(t)=\frac12\iiint A(|v-w|)\,\mathsf h[\mathsf X|\mathsf X']\dd\sigma\dd w\dd v,\qquad\mathsf h[x|y]=x\log\frac xy-x+y,
+\]
+for the entropy production at the time $t$, so that $\int_0^T\mathfrak D\dd t=\mathsf D_f([0,T])$. \emph{The constants $C,c>0$ depend only on $a$ and $m$.} Below there is a large number $n$. \emph{Constants that may depend also on $n$ and $T$ are called $C_n$.} This is important, because at the end $n$ tends to infinity. The letters $\theta$, $\kappa$, $\alpha$, $\Lambda$ and $m_j$ get a new meaning, and $E$, $F$ and $S$ are used for different quantities in different subsections, where they are defined.
+
+\subsection{Clusters with a largest height}
+We compare the dense part of the gas with a finite number of Maxwellians $\mathrm e^{\alpha-\theta|v|^2}$. We fix the number $\eta=\frac18$. Let $n\ge2$. We allow the \emph{lines} $l=\alpha-\theta e$ with $\theta\ge1$ and with a \emph{height} $\alpha\in[0,n-\eta]\cup\{n\}$, and the \emph{price} of such a line is
+\begin{equation}\label{eq:Gprice}
+\Pi(l)=\chi(\alpha)\Bigl(\frac\pi\theta\Bigr)^{3/2},\qquad\chi(\alpha)=\mathrm e^\alpha\ \text{ for }\alpha\le n-\eta,\qquad\chi(n)=\frac{\mathrm e^{n-\eta}}{1-\eta} .
+\end{equation}
+Since $\frac1{1-\eta}\ge\mathrm e^\eta$, we have $\int\mathrm e^l\dd v\le\Pi(l)\le2\int\mathrm e^l\dd v$. For a finite family of such lines let $\kappa=\max\{0,l_1,l_2,\dots\}$, and let $V_n(t)$ be the supremum of
+\[
+\Psi(t,(l_j))=\int f(t)\,\kappa\dd v-\sum_j\Pi(l_j)
+\]
+over all families. \emph{In words:} the dense part of the gas is divided into clusters, and each cluster counts about as much as the entropy of the Maxwellian with its mass and its energy (at the largest height and at the slope $1$ this is only a comparison). We have
+\begin{equation}\label{eq:Gentropy}
+0\le V_n(t)\le\int f(t)\,\min\{\log^+f(t),n\}\dd v .
+\end{equation}
+For, the empty family gives $0$. Since $\Pi(l_j)\ge\int\mathrm e^{l_j}\dd v$, we have $\Psi(t,(l_j))\le\int_{\{\kappa>0\}}(f\kappa-\mathrm e^\kappa)\dd v$, and $0<\kappa\le n$ there. \emph{So $V_n(t)$ is finite also if the entropy of $f(t)$ is infinite.} Since $0\le\kappa\le n$, we have $|V_n(t)-V_n(s)|\le n\,\|f(t)-f(s)\|_{L^1}$. So $V_n$ is continuous.
+\begin{lemma}[Optimal families]\label{lem:Gopt}
+The supremum is attained. In an optimal family we order the lines by $\theta_1<\dots<\theta_J$, and $I_j=(e_{j+1},e_j)$ is the interval with $l_j=\kappa>0$ (with $e_{J+1}=0$). Let $m_j$ and $E_j$ be the mass and the energy of $f(t)$ in $I_j$, $\bar e_j=E_j/m_j$, $P_j=\Pi(l_j)$, $R_j=m_j/P_j$, $\alpha_0=\theta_0=0$.
+\begin{itemize}
+\item[(a)] $R_j\ge1$. If $\alpha_j<n-\eta$, then $R_j=1$, and if $\alpha_j=n-\eta$, then $R_j\le\frac1{1-\eta}$. Only the innermost line can have the height $n$, and then $R_J$ can be large. If $\theta_j>1$, then $E_j=\frac3{2\theta_j}P_j$, that is, $\bar e_j=\frac3{2\theta_jR_j}\le\frac3{2\theta_j}$. (For $\theta_1=1$ we have only $E_1\ge\frac32P_1$, and this case is treated separately below.)
+\item[(b)] $(\theta_j-\theta_{j-1})(e_j-\bar e_j)\ge\frac1{R_j}$ for $j\ge1$, and $(\theta_j-\theta_{j-1})(\bar e_{j-1}-e_j)\ge1-\eta$ for $j\ge2$.
+\item[(c)] $\int f(t)\,(l-\kappa)_+\dd v\le\Pi(l)$ for each allowed line $l$.
+\item[(d)] $\alpha_j-\alpha_{j-1}=(\theta_j-\theta_{j-1})\,e_j\ge\eta$, and this is at least $1-\eta$ if $\alpha_j<n$. So $J\le2n+2$. If $j\ge2$ and $\theta_{j-1}>1$, then $\theta_{j-1}e_j\le\frac32$ and $\theta_j\ge(1+\frac23\eta)\,\theta_{j-1}$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+First we suppose that a family with these intervals is optimal. Omitting $l_j$ shows that $\int_{I_j}f\,(l_j-\max\{0,l_i:i\ne j\})\dd v\ge P_j$. This function is at most $l_j-l_{j-1}=(\theta_j-\theta_{j-1})(e_j-e)$ and, if there is a next line, at most $l_j-l_{j+1}=(\theta_{j+1}-\theta_j)(e-e_{j+1})$. We divide by $m_j$ and get the first claim in (b), and the second one with $\frac1{R_{j-1}}$ in place of $1-\eta$. The heights $\alpha_j$ increase strictly with $j$. So only $\alpha_J=n$ is possible, and for (b) it remains to prove (a). For $0<\alpha_j<n-\eta$ we vary $\alpha_j$ and get $m_j=P_j$. ($\alpha_j=0$ is impossible, since this line would be superfluous.) Let $\alpha_j=n-\eta$. Then $m_j\ge P_j$, because $\alpha_j$ may be made smaller. If we replace $\alpha_j$ by $n$, then the integral grows by at least $\eta\,m_j$ and the price by $\frac\eta{1-\eta}P_j$. So $m_j\le\frac1{1-\eta}P_j$. Let $\alpha_j=n$. If we replace $\alpha_j$ by $n-\eta$, then the integral decreases by at most $\eta\,m_j$ and the price by
+\[
+\Bigl(\frac1{1-\eta}-1\Bigr)\mathrm e^{n-\eta}\Bigl(\frac\pi{\theta_j}\Bigr)^{3/2}=\eta\,P_j .
+\]
+So $m_j\ge P_j$. If $\theta_j>1$, then we vary $\theta_j$ and get $E_j=\frac3{2\theta_j}P_j$. This is (a). (c) follows, because one can add $l$.
+
+(d) By (b) the difference of the heights is at least $\frac1{R_j}$, and this is at least $1-\eta$ if $\alpha_j<n$. If $\alpha_j=n$, then $\alpha_{j-1}\le n-\eta$. (For $j=1$ we use $n\ge2$.) Since $1-\eta\ge\frac12$, we get the bound for $J$. If $\theta_{j-1}>1$, then $e_j\le\bar e_{j-1}\le\frac3{2\theta_{j-1}}$, and so $\frac32(\theta_j/\theta_{j-1}-1)\ge\eta$.
+
+\emph{Existence.} Let $N$ be given. We consider a sequence of families with at most $N$ lines for which $\Psi$ tends to the supremum over such families, and a subsequence for which all heights and slopes converge in $[0,\infty]$. A line with $\theta\to\infty$ contributes at most $n$ times the mass of $f(t)$ in a ball whose radius tends to zero. So we can omit it. The limits of the other lines are allowed lines, and the limit family attains the supremum. A line that occurs twice, or a superfluous line, can be omitted with a profit. The proofs of (a), (b) and (d) only omit or change lines, and so they are true for this family. So it has at most $2n+2$ lines, the supremum is the same for all $N\ge2n+2$, and it is $V_n(t)$.
+\end{proof}
+\begin{lemma}[The times without an active cap]\label{lem:GZ}
+Let $\mathcal Z$ be the set of all $t\in[0,T]$ for which there is an optimal family with $\kappa(0)\le n-\eta$. It is closed. There is a number $C_n$ such that the mass $G_r(t)$ of $f(t)$ in $\{|v|\le r\}$ is at most $C_n\,r^3$ for all $t\in\mathcal Z$ and $0<r\le1$. If $t\notin\mathcal Z$, then $\kappa(0)=n$ for every optimal family.
+\end{lemma}
+\begin{proof}
+Let $t_k\to t$ with $t_k\in\mathcal Z$. As in the proof of the existence a subsequence of the optimal families at the times $t_k$ has a limit, for which $\Psi(t,\cdot)=\lim V_n(t_k)=V_n(t)$, and its heights are at most $n-\eta$. So $\mathcal Z$ is closed. For $r^2\le\frac\eta2$ we use Lemma~\ref{lem:Gopt}(c) with $l=n-\frac{\eta e}{2r^2}$. We have $l-\kappa\ge\frac\eta2$ for $e\le r^2$. So $\frac\eta2G_r(t)\le\Pi(l)=C_n\,r^3$. For larger $r$ the bound $G_r(t)\le m$ is enough. The last claim is clear, because $\kappa(0)$ is the largest height.
+\end{proof}
+
+
+\subsection{The balance, and the key inequality}
+For the function $\kappa$ of a family let
+\begin{equation}\label{eq:FQ}
+\mathcal Q_\kappa(t)=\frac12\iiint A(|v-w|)\,\mathsf X\,\bigl(\kappa(|v'|^2)+\kappa(|w'|^2)-\kappa(|v|^2)-\kappa(|w|^2)\bigr)\dd\sigma\dd v\dd w .
+\end{equation}
+Let $\varrho=\max\{|v|,|w|\}$. All four speeds are at most $\sqrt2\varrho$, and there $\kappa(|v|^2)$ has the Lipschitz constant $C_\kappa\varrho$, where $C_\kappa$ depends on the largest slope. So the absolute value of the bracket is at most $C_\kappa\varrho\,|v-w|$, and it is also at most $4n$. By Lemma~\ref{lem:Mmean} the integral converges. After the mean over the rotations its kernel is bounded, and $f\in C([0,T];L^1)$. So $\mathcal Q_\kappa(t)$ is continuous in $t$ and in the parameters $\alpha_j,\theta_j$ together, as long as the slopes are bounded. For $0\le s<t\le T$
+\begin{equation}\label{eq:Fbalance}
+\int\kappa\,(f(t)-f(s))\dd v=\kappa(0)\,(m(t)-m(s))+\int_s^t\mathcal Q_\kappa(\tau)\dd\tau .
+\end{equation}
+For, $\psi=\kappa(0)-\kappa$ satisfies $0\le\psi\le C_\kappa\min\{1,|v|^2\}$. As in the proof of Proposition~\ref{prop:critical} (there with $1-p$ in place of $\psi$) $\psi\,Q^\pm(f,f)$ are integrable, and the balance for $\psi$ holds (first with a cut-off at $|v|=R$, and then $R\to\infty$). We subtract it from $\kappa(0)$ times the change of the mass.
+\begin{proposition}[The entropy production pays for the exchange between the clusters]\label{prop:Gkey}
+There are constants $n_0$ and $C_1$, which depend only on $a$ and $m$, such that for all $t\in[0,T]$, all $n\ge n_0$ and every optimal family in Lemma~\ref{lem:Gopt}
+\[
+|\mathcal Q_\kappa(t)|\le C_1\,(1+V_n(t)+\mathfrak D(t)).
+\]
+\end{proposition}
+\emph{It is important that $C_1$ does not depend on $n$.} The proof begins in Section~\ref{sec:Cfacts}. First we show that this proposition is enough.
+
+\subsection{The flux through small spheres}
+For $0<y\le1$ let $p_y(v)=(1-|v|^2/y^2)_+$ and $\delta_y=p_y(v)+p_y(w)-p_y(v')-p_y(w')$, and let
+\[
+\mathcal F_y(t)=\iiint A(|v-w|)\,|\delta_y|\,f(t,v)f(t,w)\dd\sigma\dd v\dd w .
+\]
+\begin{lemma}\label{lem:Gflux}
+\begin{itemize}
+\item[(a)] For $\varrho>0$ let $N_\varrho(t)$ be the mass of $f(t)$ in $\{\varrho\le|v|\le2\varrho\}$. Then $\mathcal F_y(t)\le C+C\sum_\varrho\varrho^{-a}N_\varrho(t)$, where $\varrho=\frac y2,y,2y,\dots\le1$. In particular $\mathcal F_y(t)\le C\,y^{-a}$.
+\item[(b)] Let $0\le s<t\le T$, and let $\mathfrak D_{s,t}$ be the integral of $\mathfrak D$ over $[s,t]$. Then
+\[
+\Bigl|\int p_y\,(f(t)-f(s))\dd v-(m(t)-m(s))\Bigr|\le\min\Bigl\{\int_s^t\mathcal F_y\dd\tau,\ C\,\Bigl(\mathfrak D_{s,t}\int_s^t\mathcal F_y\dd\tau\Bigr)^{1/2}\Bigr\}.
+\]
+\item[(c)] Let $\tau_1\in\mathcal Z$, $0\le\tau_0<\tau_1$, $\ell=\tau_1-\tau_0$ and $0<y\le1$. Then
+\[
+\int_{\tau_0}^{\tau_1}\mathcal F_y\dd\tau\le C_n\,\ell+C\,\mathfrak D_{\tau_0,\tau_1}^{1/2}\,\ell^{3/2}\,y^{-3a/2} .
+\]
+\item[(d)] $\mathcal F_y(t)\le C_n\,y^2$ for $t\in\mathcal Z$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let $|v|\le|w|$. If all four speeds are at most $y$, or all are at least $y$, then $\delta_y=0$. So $\delta_y\ne0$ only if $|w|\ge\frac y{\sqrt2}$. We use Lemma~\ref{lem:Mmean} (the mean over the rotations of $w$).
+
+(a) The pairs with $|w|\le4y$ contribute at most $C\,y^{-a}$ times the mass in $\{\frac y{\sqrt2}\le|w|\le4y\}$. Let $\varrho\le|w|\le2\varrho$ with $\varrho\ge4y$. If $|v|\le2y$, then the kernel is at most $C\,\varrho^{-a}$. If $|v|>2y$, then $v'$ or $w'$ must have a speed below $y$. So $|v-w|\ge\frac12|w|$, and this has at most the probability $C\,y^2\varrho^{-2}$. Both parts are at most $C\,\varrho^{-a}N_\varrho$. For $|w|\ge1$ all is at most $C$.
+
+(b) The left side is $\frac12|P_y-R_y|$ by \eqref{eq:Mpbalance}, where $P_y$ and $R_y$ are the integrals of $A\,(\delta_y)_+ff_*$ and $A\,(\delta_y)_+f'f'_*$ over the times in $[s,t]$. (This balance uses only that $f$ is radial.) We have $P_y+R_y=\int_s^t\mathcal F_y\dd\tau$. By Jensen's inequality $(\sqrt{P_y}-\sqrt{R_y})^2\le\mathsf h[P_y|R_y]\le4\,\mathfrak D_{s,t}$, and $|P_y-R_y|\le|\sqrt{P_y}-\sqrt{R_y}|\,(2(P_y+R_y))^{1/2}$.
+
+(c) \emph{First we bound the mass at speeds about $\varrho\le\frac14$ at a time $\tau\in[\tau_0,\tau_1]$.} Let $\zeta=p_{4\varrho}-p_\varrho$. This function is not negative, it is at least $\frac34$ for $\varrho\le|v|\le2\varrho$, and it is zero for $|v|\ge4\varrho$. We use (b) for $p_{4\varrho}$ and $p_\varrho$ on $[\tau,\tau_1]$. In the difference the change of the mass drops out. With $\mathcal F_\varrho\le C\varrho^{-a}$ we get
+\begin{equation}\label{eq:Gshell}
+\tfrac34N_\varrho(\tau)\le\int\zeta f(\tau)\dd v\le\int\zeta f(\tau_1)\dd v+C\,(\mathfrak D_{\tau_0,\tau_1}\,\ell\,\varrho^{-a})^{1/2}\le C_n\,\varrho^3+C\,(\mathfrak D_{\tau_0,\tau_1}\,\ell)^{1/2}\varrho^{-a/2},
+\end{equation}
+because $\tau_1\in\mathcal Z$. For $\varrho\ge\frac14$ we use $N_\varrho\le m$. Now (a) gives $\mathcal F_y(\tau)\le C_n+C\,(\mathfrak D_{\tau_0,\tau_1}\,\ell)^{1/2}\sum_\varrho\varrho^{-3a/2}$, since $a<3$, and the sum is at most $C\,y^{-3a/2}$.
+
+(d) We use $G_r\le C_nr^3$ in the proof of (a). The pairs with $|w|\le4y$ contribute at most $C_ny^{6-a}$, the ones with $|v|\le2y$ and $\varrho\le|w|\le2\varrho$ at most $C_ny^3\varrho^{3-a}$, the ones with $|v|>2y$ at most $C\,y^2\varrho^{-2-a}\,C_n\varrho^6$, and the ones with $|w|\ge1$ at most $C_ny^3+C\,y^2$.
+\end{proof}
+\emph{The point in (c):} matter that comes in at $v=0$ and goes out there a short time later may be very dense, but it is seen by the sphere $|v|=y$ only through collisions in which one speed is at least about $y$. These cost entropy production.
+
+\begin{lemma}[No change of the mass on $\mathcal Z$]\label{lem:GnoZ}
+Let $\frac{3a}2<b<3$, and for $0<r\le1$ let $\rho=r^b$. We take out of $[0,T]$ all components of $[0,T]\setminus\mathcal Z$ with at least the length $\rho$, and the ones that contain $0$ or $T$. The rest can be divided into at most $C_n/\rho$ intervals $[s,t]$ with $s,t\in\mathcal Z$ and with at most the length $3\rho$. For $r\to0$
+\[
+\sum_{[s,t]}|m(t)-m(s)|\to0,\qquad\sum_{[s,t]}\ \int_{[s,t]\setminus\mathcal Z}\ \sup_{\sqrt\eta\,r\le y\le1}\mathcal F_y^{\,*}\ \dd\tau\to0 .
+\]
+Here $\mathcal F_y^{\,*}(\tau)=C_n+C(\mathfrak D_{\tau_0,\tau_1}\,\ell)^{1/2}y^{-3a/2}$ is the bound for $\mathcal F_y(\tau)$ from the proof of Lemma~\ref{lem:Gflux}(c), for $\tau$ in the component $(\tau_0,\tau_1)$ of the length $\ell$.
+\end{lemma}
+\begin{proof}
+The rest consists of at most $T/\rho+1$ closed intervals with ends in $\mathcal Z$, in which each component of the complement of $\mathcal Z$ is shorter than $\rho$. So from each point $s$ of $\mathcal Z$ in it one can go on to a point of $\mathcal Z$ in $[s+\rho,s+2\rho]$, until less than $3\rho$ is left. Let $\ell_k<\rho$, $k=1,2,\dots$, be the lengths of the components in the rest, and let $D_k$ be the integral of $\mathfrak D$ over them. The second sum is at most
+\[
+C_n\sum_k\ell_k+C\,r^{-3a/2}\sum_kD_k^{1/2}\ell_k^{3/2}\le C_n\sum_k\ell_k+C\,r^{-3a/2}\,\rho\,\Bigl(\sum_kD_k\Bigr)^{1/2}\Bigl(\sum_k\ell_k\Bigr)^{1/2}.
+\]
+It tends to zero, because $\sum_k\ell_k\to0$ for $\rho\to0$ and $b>\frac{3a}2$. By Lemma~\ref{lem:Gflux}(b) with $y=r$ we have $|m(t)-m(s)|\le G_r(s)+G_r(t)+\int_s^t\mathcal F_r\dd\tau$ for each of the intervals. So by Lemma~\ref{lem:Gflux}(d) the first sum is at most $C_nr^3/\rho+C_n\,T\,r^2$ plus the second sum, and $b<3$.
+\end{proof}
+\emph{Such a number $b$ exists exactly for $a<2$.} We have not supposed that the mass has a bounded variation.
+
+\subsection{Proof of Theorem~\ref{thm:production} from Proposition~\ref{prop:Gkey}}
+The number $n\ge n_0$ is fixed at first. Let $\Gamma(t)=C_1(1+V_n(t)+\mathfrak D(t))$, so that $|\mathcal Q_\kappa(t)|\le\Gamma(t)$ for the optimal families. This function is integrable. By the theorem of Vitali and Carath\'eodory there is a lower semicontinuous function $\psi:[0,T]\to(0,\infty]$ with $\psi>\Gamma$ where $\Gamma<\infty$, $\psi=\infty$ where $\Gamma=\infty$, and $\int_0^T\psi\dd t\le\int_0^T\Gamma\dd t+1$. Let $H(t)=V_n(t)-n\,m(t)$. For $s<t$ and functions $\kappa_s,\kappa_t$ of optimal families at the times $s$ and $t$ we have by \eqref{eq:Fbalance}
+\begin{equation}\label{eq:Gtwo}
+\kappa_s(0)\,(m(t)-m(s))+\int_s^t\mathcal Q_{\kappa_s}\dd\tau\le V_n(t)-V_n(s)\le\kappa_t(0)\,(m(t)-m(s))+\int_s^t\mathcal Q_{\kappa_t}\dd\tau .
+\end{equation}
+
+\emph{Step 1: outside of $\mathcal Z$.} (If $\mathcal Z$ is empty, then this step for the interval $[0,T]$ is enough.) Let $[s_0,t_0]$ be an interval whose interior does not meet $\mathcal Z$. \emph{We show $|H(t_0)-H(s_0)|\le\int_{s_0}^{t_0}\psi\dd\tau$.} By continuity we may suppose that $[s_0,t_0]$ does not meet $\mathcal Z$. Let $g(t)=H(t)+\int_{s_0}^t\psi\dd\tau$. For each $s$ in the interval $\kappa_s(0)=n$, and so $g(t)-g(s)\ge\int_s^t(\mathcal Q_{\kappa_s}+\psi)\dd\tau$ for $t>s$. The function $\mathcal Q_{\kappa_s}(\tau)$ is finite and continuous in $\tau$, $\psi$ is lower semicontinuous, and $\mathcal Q_{\kappa_s}(s)+\psi(s)>0$ by Proposition~\ref{prop:Gkey}. So $g(t)>g(s)$ for all $t>s$ that are near to $s$. Hence the last point at which $g$ has its maximum over $[s_0,t_0]$ is $t_0$, and $g(s_0)\le g(t_0)$. In the same way the right side of \eqref{eq:Gtwo} shows for $\tilde g(t)=H(t)-\int_{s_0}^t\psi\dd\tau$ that $\tilde g(s)>\tilde g(t)$ for all $s<t$ that are near to $t$. So the first point at which $\tilde g$ has its maximum is $s_0$, and $\tilde g(t_0)\le\tilde g(s_0)$.
+
+\emph{Step 2: the short intervals.} Let $r$, $\rho$ and the intervals $[s,t]$ be as in Lemma~\ref{lem:GnoZ}. \emph{We show}
+\begin{equation}\label{eq:Gshort}
+\limsup_{r\to0}\Bigl|\sum_{[s,t]}(H(t)-H(s))\Bigr|\le\int_{\mathcal Z}\Gamma\dd\tau .
+\end{equation}
+For each interval we take an optimal family at the time $s\in\mathcal Z$ with $\kappa_s(0)\le n-\eta$, and we omit all lines with $\theta_j>r^{-2}$. Let $\kappa_s^r$ belong to the other ones. It differs from $\kappa_s$ only for $e\le n\,r^2$. So we lose at most $n$ times the mass of $f(s)$ there, that is, $C_n\,r^3$, and as in \eqref{eq:Gtwo}
+\[
+V_n(t)-V_n(s)\ge\kappa_s^r(0)\,(m(t)-m(s))+\int_s^t\mathcal Q_{\kappa_s^r}\dd\tau-C_n\,r^3 .
+\]
+The sum of the errors is at most $C_n\,r^3/\rho$, and the sum of $n\,|m(t)-m(s)|$ tends to zero. For the integrals we write
+\begin{equation}\label{eq:Gkinks}
+\kappa_s^r=\sum_jd_j\,p_{y_j},\qquad y_j=\sqrt{e_j},\qquad d_j=(\theta_j-\theta_{j-1})\,e_j=\alpha_j-\alpha_{j-1},\qquad\sum_jd_j\le n .
+\end{equation}
+By Lemma~\ref{lem:Gopt}(d) $d_j\ge\eta$, and so $e_j\ge\eta\,\theta_j^{-1}\ge\eta\,r^2$. Hence $|\mathcal Q_{\kappa_s^r}(\tau)|\le\frac12\sum_jd_j\,\mathcal F_{y_j}(\tau)$ with $y_j\ge\sqrt\eta\,r$. (For $y_j\ge1$ we have $\mathcal F_{y_j}\le C$, with the same definition and the same proof, and this is enough below, on $\mathcal Z$ and on the short components.) By Lemma~\ref{lem:GnoZ} the times outside of $\mathcal Z$ contribute a sum that tends to zero.
+
+Let $\tau\in\mathcal Z$. By Lemma~\ref{lem:Gflux}(d) $|\mathcal Q_{\kappa_s^r}(\tau)|\le C_n$. Let $r\to0$ along a sequence for which $\mathcal Q_{\kappa_s^r}(\tau)$ tends to its lower limit, where $s=s(r)\le\tau$ belongs to the interval that contains $\tau$. Then $s\to\tau$. As in the proof of Lemma~\ref{lem:GZ} a subsequence of the families converges to an optimal family at the time $\tau$ with a function $\kappa$, if we omit the lines with slopes that tend to infinity. The kinks of these lines have $y_j\to0$, because $e_j\le n/\theta_j$, and they contribute at most $C_n\,y_j^2\to0$ to $\mathcal Q_{\kappa_s^r}(\tau)$, again by Lemma~\ref{lem:Gflux}(d). So $\mathcal Q_{\kappa_s^r}(\tau)\to\mathcal Q_\kappa(\tau)\ge-\Gamma(\tau)$. By Fatou's lemma the lower limit of the sum of the integrals over $[s,t]\cap\mathcal Z$ is at least $-\int_{\mathcal Z}\Gamma\dd\tau$. This is the lower bound in \eqref{eq:Gshort}. The upper bound follows in the same way with the optimal families at the times $t$ and with the other sign in Proposition~\ref{prop:Gkey}.
+
+\emph{Step 3.} The interval $[0,T]$ consists of the intervals in Lemma~\ref{lem:GnoZ} and of a finite number of intervals as in Step 1. So $|H(T)-H(0)|\le2\int_0^T\Gamma\dd t+1$, and
+\[
+n\,|m(T)-m(0)|\le V_n(T)+V_n(0)+2C_1\int_0^T(1+V_n+\mathfrak D)\dd t+1 .
+\]
+Now we divide by $n$ and let $n\to\infty$. By \eqref{eq:Gentropy}
+\[
+\frac1n\,V_n(t)\le\int f(t)\,\min\Bigl\{\frac1n\log^+f(t),\,1\Bigr\}\dd v\le m,
+\]
+and this integral tends to zero for each $t$, because $f(t)$ is integrable. By dominated convergence the right side divided by $n$ tends to zero, and so $m(T)=m(0)$. The same is true for each $t$ in place of $T$.\qed
+
+\begin{corollary}[The logarithmic moment near $v=0$]\label{cor:Gnoentropy}
+Let also $\int f(0)\log^+f(0)\dd v$ be finite. Then
+\[
+\sup_{0\le t\le T}\ \int_{\{|v|<r\}}f(t,v)\,\log\frac1{|v|}\dd v\to0\qquad\text{for }r\to0 .
+\]
+\end{corollary}
+\begin{proof}
+The mass is constant. So the first terms on both sides of \eqref{eq:Gtwo} are zero, and Step 1 works on every interval $[s,t]\subset[0,T]$ with $V_n$ in place of $H$. There we choose functions $\psi$ for which the integral of $\psi-\Gamma$ is arbitrarily small. This gives $|V_n(t)-V_n(s)|\le\int_s^tC_1(1+V_n+\mathfrak D)\dd\tau$ for $s<t$. Since $V_n(0)\le\int f(0)\log^+f(0)\dd v$, Gronwall's lemma shows that $V_n(t)\le C'$, where $C'$ does not depend on $n$ and $t$. Let $V^{(n)}(t)$ be the supremum of $\int f(t)\kappa\dd v-\sum_j\mathrm e^{\alpha_j}(\pi/\theta_j)^{3/2}$ over all finite families of lines with $\theta_j\ge1$ and heights $0\le\alpha_j\le n$. Since $\chi(n)\ge\mathrm e^n$, we have $V^{(n-\eta)}\le V_n\le V^{(n)}$. So $V_n$ and $V^{(n)}$ have the same finite limit $V$ for $n\to\infty$, and $|V(t)-V(s)|\le\int_s^tC_1(1+C'+\mathfrak D)\dd\tau$. Hence $V$ is continuous. The functions $V^{(n)}$ are continuous too, and they increase with $n$. By Dini's theorem $\varepsilon_n=\sup_t(V-V^{(n)})$ tends to zero.
+
+Let $k_0$ be the smallest integer with $k_0\log2\ge n+3$, and let $k_1>k_0$. To a family for $V^{(n)}(t)$ with the function $\kappa\le n$ we add the lines $2k\log2-4^ke$ for $k_0\le k\le k_1$. Their prices are $\pi^{3/2}2^{-k}$. For $2^{-k-1}\le|v|\le2^{-k}$ the line with the number $k$ is at least $2\log\frac1{|v|}-3\ge\kappa+\log\frac1{|v|}$. We take the supremum over the families for $V^{(n)}(t)$ and let $k_1\to\infty$. So
+\[
+\int_{\{|v|\le2^{-k_0}\}}f(t,v)\,\log\frac1{|v|}\dd v\le V(t)-V^{(n)}(t)+2\pi^{3/2}\,2^{-k_0}\le\varepsilon_n+2\pi^{3/2}\,2^{-k_0}\qquad\text{for all }t .\qedhere
+\]
+\end{proof}
+\emph{In words:} a small dense core with a logarithmic moment that is not small can neither come out of the point $v=0$ nor disappear there. (The corollary does not say that the integral of $f\log^+f$ over small balls is small.)
+
+\subsection{More facts about optimal families}\label{sec:Cfacts}
+\emph{From now on the time $t$, the number $n\ge n_0$ and the optimal family are fixed.} The family is not empty, else $\mathcal Q_\kappa(t)=0$. Let $\mu$ be the distribution of the energy $e=|v|^2$ under $f(t,v)\dd v$, that is, $\dd\mu=2\pi\sqrt e\,f\dd e$. Let
+\[
+\Lambda_j=\theta_je_j,\qquad q_{ji}=m_j\,m_i\,\theta_i^{a/2}\quad\text{for }i<j .
+\]
+\emph{The number $q_{ji}$ is, up to a constant factor, the rate at which the particles of the cluster $i$ hit the ones of the cluster $j$ inside of it. The number $R_j\ge1$ says how much denser the cluster $j$ is than its line,} and for the innermost cluster it can be very large. We have $\int f\kappa\dd v=V_n(t)+\sum_jP_j\le V_n(t)+m$.
+\begin{lemma}\label{lem:Cfacts}
+\begin{itemize}
+\item[(a)] All ends satisfy $e_j\le C$. If $s>0$ and $\kappa(s)\le n-\frac\eta3$, then $\mu([s,2s])\le C\,s^{3/2}\,\mathrm e^{\kappa(s)}$.
+\item[(b)] $\Lambda_j\ge\eta$ for all $j$. For $i<j$ we have $\theta_ie_j\le\theta_ie_{i+1}\le C$, $\theta_j\ge(1+c)\theta_i$ and $\alpha_j-\alpha_i\ge\eta(j-i)$.
+\item[(c)] If $s>0$ belongs to the closure of $I_i$, then $s^{(3-a)/2}\,\mathrm e^{\kappa(s)}\le C\,\theta_i^{-(3-a)/2}\,\mathrm e^{\alpha_i}\le C\,m_i\,\theta_i^{a/2}$. If $i$ is not the last index, then also $m_i\,\theta_i^{a/2}\le C\,\theta_i^{-(3-a)/2}\,\mathrm e^{\alpha_i}$.
+\item[(d)] If $i$ is not the last index, then $\displaystyle\int_{I_i}e^{-a/2}\dd\mu\le C\,m_i\,\theta_i^{a/2}$. Moreover $\displaystyle\int_{\{e\ge e_1\}}e^{-a/2}\dd\mu\le C$. For $j\ge2$ at least one half of the mass $m_j$ has the energy $e\le\frac3{R_j\theta_j}$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) Let $l_j$ be the line with $l_j(s)=\kappa(s)>0$. Since $\pi^{3/2}\mathrm e^{\alpha_j}\theta_j^{-3/2}\le P_j\le m$ and $\alpha_j=\kappa(s)+\theta_js$, we have $\kappa(s)\le C+\frac32\log\theta_j-\theta_js$. For $s=e_1$ and $j=1$ this gives $e_1\le C$. It also shows that $\kappa(s)\le C_s$, where $C_s$ depends only on $s$ and decreases in $s$. For the second claim let first $s\ge1$ and $s\ge e_1$. Then $\kappa(s)=0$, and the claim is trivial. For $s$ in a bounded interval away from zero we use Lemma~\ref{lem:Gopt}(c) with $l(e)=\kappa(s)+1+2s-e$, whose height is at most $C\le n-\eta$ if $n_0$ is large. Let now $s\le\frac\eta{12}$. If $\kappa(s)\le n-4$, we use $l(e)=\kappa(s)+3-\frac es$. If $\kappa(s)>n-4$, we use $l(e)=n-\frac{\eta e}{12s}$. On $[s,2s]$ it is at least $n-\frac\eta6\ge\kappa(s)+\frac\eta6$, and so $\mu([s,2s])\le C\,s^{3/2}\mathrm e^n\le C\,s^{3/2}\mathrm e^{\kappa(s)}$.
+
+(b) If $\theta_i>1$, then $e_{i+1}\le\bar e_i\le\frac3{2\theta_i}$, because $I_i$ lies beyond $e_{i+1}$. If $\theta_i=1$, then $\theta_ie_{i+1}\le e_1\le C$. The rest follows from Lemma~\ref{lem:Gopt}(d).
+
+(c) With $z=\theta_is$ we have $\alpha_i=\kappa(s)+z$, and so $\theta_i^{-(3-a)/2}\mathrm e^{\alpha_i}=s^{(3-a)/2}\mathrm e^{\kappa(s)}\,z^{-(3-a)/2}\mathrm e^z$, where the last factor $z^{-(3-a)/2}\mathrm e^z$ is at least $c$. The other claims follow from $m_i=R_iP_i$, since $R_i\le2$ if $i$ is not the last index.
+
+(d) The energies $e\ge1/\theta_i$ contribute at most $m_i\theta_i^{a/2}$. For the other ones we use (a) for $s=e_{i+1},2e_{i+1},\dots$ up to $1/\theta_i$, with $\kappa(s)\le\alpha_i\le n-\eta$, and get at most $C\theta_i^{-(3-a)/2}\mathrm e^{\alpha_i}$. The second claim is (a) with $\kappa(s)=0$, since $a<3$. The last one follows from $\bar e_j\le\frac3{2R_j\theta_j}$, since $\theta_j>1$ for $j\ge2$.
+\end{proof}
+By (T) we mean Lemma~\ref{lem:Cfacts}(a). \emph{It holds outside of the innermost cluster, and for $\theta_js\ge\frac\eta3$ also in it.} If we scale such that $\theta_j=P_j=1$, then $c\le\mathrm e^{\alpha_j}\le C$, and (T) says that the mass in $\{s\le e\le s+1\}$ is at most $C\,s^{3/2}\,\mathrm e^{-\min\{s,\Lambda_j\}}$ for $s\ge\frac32$, $s\ge e_{j+1}$, \emph{with a constant that does not depend on $R_j$.}
+
+\subsection{Collisions of radial functions}\label{sec:Ccollisions}
+Let $x=|v|^2$ and $y=|w|^2$ be the energies before a collision, $x'=|v'|^2$ and $y'=|w'|^2$ the ones after it, and $S=x+y=x'+y'$. For $\Phi\ge0$ we have
+\begin{equation}\label{eq:Fenergies}
+\iiint|v-w|\,\Phi(x,y,x',y')\dd\sigma\dd v\dd w=c_0\iiint\min\{\sqrt x,\sqrt y,\sqrt{x'},\sqrt{y'}\}\;\Phi(x,y,x',y')\dd x\dd y\dd x',
+\end{equation}
+where $y'=x+y-x'\ge0$ and $c_0>0$ is a number. For, let $z=|v-w|$ and $u=|v+w|$, so that $z^2+u^2=2S$. For given $v$, $w$ the energy $x'$ is uniformly distributed on the interval with the center $\frac S2$ and the length $zu$. For given $x,y$ the mean over the angle between $v$ and $w$ is the one with $\frac{z\dd z}{2\sqrt{xy}}$, and $z\dd z=-u\dd u$. So for each function $B(z)\ge0$ the density of $x'$, multiplied by $B(z)$, has the mean
+\begin{equation}\label{eq:Cdensity}
+\frac1{2\sqrt{xy}}\int_JB(z)\,z^{-1}\dd u,
+\end{equation}
+where $J$ is the set of all $u$ with $|\sqrt x-\sqrt y|\le u\le\sqrt x+\sqrt y$ and $|2x'-S|\le zu$. The last condition means $|\sqrt{x'}-\sqrt{y'}|\le u\le\sqrt{x'}+\sqrt{y'}$. Since $x+y=x'+y'$, one of these two intervals contains the other one, and $J$ is the smaller one. Its length is twice the smallest of the four roots.
+\begin{lemma}\label{lem:Ckernel}
+\begin{itemize}
+\item[(a)] For given $v,w$ the probability of $\frac S3\le x'\le\frac{2S}3$ is at least $\frac13$.
+\item[(b)] Let $x,y\ge\frac S4$ and $\delta>0$. The integral of $A(|v-w|)$ over the $\sigma$ with $x'\le\delta$ has at most the mean value $C\,S^{-a/2}(\delta/S)^{3/2}$ over the rotations of $w$.
+\item[(c)] Let $x\le y$. On $\{x'\le x,\ x'\le\frac S5\}$ the density of $x'$, multiplied by $A(|v-w|)$, has at most the mean value $C\,S^{-1-a/2}\sqrt{x'/x}$ over the rotations of $w$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+We have $zu\le S$, and this gives (a). For $\delta\ge\frac S{16}$ (b) follows from Lemma~\ref{lem:Mmean}. Let $\delta<\frac S{16}$. If $x'\le\delta$ is possible, then $\frac14(z-u)^2=\frac12(S-zu)\le\delta$. So $zu\ge\frac78S$ and $z\ge\frac12\sqrt S$, and $A(z)\le C\,S^{-a/2}$. For given $v,w$ the probability of $x'\le\delta$ is at most $\delta/(zu)\le2\delta/S$. Finally $|v\cdot w|=\frac14|u^2-z^2|\le\frac12\sqrt\delta\,(u+z)\le\sqrt{\delta S}$, while $|v||w|\ge\frac{\sqrt3}4S$. For a random direction of $w$ this has at most the probability $C\sqrt{\delta/S}$.
+
+(c) We use \eqref{eq:Cdensity} with $B=A$. Here $x'$ is the smallest of the four energies, so that $J$ has the length $2\sqrt{x'}$ and $u\le\sqrt{x'}+\sqrt{y'}$ in $J$. Hence $z^2=2S-u^2\ge(\sqrt{y'}-\sqrt{x'})^2\ge\frac14y'\ge cS$, because $x'\le\frac14y'$. Since $y\ge\frac S2$, we get at most $C\,(xS)^{-1/2}\,\sqrt{x'}\,S^{-(1+a)/2}$.
+\end{proof}
+For a set $\mathcal S$ of collisions $(v,w,\sigma)$ let $\mathcal A$ and $\mathcal B$ be the integrals of $A(|v-w|)\mathsf X$ and $A(|v-w|)\mathsf X'$ over $\mathcal S$. (In all sets below for which we use them one of the energies has a positive lower bound, and so they are finite.) We exchange the velocities before and after the collision: $\mathcal B$ is the integral of $A(|v-w|)\mathsf X$ over the reversed collisions. Let $\mathfrak D(\mathcal S)$ be the integral of $A(|v-w|)\,\mathsf h[\mathsf X|\mathsf X']$ over $\mathcal S$. For disjoint sets the sum of the $\mathfrak D(\mathcal S)$ is at most $2\,\mathfrak D(t)$. By Jensen's inequality (as in Section~\ref{sec:finiteD}) $\mathfrak D(\mathcal S)\ge\mathsf h[\mathcal A|\mathcal B]$, and so
+\begin{equation}\label{eq:Cjensen}
+\mathcal A\ge\mathrm e^u\,\mathcal B,\ u\ge1\quad\Longrightarrow\quad\mathfrak D(\mathcal S)\ge\tfrac13\,u\,\mathcal A .
+\end{equation}
+\emph{The loss in one collision.} Let $x\le y$ and
+\[
+\Delta=\kappa(x)+\kappa(y)-\kappa(x')-\kappa(y') .
+\]
+If $x$ and $y$ are in the same interval $I_j$, or both beyond $e_1$, then $\Delta\le0$, because $\kappa\ge l_j$ and $\kappa\ge0$. If $x'$ or $y'$ is larger than $y$, then $\Delta\le0$, because $\kappa$ is convex. So let $\Delta>0$. \emph{Then $x\in I_j$ for some $j$, $y>e_j$, and $x<x',y'<y$.} We have
+\begin{equation}\label{eq:Closs}
+\Delta\le\kappa(x)-\kappa(\min\{x',y'\})\le\kappa(x)-\kappa(y),\qquad\Delta\le\theta_j(y-e_j),
+\end{equation}
+because $\kappa$ decreases, and because $\kappa(x')+\kappa(y')\ge l_j(x)+l_j(y)$, so that $\Delta\le\kappa(y)-l_j(y)\le\kappa(e_j)-l_j(y)$.
+
+The exchange of the velocities gives
+\begin{equation}\label{eq:CQ}
+-\mathcal Q_\kappa(t)=\frac12\iiint_{\{\Delta>0\}}A(|v-w|)\,(\mathsf X-\mathsf X')\,\Delta\dd\sigma\dd v\dd w .
+\end{equation}
+\begin{proposition}\label{prop:Ctwo}
+There are constants $C$, $C_6$ and $C_7$ such that
+\begin{gather}
+\iiint_{\{\Delta>0\}}A(|v-w|)\,\mathsf X\,\Delta\dd\sigma\dd v\dd w\le C\,(1+V_n(t)+\mathfrak D(t))+C\sum_{i<j}q_{ji},\label{eq:Call}\\
+\mathcal Q_\kappa(t)\le C\,(1+V_n(t)+\mathfrak D(t))+C\sum_{i<j}q_{ji},\label{eq:Cgain}\\
+\sum_{i<j}q_{ji}\le C\,\mathfrak D(t)+2\sum_{\substack{i<j,\ \alpha_j-\alpha_i<C_6\\ R_j\le C_7}}q_{ji}.\label{eq:Clarge}
+\end{gather}
+\end{proposition}
+By Corollary~\ref{cor:Gpairs} with $K=\max\{2,C_6,C_7\}$ the last sum is at most $C\,(1+\mathfrak D(t))$. Since $-\mathcal Q_\kappa(t)$ is at most the left side of \eqref{eq:Call}, \emph{these facts together are Proposition~\ref{prop:Gkey}.} We begin with Corollary~\ref{cor:Gpairs}, for which the central densities of the two clusters are comparable.
+
+\subsection{An exponential is one cluster}
+For $M,E>0$ let
+\begin{equation}\label{eq:GW}
+\mathcal W(M,E)=\sup\Bigl\{\alpha M-\theta E-\chi(\alpha)\Bigl(\frac\pi\theta\Bigr)^{3/2}:\ \alpha\in(-\infty,n-\eta]\cup\{n\},\ \theta>0\Bigr\}.
+\end{equation}
+\emph{This is the value of the best line for the mass $M$ and the energy $E$.} On $\{\alpha\le n-\eta\}$ the function in the braces is strictly concave in $(\alpha,\theta)$, because $\mathrm e^\alpha\theta^{-3/2}$ is the exponential of a convex function. The supremum is attained. For a maximal line, with $P=\Pi(l)$ and $R=M/P$, we have $E=\frac3{2\theta}P$ and one of three cases: $\alpha<n-\eta$ and $R=1$ (a \emph{free} line), or $\alpha=n-\eta$ and $1\le R\le\frac1{1-\eta}$, or $\alpha=n$ and $R\ge1$. This follows as in Lemma~\ref{lem:Gopt}. For a fixed $\alpha$ the best slope is given by $\theta^{5/2}=\frac32\pi^{3/2}\chi(\alpha)/E$, and the value is
+\begin{equation}\label{eq:Gfixed}
+\alpha M-\tfrac52P=\alpha M-k_0\,\chi(\alpha)^{2/5}E^{3/5}\qquad\text{with a number }k_0>0 .
+\end{equation}
+$\mathcal W(M,E)$ is continuous in $M$, $E$ and $n$, also at $n=\infty$, where all lines are free.
+\begin{lemma}[An exponential does not split]\label{lem:Gsplit}
+Let $I\subset[0,\infty)$ be an interval, let $F(v)=H\mathrm e^{-s|v|^2}$ for $|v|^2\in I$ with $H>0$, $s\in\R$, and $F(v)=0$ elsewhere, and let $F$ have finite mass and energy. Let $b$ be an interior point of $I$, and let $(M_1,E_1)$ and $(M_2,E_2)$ be mass and energy of $F$ in $\{|v|^2<b\}$ and in $\{|v|^2>b\}$. Then
+\[
+\mathcal W(M_1+M_2,E_1+E_2)>\mathcal W(M_1,E_1)+\mathcal W(M_2,E_2).
+\]
+\end{lemma}
+\begin{proof}
+Let $M=M_1+M_2$ and $E=E_1+E_2$, and let $W(b)$ be the left side minus the right side. It is continuous and tends to zero at the ends of $I$, because $M_j$, $E_j$ and $M_j\log(E_j/M_j)$ tend to zero for the part that disappears. If the claim is false, then $W$ has a minimum at an interior point $b$ with $W(b)\le0$. Let $l_1,l_2$ be maximal lines for the two parts at this $b$, with $\alpha_j,\theta_j,P_j,R_j$, let $\bar e_j=E_j/M_j=\frac3{2\theta_jR_j}$ and $y_j=b/\bar e_j$. So $y_2<1<y_1$. We write $F(b)$ for the value at the energy $b$. Then $\omega=2\pi\sqrt b\,F(b)$ is the density of the mass at this energy.
+
+\emph{Omitting $l_1$.} If we use $l_2$ for both parts, we get $0\ge W(b)\ge P_1-\int_{\{e<b\}}F\,(l_1-l_2)\dd v$.
+
+\emph{Moving $b$.} We keep the kind of each line: a free line is the maximum over all $(\alpha,\theta)$ with the price $\mathrm e^\alpha(\pi/\theta)^{3/2}$, for the other two kinds $\alpha$ is fixed and $\theta$ is optimal. The sum of these two values is a smooth function of $b$. Near our $b$ it is at most $\mathcal W(M_1,E_1)+\mathcal W(M_2,E_2)$, with equality at our $b$. So it has a maximum there. If $b$ grows, matter of the energy $b$ goes over from the second part to the first one. So the first derivative is $\omega\,(l_1(b)-l_2(b))$. Hence $l_1(b)=l_2(b)$ and $l_1-l_2=(\theta_1-\theta_2)(b-e)$. So omitting $l_1$ gives
+\begin{equation}\label{eq:Gomit}
+(\theta_1-\theta_2)(b-\bar e_1)\ge\frac1{R_1}.
+\end{equation}
+It follows that $\theta_1>\theta_2$, $\alpha_1-\alpha_2=(\theta_1-\theta_2)\,b>0$, and $\frac3{2R_1}(y_1-1)=\theta_1(b-\bar e_1)>\frac1{R_1}$. \emph{So $y_1>\frac53$.}
+
+\emph{Case 1: $\alpha_2<n-\eta$.} Then $l_2$ is free and $R_2=1$. We add a mass $\dd\varepsilon$ of the energy $b$ to the part $j$. For a free line $l_j(b)=\log M_j-\frac32\log\bar e_j-\frac{3b}{2\bar e_j}+\mathrm{const}$ grows by $\frac{\dd\varepsilon}{M_j}(1+\frac32(y_j-1)^2)$. For a fixed $\alpha$ we have $\dd\theta/\theta=-\frac25\dd E/E$, and so $l_j(b)$ grows by
+\[
+\frac25\,\frac{\theta_jb^2}{E_j}\dd\varepsilon=\frac{\dd\varepsilon}{M_j}\cdot\frac{3y_j^2}{5R_j} .
+\]
+The second derivative at the maximum is not positive, and this means
+\begin{equation}\label{eq:FWsecond}
+\theta_1-\theta_2\ge\omega\,\Bigl(\frac{p_1}{M_1}+\frac{p_2}{M_2}\Bigr),
+\end{equation}
+where $p_2=1+\frac32(y_2-1)^2$, and $p_1=1+\frac32(y_1-1)^2$ or $p_1=\frac{3y_1^2}{5R_1}$. In both cases $p_1>y_1/R_1$, since $y_1>\frac53$ (and $R_1=1$ for a free line).
+
+Now we integrate $\frac{\dd}{\dd e}\bigl(e^{3/2}\mathrm e^{-se}\bigr)=(\frac32-se)\sqrt e\,\mathrm e^{-se}$ over the two parts of $I$. The boundary terms at the ends of $I$ have a good sign, and with $\tau=\frac23sb$ we get
+\[
+\frac{\omega b}{M_1}\ge\frac32-s\bar e_1=\frac32\Bigl(1-\frac\tau{y_1}\Bigr),\qquad\frac{\omega b}{M_2}\ge s\bar e_2-\frac32=\frac32\Bigl(\frac\tau{y_2}-1\Bigr).
+\]
+We multiply \eqref{eq:FWsecond} by $\frac23b$. Since $\frac23\theta_jb=y_j/R_j$, we get
+\[
+\frac{y_1}{R_1}-y_2\ge p_1\Bigl(1-\frac\tau{y_1}\Bigr)_++p_2\Bigl(\frac\tau{y_2}-1\Bigr)_+ .
+\]
+\emph{This is false for every $\tau\in\R$.} For $\tau=y_2$ the right side is $p_1(y_1-y_2)/y_1>(y_1-y_2)/R_1\ge y_1/R_1-y_2$, because $R_1\ge1$. For $\tau=y_1$ it is $p_2(y_1-y_2)/y_2>y_1-y_2\ge y_1/R_1-y_2$, because $p_2\ge1>y_2$. Between these two values the right side is linear in $\tau$. For $\tau<y_2$ it is larger than at $y_2$, and for $\tau>y_1$ larger than at $y_1$.
+
+\emph{Case 2: $\alpha_2=n-\eta$.} Then $\alpha_1=n$ and $(\theta_1-\theta_2)\,b=\eta$. Let $z=E_1/E_2$. We use the height $n$ for both parts together. By \eqref{eq:Gfixed}, $\chi(n-\eta)=(1-\eta)\chi(n)$ and $M_2\ge P_2$
+\[
+0\ge W(b)\ge\eta M_2-\tfrac52P_2\Bigl(\frac{(1+z)^{3/5}-z^{3/5}}{(1-\eta)^{2/5}}-1\Bigr)\ge\tfrac52P_2\Bigl(1+\tfrac25\eta-\frac{(1+z)^{3/5}-z^{3/5}}{(1-\eta)^{2/5}}\Bigr).
+\]
+So $(1+z)^{3/5}-z^{3/5}\ge(1+\frac25\eta)(1-\eta)^{2/5}\ge1-\frac12\eta^2$. For $z\ge1$ the left side is at most $2^{3/5}-1$. So $z<1$, and $(1+z)^{3/5}\le1+\frac35z^{3/5}$ gives $z^{3/5}\le\frac54\eta^2$. By $E_j=\frac3{2\theta_j}P_j$ we have $z=\frac1{1-\eta}(\theta_2/\theta_1)^{5/2}$. So $(\theta_2/\theta_1)^{3/2}\le z^{3/5}\le\frac54\eta^2$, and with $\eta=\frac18$
+\[
+\frac{\theta_2}{\theta_1}\le\frac1{13},\qquad\theta_1b=\frac\eta{1-\theta_2/\theta_1}\le\frac{13}{96},\qquad\theta_2b\le\frac1{96},\qquad\frac b{\bar e_2}=\tfrac23R_2\,\theta_2b\le\frac1{120} .
+\]
+\emph{So $b$ is very small in comparison with $\bar e_2$, and $F$ is nearly constant up to $b$.} The mean energy of $\sqrt e\,\mathrm e^{-se}\dd e$ on a part $(b,B)$ is at most $b+\frac3{2s}$ for $s>0$. So $s\,(\bar e_2-b)\le\frac32$ for all $s\in\R$, and $sb\le\frac1{79}$. Hence $F\ge F(b)\,\mathrm e^{-3/2}$ for the energies between $b$ and $\bar e_2$, and $F\le\mathrm e^{1/79}F(b)$ on $I\cap(0,b)$. So
+\[
+M_2\ge\mathrm e^{-3/2}F(b)\,\frac{4\pi}3\,\bigl(\bar e_2^{3/2}-b^{3/2}\bigr),\qquad M_1\le\mathrm e^{1/79}F(b)\,\frac{4\pi}3\,b^{3/2},\qquad\text{and so}\quad M_1\le5\Bigl(\frac b{\bar e_2}\Bigr)^{3/2}M_2 .
+\]
+On the other hand \eqref{eq:Gomit} gives $M_1=R_1P_1\ge\frac1\eta P_1$, because $(\theta_1-\theta_2)\,b=\eta$. With $M_2\le\frac1{1-\eta}P_2$, $P_2/P_1=(1-\eta)(\theta_1/\theta_2)^{3/2}$ and $\frac b{\bar e_2}\le\frac2{3(1-\eta)}\theta_2b$ we get
+\[
+\frac1\eta\le\frac{M_1}{P_1}\le5\Bigl(\frac{2\,\theta_2b}{3(1-\eta)}\Bigr)^{3/2}\Bigl(\frac{\theta_1}{\theta_2}\Bigr)^{3/2}=5\Bigl(\frac{2\,\theta_1b}{3(1-\eta)}\Bigr)^{3/2}\le5\Bigl(\frac{13}{126}\Bigr)^{3/2}<1,
+\]
+a contradiction.
+\end{proof}
+
+\subsection{Clusters with comparable central densities}
+Let $1\le i<J$ and $\theta_i\ge2$ in an optimal family. \emph{Then $l_i$ and $l_{i+1}$ attain $\mathcal W(m_i,E_i)$ and $\mathcal W(m_{i+1},E_{i+1})$, and}
+\begin{equation}\label{eq:Gpair}
+\mathcal W(m_i+m_{i+1},E_i+E_{i+1})\le\mathcal W(m_i,E_i)+\mathcal W(m_{i+1},E_{i+1}).
+\end{equation}
+For the first claim we must only see that lines with $\theta<1$ or $\alpha<0$, which are not allowed in a family, are not better. Let $j\in\{i,i+1\}$. If $\alpha_j\le n-\eta$, then $l_j$ is a local maximum of a concave function on $\{\alpha\le n-\eta\}$, and so it is the maximum there. For $\alpha=n$ the best slope is at least $\theta_j$, because it is given by $\theta^{5/2}=\frac32\pi^{3/2}\chi(n)/E_j$. So this line is allowed. If $\alpha_j=n$, then $j=i+1=J$, and $l_j$ is the best line with the height $n$. On $\{\alpha\le n-\eta\}$ the concave function without a bound for $\alpha$ has its maximum at $\mathrm e^\alpha=R_j^{5/2}\chi(n)>\mathrm e^{n-\eta}$. So the best line there has the height $n-\eta$ and the slope $(1-\eta)^{2/5}\theta_j\ge(1-\eta)^{2/5}(1+\frac23\eta)\,\theta_i>1$, and it is allowed too.
+
+For \eqref{eq:Gpair} let $(\alpha,\theta)$ attain the left side. We replace $l_i$ and $l_{i+1}$ by this line, or omit both if $\alpha<0$. This is an allowed family if $\theta\ge1$. If the line is free, then $\theta=\frac{3(m_i+m_{i+1})}{2(E_i+E_{i+1})}\ge\frac3{2\bar e_i}\ge\theta_i$. If not, then $\alpha\ge n-\eta$, and so $\chi(\alpha)\ge(1-\eta)\max\{\chi(\alpha_i),\chi(\alpha_{i+1})\}$. Since $E_j=\frac32\pi^{3/2}\chi(\alpha_j)\theta_j^{-5/2}$, we get $\theta^{-5/2}\le\frac1{1-\eta}(\theta_i^{-5/2}+\theta_{i+1}^{-5/2})\le\frac2{1-\eta}\theta_i^{-5/2}$, and $\theta\ge0.7\,\theta_i\ge1$. Outside of $I_i\cup I_{i+1}$ the new $\kappa$ is not smaller than the old one. Since the old family is optimal, \eqref{eq:Gpair} follows.
+\begin{proposition}\label{prop:Gneighbours}
+For every $K\ge2$ there is a $c_K>0$, which depends only on $a$ and $K$, such that the following is true for all $n\ge2$. If $1\le i<J$, $\theta_i\ge2$, $\alpha_{i+1}-\alpha_i\le K$ and $R_{i+1}\le K$, then the part $\mathfrak D_i$ of the entropy production that comes from the collisions with all four energies in $I_i\cup I_{i+1}$ is at least $c_K\,m_i\,m_{i+1}\,\theta_i^{a/2}$.
+\end{proposition}
+\begin{corollary}\label{cor:Gpairs}
+For $K\ge2$ the sum of the $q_{ji}$ over all pairs $i<j$ with $\alpha_j-\alpha_i\le K$ and $R_j\le K$ is at most $C_K\,(1+\mathfrak D(t))$.
+\end{corollary}
+\begin{proof}
+We have $m_j=R_j\,\chi(\alpha_j)(\pi/\theta_j)^{3/2}$, and $R_j\le\frac1{1-\eta}$ for $j<J$. If $\theta_i>1$, then the $\theta_j$ with $j>i$ grow at least by the factor $1+\frac23\eta$, by Lemma~\ref{lem:Gopt}(d). So for fixed $i$ the sum of these $m_j$ is at most $C_Km_{i+1}$ (and $R_{i+1}\le K$, if there is such a $j$ at all). A collision has all four energies in $I_i\cup I_{i+1}$ for at most two $i$. So the $i$ with $\theta_i\ge2$ contribute at most $C_K\mathfrak D(t)$. There are at most $C$ indices $i$ with $\theta_i<2$, and each contributes at most $2m^2$.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{prop:Gneighbours}]
+\emph{Step 0: units.} Let $F(v)=\mathrm e^{-\alpha_i}f(t,\theta_i^{-1/2}v)$, $\theta=\theta_{i+1}/\theta_i$ and $\delta=\alpha_{i+1}-\alpha_i$. We write $F(e)$ for $F(v)$ with $|v|^2=e$. In these units the two lines are $-e$ on an interval $[b,B]$ and $\delta-\theta e$ on $[e',b]$ with $b=\frac\delta{\theta-1}$, and the largest height is $N=n-\alpha_i\ge\eta$. Let $M,\bar e$ be mass and mean energy of $F$ in $[b,B]$, and $M'',\bar e''$ the ones in $[e',b]$. By Lemma~\ref{lem:Gopt}
+\begin{equation}\label{eq:Funits}
+\theta\ge1+\tfrac23\eta,\quad\eta\le\delta\le K,\quad M=R_i\pi^{3/2},\quad\bar e=\frac3{2R_i},\quad M''=R_{i+1}\,k\,\pi^{3/2}\theta^{-3/2},\quad\bar e''=\frac3{2R_{i+1}\theta},
+\end{equation}
+with $1\le R_i\le\frac1{1-\eta}$, $1\le R_{i+1}\le K$ and $\mathrm e^\delta\le k\le2\mathrm e^\delta$, and by (b) of this lemma
+\begin{equation}\label{eq:Fgaps}
+(\theta-1)(b-\bar e'')\ge\tfrac1K,\qquad(\theta-1)(\bar e-b)\ge1-\eta,\qquad B-\bar e\ge1-\eta .
+\end{equation}
+For $s\in[b,B]$, $s\ge4$, the mass of $F$ in $[s,B]$ is at most $C\mathrm e^{-s/2}$. For, let $l$ be the line with the slope $\frac12\theta_i\ge1$ that is larger by $2$ than $l_i$ at the point $s$. It has the height $\alpha_i+2-\frac s2\le n-\eta$, and this is positive, because $l\ge2$ at the point $s$. So we can use Lemma~\ref{lem:Gopt}(c). The inequality \eqref{eq:Gpair} is the same in the new units, with $N$ in place of $n$ (the definition of $\mathcal W$ and Lemma~\ref{lem:Gsplit} make sense for every real number $n$), and the claim is that the production $D$ of $F$ from the collisions with all energies in $[e',B]$ is at least $c_K\,\theta^{-3/2}$.
+
+Suppose that this is false. Then there is a sequence $F_n$ with $D_n\le\varepsilon_n\theta_n^{-3/2}$, $\varepsilon_n\to0$. (Here $n$ is the index of the sequence.) We choose a subsequence such that $\delta_n$, $\theta_n$, $b_n$, $B_n$, $e'_n$, $R_{i,n}$, $R_{i+1,n}$ and $N_n$ converge to $\delta$, $\theta\in[1+\frac23\eta,\infty]$, $b$, $B\in[2,\infty]$, $e'$, $R_i$, $R_{i+1}$ and $N\in[\eta,\infty]$, and the measures $\rho_n=F_n(x)\sqrt x\dd x$ on $[e'_n,B_n]$ weakly to a measure $\rho$ on $[e',B]$. By the bound for the tails no mass and no energy is lost at infinity.
+
+Let $q=\min\{\sqrt x,\sqrt y,\sqrt{x'},\sqrt{y'}\}$. On bounded sets of velocities $A(z)\ge cz$, and so we can use \eqref{eq:Fenergies}. We have $\mathsf h[x_1|x_2]\ge(\sqrt{x_1}-\sqrt{x_2})^2$. By the Cauchy--Schwarz inequality we get for every bounded set $\mathcal S$ of collisions $(x,y,x',y')$ with all energies in $[e'_n,B_n]$
+\begin{equation}\label{eq:Fdiff}
+\iiint_{\mathcal S}q\,\bigl|F_n(x)F_n(y)-F_n(x')F_n(y')\bigr|\le C\,D_n^{1/2}\Bigl(\iiint_{\mathcal S}q\,\bigl(F_n(x)F_n(y)+F_n(x')F_n(y')\bigr)\Bigr)^{1/2},
+\end{equation}
+where $C$ depends only on a bound for the energies in $\mathcal S$. The right side tends to zero. For, $x'$ runs over an interval of the length $S=x+y$, where $S\min\{\sqrt x,\sqrt y\}\le2\sqrt{xy}\max\{\sqrt x,\sqrt y\}$. So the last integral is at most $C\,\rho_n([e'_n,B_n])^2$.
+
+\emph{Step 1: $\rho=F_\infty(x)\sqrt x\dd x$ with $F_\infty(x)=H\mathrm e^{-sx}$ on $(e',B)$, $H>0$, $s\in\R$, and no mass sits at the ends.} First, $\rho$ has mass in the open interval $(e',B)$. For, let $\theta<\infty$. By \eqref{eq:Fgaps} $e'\le\bar e''<b<\bar e<B$, and both $[e',b]$ and $[b,B]$ have a positive mass. So if there is no mass in the open interval, then both ends have a positive mass (and $B<\infty$). Now we use \eqref{eq:Fdiff} for $x$ near $e'$, $y$ near $B$ and $x',y'$ near $\frac{e'+B}2$. If $e'>0$, then $q\ge c$, and the first product has at least the integral $c>0$, while the second one tends to zero, a contradiction. If $e'=0$, then $q=\sqrt x$, and the same is true. If $\theta=\infty$, then $e'=b=0$, the mass of $\rho$ is positive, and its mean energy $\bar e$ is neither $0$ nor $B\ge\bar e+1-\eta$. So the argument is the same.
+
+Second, let $y_0\in(e',B)$ be a point of the support of $\rho$, and let $x_0\in[e',B]$, $x_0<\infty$. We use \eqref{eq:Fdiff} for $x$ in a small interval $U$ around $x_0$, $y$ near $y_0$, and $x'$, $y'$ near $\frac{x_0+y_0}2$, which is a point of $(e',B)$. There $q\ge c\sqrt x$, and we get $c\,\rho_n(U)\le C\int_U\sqrt x\dd x+o(1)$, where $c$ and $C$ do not depend on $U$ (we fix the neighbourhoods of $y_0$ and $\frac{x_0+y_0}2$ first). So $\rho$ has a density $F_\infty(x)\sqrt x$ with a locally bounded $F_\infty$ on $[e',B]$, and there is no mass at the ends.
+
+Third, we use \eqref{eq:Fdiff} with continuous test functions of $x,y,x',y'$ that have compact supports in $(e',B)$. In the limit $F_\infty(x)F_\infty(y)=F_\infty(x')F_\infty(y')$ for almost all collisions in $(e',B)$. Let $g_1,g_2,g_3\ge0$ be continuous functions with compact supports in $(e',B)$. We multiply by $g_1(y)g_2(x')g_3(y')$ and integrate:
+\[
+\begin{aligned}
+&F_\infty(x)\iint g_1(y)\,g_2(x')\,g_3(x+y-x')\,F_\infty(y)\dd y\dd x'\\
+&\qquad=\iint g_1(x'+y'-x)\,g_2(x')\,g_3(y')\,F_\infty(x')F_\infty(y')\dd x'\dd y' .
+\end{aligned}
+\]
+Both integrals are continuous in $x$, and for $x$ near a given point of $(e',B)$ we can choose the $g_i$ such that the first one is positive. So $F_\infty$ is continuous on $(e',B)$ (after a change on a null set). If $F_\infty(x_0)>0$, then $F_\infty(x_0-z)F_\infty(x_0+z)=F_\infty(x_0)^2>0$ as long as $x_0\pm z\in(e',B)$. By repetition $F_\infty>0$ on $(e',B)$. Then $\log F_\infty$ is continuous, and its value at the middle of two points is the mean of the two values. So it is linear.
+
+\emph{Step 2: the case $\theta<\infty$.} By Step 1 no mass sits at $b$. So the masses and the energies of $F_n$ in $[e'_n,b_n]$ and $[b_n,B_n]$ converge to the ones of $F_\infty$ in $(e',b)$ and $(b,B)$, and $b$ is an interior point. In the limit \eqref{eq:Gpair} contradicts Lemma~\ref{lem:Gsplit} for $F_\infty$ and $N$.
+
+\emph{Step 3: the case $\theta=\infty$.} Now $e'=b=0$, and $F_\infty=H\mathrm e^{-sx}$ on $(0,B)$ has the mass $R_i\pi^{3/2}$ and the mean energy $\frac3{2R_i}$, like the function $g=R_i^{5/2}\mathrm e^{-R_ix}$ on $(0,\infty)$. \emph{Hence $H\le R_i^{5/2}$.} For, if $B=\infty$, then the two functions are equal. If $B<\infty$, then $F_\infty-g$ is negative beyond $B$ and changes its sign at most once in $(0,B)$. Since its integral and its mean energy with $\sqrt x\dd x$ are zero, it has the signs $-,+,-$, so that $F_\infty(0)\le g(0)$.
+
+\emph{In the units of the small cluster the gas has the constant density $H$.} Let $x=\xi/\theta_n$ and let $\lambda_n=\theta_n^{3/2}\rho_n$, as a measure in $\xi\ge\xi_n:=\theta_ne'_n$. We have $\xi_n\le\theta_n\bar e''_n\le\frac32$, and we may suppose $\xi_n\to\xi_\infty$. Let $\varphi,g_1,g_2,g_3\ge0$ be continuous functions with compact supports, $\varphi$ on $[0,\infty)$ and the others in $(0,B)$, so that
+\[
+Z=\iint g_1(y)\,g_2(x')\,g_3(y-x')\,F_\infty(y)\dd y\dd x'>0 .
+\]
+We use \eqref{eq:Fdiff} with the weight $\varphi(\theta_nx)g_1(y)g_2(x')g_3(y')$. For large $n$ we have $q=\sqrt x$ there. The integral on the right side of \eqref{eq:Fdiff} is at most $C\theta_n^{-3/2}(\lambda_n(\operatorname{supp}\varphi)+1)$, and $D_n\le\varepsilon_n\theta_n^{-3/2}$. After multiplication with $\theta_n^{3/2}$ we get
+\begin{align*}
+\int\varphi\dd\lambda_n\,(Z+o(1))&=\int_{\xi_n}^\infty\!\varphi(\xi)\sqrt\xi\dd\xi\,\Bigl(\iint g_1(x'+y')g_2(x')g_3(y')F_\infty(x')F_\infty(y')\dd x'\dd y'+o(1)\Bigr)\\
+&\quad+O\bigl(\varepsilon_n^{1/2}(\lambda_n(\operatorname{supp}\varphi)+1)^{1/2}\bigr).
+\end{align*}
+Since $F_\infty(x')F_\infty(y')=H\,F_\infty(x'+y')$, the double integral is $H\,Z$. The same holds for the function $\varphi=\mathbf 1_{[0,L]}$ with ``at most a constant'' in place of the first term on the right side. So $\lambda_n([0,L])\le C_L+C_L\,\varepsilon_n^{1/2}(\lambda_n([0,L])+1)^{1/2}$, and $\lambda_n$ is bounded on bounded sets. Hence $\lambda_n$ converges to $H\sqrt\xi\dd\xi$ on $\xi\ge\xi_\infty$, weakly on bounded sets.
+
+\emph{The small cluster has too much mass for this.} It is the interval $\xi_n\le\xi\le\theta_nb_n$, where $\theta_nb_n\to\delta$. So $\theta_n^{3/2}M''_n$ converges to the mass of the constant density $H\le(1-\eta)^{-5/2}$ on a part of $\{|v|^2\le\delta\}$, which is at most $\frac{4\pi}3(1-\eta)^{-5/2}\delta^{3/2}<6\,\delta^{3/2}$. But by \eqref{eq:Funits} the limit is at least $\pi^{3/2}\mathrm e^\delta>5.5\,\mathrm e^\delta$, and $\delta^{3/2}\mathrm e^{-\delta}\le(\frac3{2\mathrm e})^{3/2}<\frac12$, a contradiction.
+\end{proof}
+\emph{In words:} if the collisions of two neighbours produce almost no entropy, then the two are one Maxwellian, perhaps cut off at its ends. For such a gas one line is always better than two.
+
+\subsection{A cluster that produces little entropy}
+\begin{lemma}\label{lem:Cshift}
+There is a constant $\Lambda_0$ with the following property. Let $j\ge2$ and $\Lambda=\Lambda_j\ge\Lambda_0$, and let $\mathfrak D(\mathcal S)\le m_j\,P_j\,\theta_j^{a/2}\,\Lambda^{5/2}\mathrm e^{-\Lambda}$ for the set $\mathcal S$ of the collisions for which all four energies are in $I_j$. Then
+\[
+\mu\bigl(\{s\le\theta_je\le s+1\}\bigr)\le C\,P_j\,s^{1/2}\,\mathrm e^{-s}\qquad\text{for }3\le s\le\tfrac78\Lambda .
+\]
+\end{lemma}
+\begin{proof}
+We scale the velocities and $f$, so that $\theta_j=1$ and $P_j=1$. Then the mass in $I=I_j=(\beta,\Lambda)$ is $R=R_j\ge1$, and the integral of $e$ over $I$ is $\frac32$. In particular $\beta\le\frac32$. Let $F(x)=\sqrt f$ at the energy $x$, let $\dd\nu=\sqrt x\dd x$ and $M=\int_IF^2\dd\nu=\frac R{2\pi}$, so that $\int_IxF^2\dd\nu=\frac3{4\pi}\le\frac32M$. We put $\sigma_0=\frac\Lambda{16}$ and $\epsilon_1^2=\Lambda^5\mathrm e^{-\Lambda}$.
+
+\emph{Step 1: shifts.} We have $\mathsf h[\mathsf X|\mathsf X']\ge(\sqrt{\mathsf X}-\sqrt{\mathsf X'})^2$. We use \eqref{eq:Fenergies} for the collisions with the energies $x+s,\,y$ before and $x,\,y+s$ after, where $x,y\in I$, $x\le\Lambda-\sigma_0$, $y\le3$ and $0\le s\le\sigma_0$. All four energies are in $I$. The smallest of their roots is $\min\{\sqrt x,\sqrt y\}\ge\sqrt{xy/\Lambda}$, and $A(|v-w|)\ge c\,\Lambda^{-(a+1)/2}\,|v-w|$. So we get
+\[
+\int_0^{\sigma_0}\!\!\iint\bigl|F(x+s)F(y)-F(x)F(y+s)\bigr|^2\dd\nu(y)\dd\nu(x)\dd s\le C\,R\,\epsilon_1^2 .
+\]
+Let $A_0=\int_{\{y\in I,\,y\le3\}}F^2\dd\nu$ and $\rho_s=A_0^{-1}\int_{\{y\in I,\,y\le3\}}F(y)F(y+s)\dd\nu(y)$. By Lemma~\ref{lem:Cfacts}(d) $A_0\ge\frac M2\ge cR$. We multiply the difference by $F(y)$, integrate in $y$, and use the Cauchy--Schwarz inequality:
+\begin{equation}\label{eq:Cshift}
+\int_0^{\sigma_0}\!\!\int_{\{x\in I,\,x\le\Lambda-\sigma_0\}}|F(x+s)-\rho_sF(x)|^2\dd\nu(x)\dd s\le C\,\epsilon_1^2 .
+\end{equation}
+
+\emph{Step 2: the temperature.} Let $\mathcal R=\int_0^{\sigma_0}\rho_s^2\dd s$ and $U(x)=\int_x^\Lambda F^2\dd z$ (without the weight). \emph{We show $\mathcal R\le1+\frac1\Lambda$.} We change the order of the integrals and get
+\[
+\int_0^{\sigma_0}\!\!\int F(x+s)^2\dd\nu(x)\dd s\le\int_IU\sqrt x\dd x=\frac23\int_I\bigl(x^{3/2}-\beta^{3/2}\bigr)F^2\dd x\le\frac23\int_IxF^2\dd\nu\le M .
+\] By (T) the part of $M$ with $x>\Lambda-\sigma_0$ is at most $\mathrm e^{-\Lambda/2}$. So \eqref{eq:Cshift} and the triangle inequality in $L^2$ give $(\mathcal R(M-\mathrm e^{-\Lambda/2}))^{1/2}\le M^{1/2}+C\epsilon_1$, and $M\ge\frac1{2\pi}$.
+
+\emph{Step 3: the decay.} For $\frac32\le x\le\Lambda-\sigma_0$ let $W(x)=\int_x^{\Lambda-\sigma_0}U(z)\dd z$. We use \eqref{eq:Cshift} for the energies $z\in[x,\Lambda-\sigma_0]$. There $\dd z\le\dd\nu(z)$. The integral of $F(z+s)^2$ over $s\in[0,\sigma_0]$ is $U(z)-U(z+\sigma_0)$, and so
+\[
+\Bigl(\int_x^{\Lambda-\sigma_0}(U(z)-U(z+\sigma_0))\dd z\Bigr)^{1/2}\le\bigl(\mathcal R\,U(x)\bigr)^{1/2}+C\,\epsilon_1 .
+\]
+By (T) $U(z)\le C\,\Lambda\,\mathrm e^{-z}$ for $\frac32\le z\le\Lambda$. With $(p+q)^2\le(1+\frac1\Lambda)p^2+(1+\Lambda)q^2$ and step 2
+\[
+W(x)\le\Bigl(1+\frac1\Lambda\Bigr)^2U(x)+C\,\Lambda\,\epsilon_1^2+C\,\Lambda\,\mathrm e^{-x-\sigma_0}\le\Bigl(1+\frac1\Lambda\Bigr)^2U(x)+\mathrm e^{-x-\Lambda/20}\qquad\text{for }\tfrac32\le x\le\tfrac78\Lambda,
+\]
+because $\mathrm e^{-\Lambda}\le\mathrm e^{-x-\Lambda/8}$. We have $W'=-U$. So with $\lambda=(1+\frac1\Lambda)^{-2}$
+\[
+\bigl(\mathrm e^{\lambda x}\,W\bigr)'=\mathrm e^{\lambda x}(\lambda W-U)\le\mathrm e^{\lambda x-x-\Lambda/20}\le\mathrm e^{-\Lambda/20} .
+\]
+Since $W(\frac32)\le\int_{3/2}^\Lambda zF^2\dd z\le\int_IxF^2\dd\nu\le C$, we get $W(x)\le C\,\mathrm e^{-\lambda x}\le C\,\mathrm e^{-x}$, because $(1-\lambda)x\le2$. Finally, for $\frac52\le x\le\frac78\Lambda$ the integral of $F^2$ over $[x,x+1]$ is at most $U(x)\le\int_{x-1}^xU\dd z\le W(x-1)\le C\,\mathrm e^{-x}$.
+\end{proof}
+
+\subsection{Hits from the near outside}
+\begin{lemma}\label{lem:Cnear}
+Let $L\ge2$. There are constants $\Lambda_0$ and $C$, which depend also on $L$, such that for $j\ge2$ with $\Lambda=\Lambda_j\ge\Lambda_0$
+\begin{equation}\label{eq:Cnear}
+m_j\int_{(e_j,\,Le_j]}y^{-a/2}\bigl(1+\theta_j(y-e_j)\bigr)\dd\mu(y)\le C\,\mathfrak D(\mathcal S_j)+\frac C\Lambda\,q_{j,j-1} .
+\end{equation}
+Here $\mathcal S_j$ is the set of the collisions with $|v|^2\in I_j$ for which $e_j<|w|^2\le2Le_j$ or all four energies are in $I_j$. These sets are disjoint for different $j$.
+\end{lemma}
+\begin{proof}
+First we show
+\begin{equation}\label{eq:Cq}
+m_j\,P_j\,\theta_j^{a/2}\,\Lambda^{(1-a)/2}\,\mathrm e^{-\Lambda}\le\frac C\Lambda\,q_{j,j-1} .
+\end{equation}
+For, $\theta_j=\Lambda/e_j$ and $\kappa(e_j)=\alpha_j-\Lambda$, and so the left side is at most
+\[
+C\,m_j\,\theta_j^{-(3-a)/2}\,\mathrm e^{\alpha_j-\Lambda}\,\Lambda^{(1-a)/2}=C\,m_j\,e_j^{(3-a)/2}\,\mathrm e^{\kappa(e_j)}\,\Lambda^{-1} .
+\]
+Now we use Lemma~\ref{lem:Cfacts}(c) with $s=e_j$ and $i=j-1$.
+
+We scale as before, $\theta_j=P_j=1$, $m_j=R\ge1$ and $e_j=\Lambda$. We must bound the left side of \eqref{eq:Cnear} by $C\,\mathfrak D(\mathcal S_j)+C\,R\,\Lambda^{(1-a)/2}\mathrm e^{-\Lambda}$. By (T) for $s=\Lambda,2\Lambda,\dots$ the \emph{whole} mass in $(\Lambda,L\Lambda]$ is at most $C\Lambda^{3/2}\mathrm e^{-\Lambda}$, and so the left side is at most $C\,R\,\Lambda^{(5-a)/2}\mathrm e^{-\Lambda}$. So we may suppose that $\mathfrak D(\mathcal S_j)\le R\,\Lambda^{5/2}\mathrm e^{-\Lambda}$, and we can use Lemma~\ref{lem:Cshift}.
+
+For $0\le k<(L-1)\Lambda$ let $w_k$ be the mass in $W_k=\{\Lambda+k<y\le\Lambda+k+1\}$, and let $\mathcal S_{j,k}$ be the set of the collisions with $|v|^2\in I_j$, $|v|^2\le3$, $|w|^2\in W_k$ and $\frac S3\le|v'|^2\le\frac{2S}3$. By Lemma~\ref{lem:Ckernel}(a) and Lemma~\ref{lem:Cfacts}(d) $\mathcal A\ge c\,R\,\Lambda^{-a/2}w_k$. In the reversed collisions both energies before are at least $\frac S3$, where $\Lambda+k\le S\le\Lambda+k+4$, and one energy after is at most $3$. By Lemma~\ref{lem:Ckernel}(b)
+\[
+\mathcal B\le C\,\Lambda^{-a/2}\,\Lambda^{-3/2}\,N_k,\qquad N_k=\mu\otimes\mu\bigl(\{(x,y):\ x,y\ge\tfrac S3,\ \Lambda+k\le S=x+y\le\Lambda+k+4\}\bigr).
+\]
+\emph{Small $k$.} Let $k\le\frac\Lambda4$. Then $x$ and $y$ are between $\frac\Lambda3$ and $\frac23(\frac54\Lambda+4)\le\frac78\Lambda-1$. By Lemma~\ref{lem:Cshift} $N_k\le C\,\Lambda\cdot\Lambda\,\mathrm e^{-\Lambda-k}$, and so $\mathcal B\le C\Lambda^{-a/2}\Lambda^{1/2}\mathrm e^{-\Lambda-k}$. Let $C_5$ be a large constant. Either $w_k\le C_5\Lambda^{1/2}\mathrm e^{-\Lambda-k/2}$, or $\mathcal A\ge\mathrm e^{1+k/2}\mathcal B$, and then \eqref{eq:Cjensen} gives $\mathfrak D(\mathcal S_{j,k})\ge c\,(1+k)\,R\,\Lambda^{-a/2}w_k$.
+
+\emph{Large $k$.} Let $k>\frac\Lambda4$. Then $\min\{x,\Lambda\}+\min\{y,\Lambda\}\ge\frac54\Lambda$ in $N_k$, and (T) gives $N_k\le C\Lambda^4\mathrm e^{-5\Lambda/4}$. Either $w_k\le\mathrm e^{-9\Lambda/8}$, or $\mathcal A\ge\mathrm e^{c\Lambda}\mathcal B$, and then $\mathfrak D(\mathcal S_{j,k})\ge c\,\Lambda\,R\,\Lambda^{-a/2}w_k\ge c\,(1+k)\,R\,\Lambda^{-a/2}w_k$.
+
+On $W_k$ the integrand in \eqref{eq:Cnear} is at most $\Lambda^{-a/2}(2+k)$. So the shells for which the second case holds contribute at most $C\,\mathfrak D(\mathcal S_j)$, and the other ones at most
+\[
+C\,R\,\Lambda^{-a/2}\Bigl(\sum_{k\ge0}(2+k)\,\Lambda^{1/2}\,\mathrm e^{-\Lambda-k/2}+\Lambda^2\,\mathrm e^{-9\Lambda/8}\Bigr)\le C\,R\,\Lambda^{(1-a)/2}\,\mathrm e^{-\Lambda}.\qedhere
+\]
+\end{proof}
+
+\subsection{Hits: proof of \eqref{eq:Call}}
+Let $K_0=\frac{48}\eta$. By \eqref{eq:Closs} we have to look at the collisions with $x\in I_j$ and $y>e_j$. By Lemma~\ref{lem:Mmean} the mean value of the kernel over the rotations is at most $C\,y^{-a/2}$.
+
+\emph{Hits from beyond $e_1$.} The loss is at most $\kappa(x)$. So by Lemma~\ref{lem:Cfacts}(d) these hits contribute at most $C\int f\kappa\dd v\le C\,(V_n(t)+m)$. \emph{From now on $e_j<y<e_1$ and $j\ge2$.}
+
+\emph{Near hits, $y\le K_0e_j$.} Let $\Lambda_0$ be the constant of Lemma~\ref{lem:Cnear} for $L=K_0$. If $\Lambda_j\le\Lambda_0$, then the loss is at most $K_0\Lambda_0$, and by Lemma~\ref{lem:Cfacts}(d) these hits contribute at most $C\sum_{i<j}q_{ji}$. If $\Lambda_j>\Lambda_0$, then by Lemma~\ref{lem:Cnear} they contribute at most $C\,\mathfrak D(\mathcal S_j)+C\,q_{j,j-1}$.
+
+\emph{Far hits, $y>K_0e_j$.} For $E=2^kK_0e_j$, $k=0,1,2,\dots$, let $n_E$ be the mass in $W_E=(E,2E]\cap(0,e_1)$ and $N_E$ the mass in $(\frac E4,2E]$. Since $\frac E4>e_j$, we have $u_E=\alpha_j-\kappa(\frac E4)\ge\Lambda_j\ge\eta$. By \eqref{eq:Closs} the loss is at most $u_E+(\kappa(\frac E4)-\kappa(y))$.
+
+\emph{The second term.} We cut $(\frac E4,2E]$ at the points at which $\kappa(\frac E4)-\kappa$ is equal to $1,2,\dots$. By (T) the part between $k$ and $k+1$ has at most the mass $C\,E^{3/2}\mathrm e^{\kappa(E/4)-k}$. So
+\begin{equation}\label{eq:Ccut}
+\int_{\{E/4<y\le2E\}}\bigl(1+\kappa(\tfrac E4)-\kappa(y)\bigr)\dd\mu(y)\le C\,E^{3/2}\,\mathrm e^{\kappa(E/4)},
+\end{equation}
+and the second term contributes at most $C\,m_j\sum_{E<e_1}E^{(3-a)/2}\,\mathrm e^{\kappa(E/4)}$. The sum over the $E$ with $\frac E4$ in the closure of $I_i$ is at most $C\,\theta_i^{-(3-a)/2}\,\mathrm e^{\alpha_i}\le C\,m_i\,\theta_i^{a/2}$, because $\kappa(\frac E4)=\alpha_i-\theta_i\frac E4$ there. Together we get at most $C\sum_{i<j}q_{ji}$.
+
+\emph{The first term} is at most $C\,m_j\,E^{-a/2}\,n_E\,u_E$ for each $E$. Let $\mathcal S$ be the set of the collisions with $|v|^2\in I_j$, $|v|^2\le3/\theta_j$, $|w|^2\in W_E$ and $\frac S3\le|v'|^2\le\frac{2S}3$. Since $3/\theta_j\le\frac3\eta e_j\le E$, we have $E\le S\le3E$. As above $\mathcal A\ge c\,E^{-a/2}\,m_j\,n_E$. In the reversed collisions both energies before are between $\frac E3$ and $2E$. By Lemma~\ref{lem:Ckernel}(b) with $\delta=3/\theta_j$ and by (T)
+\[
+\mathcal B\le C\,E^{-a/2}\,(\theta_jE)^{-3/2}\,N_E\cdot E^{3/2}\,\mathrm e^{\kappa(E/4)}\le C\,E^{-a/2}\,P_j\,\mathrm e^{-u_E}\,N_E,\qquad P_j\le m_j .
+\]
+Let $C_2$ be a large constant. If $u_E>C_2$ and $n_E\ge\mathrm e^{-u_E/4}N_E$, then $\mathcal A\ge\mathrm e^{u_E/2}\mathcal B$, and by \eqref{eq:Cjensen} the first term is at most $C\,\mathfrak D(\mathcal S)$. In the other cases $n_Eu_E\le C\,N_E$. By Lemma~\ref{lem:Cfacts}(d)
+\begin{equation}\label{eq:CNsum}
+\sum_Em_j\,E^{-a/2}\,N_E\le C\,m_j\int_{\{y>e_j\}}y^{-a/2}\dd\mu(y)\le C\sum_{i<j}q_{ji}+C\,m_j .
+\end{equation}
+The sets $\mathcal S$ are disjoint for different $j$ and $E$. We add all bounds, and this is \eqref{eq:Call}.\qed
+
+\subsection{The other sign: proof of \eqref{eq:Cgain}}
+By \eqref{eq:CQ} $\mathcal Q_\kappa(t)$ is at most one half of the integral of $A(|v-w|)\,(\mathsf X'-\mathsf X)_+\,\Delta$ over $\{\Delta>0\}$. \emph{So now the energies $x',y'$ belong to the particles that collide, and a particle with the energy $x\in I_j$ is made.} We may suppose $x'\le y'$, and $x<x'\le y'<y$. We use Lemma~\ref{lem:Ckernel}(c) for the reversed collision, where each of the two new particles can be the slow one (a factor $2$): for given $x',y'$ the density of $x$, multiplied by the kernel, is at most $C\,S^{-1-a/2}\sqrt{x/x'}$ if $x\le\frac S5$. By \eqref{eq:Closs} $\Delta\le\kappa(x)-\kappa(x')$ and $\Delta\le\theta_j(y-e_j)$. Let $K_0$ and $\Lambda_0$ be as before.
+
+\emph{Far, $S>K_0e_j$.} Let $S\in(E,2E]$ with $E=2^kK_0e_j$, $k\ge0$. We use $N_E$ and $u_E$ as before, now also for $E\ge e_1$. We have $x<e_j<\frac S5$ and $y'\in(\frac E4,2E]$. We show that each $E$ contributes at most $C\,m_j\,E^{-a/2}N_E$. Then \eqref{eq:CNsum} gives the bound.
+\begin{itemize}
+\item Let $x'>\frac E4$. Then $\Delta\le u_E+\kappa(\frac E4)-\kappa(x')$, and the integral of $\sqrt{x/x'}$ over $x<e_j$ is at most $C\,e_j^{3/2}E^{-1/2}$. With \eqref{eq:Ccut} we get at most
+\[
+C\,E^{-1-a/2}\,e_j^{3/2}E^{-1/2}\,N_E\,(1+u_E)\,E^{3/2}\,\mathrm e^{\kappa(E/4)}\le C\,E^{-a/2}N_E\,m_j\,\Lambda_j^{3/2}\,(1+u_E)\,\mathrm e^{-u_E},
+\]
+since $e_j^{3/2}\mathrm e^{\alpha_j}=\Lambda_j^{3/2}\theta_j^{-3/2}\mathrm e^{\alpha_j}\le\Lambda_j^{3/2}m_j$. Here $u_E\ge\Lambda_j$.
+\item Let $x'\in I_j$. Then $\Delta\le\kappa(x)-\kappa(x')\le\Lambda_j$, and the integral of $\sqrt{x/x'}$ over $x<x'$ is at most $x'$. The integral of $x'$ over $I_j$ is $m_j\bar e_j\le\frac{3m_j}{2\theta_j}$ (or at most $m_je_j$ if $\theta_j=1$, and then $\Lambda_j=e_j\le C$). So we get at most $C\,E^{-1-a/2}N_E\,m_j\,e_j$.
+\item Let $e_j<x'\le\frac E4$. Then the integral over $x$ is at most $C\,e_j^{3/2}x'^{-1/2}(\alpha_j-\kappa(x'))$. We cut into the parts $x'\in(E',2E']$ with $E'=e_j,2e_j,\dots$ and let $u'=\alpha_j-\kappa(E')\ge\Lambda_j$. As in \eqref{eq:Ccut} the integral over $x'$ is at most $C\sum_{E'<E}e_j^{3/2}E'\,\mathrm e^{\alpha_j-u'}(1+u')\le C\,m_j\,\Lambda_j^{3/2}(1+\Lambda_j)\mathrm e^{-\Lambda_j}E$. So we get at most $C\,E^{-1-a/2}N_E\,m_j\,E$.
+\end{itemize}
+
+\emph{Near, $S\le K_0e_j$, and $\Lambda_j\le\Lambda_0$.} Then $\Delta\le\theta_jS\le K_0\Lambda_0$. Where $\mathsf X'\le\mathrm e\,\mathsf X$, we have $(\mathsf X'-\mathsf X)_+\Delta\le2\,\mathsf X\,\Delta$, and we use \eqref{eq:Call}. Where $\mathsf X'>\mathrm e\,\mathsf X$, we have $\mathsf X'\le C\,\mathsf h[\mathsf X'|\mathsf X]$, and these collisions contribute at most $C\,\mathfrak D(t)$.
+
+\emph{Near, $S\le K_0e_j$, and $\Lambda=\Lambda_j>\Lambda_0$.} We suppose that $\Lambda_0$ is large. Then $\theta_j>1$, also for $j=1$, because $e_j\le C$. We scale such that $\theta_j=P_j=1$, $m_j=R\ge1$, $e_j=\Lambda$. Let $\mathcal G_j$ be the integral of $A\,\mathsf X'\Delta$ over these collisions. \emph{We show}
+\begin{equation}\label{eq:Cnearin}
+\mathcal G_j\le C\,\Lambda^{(5-a)/2}\,\mathrm e^{-\Lambda},\qquad\text{and}\qquad\mathcal G_j\le C\,\Lambda^{(3-a)/2}\,\mathrm e^{-\Lambda},
+\end{equation}
+\emph{where for the second bound we suppose $j\ge2$ and that the claim of Lemma~\ref{lem:Cshift} holds.} Then we are ready. For, if $j\ge2$ and $\mathfrak D(\mathcal S_j)\ge R\,\Lambda^{5/2}\mathrm e^{-\Lambda}$, then the first bound gives $\mathcal G_j\le C\,\mathfrak D(\mathcal S_j)$. Else we can use Lemma~\ref{lem:Cshift}, because $\mathcal S_j$ contains all collisions with four energies in $I_j$, and the second bound and \eqref{eq:Cq} give $\mathcal G_j\le C\,q_{j,j-1}$. For $j=1$ we have $\alpha_1=\Lambda$, and in the old units the first bound is
+\[
+\mathcal G_1\le C\,P_1^2\,\theta_1^{a/2}\,\Lambda^{(5-a)/2}\,\mathrm e^{-\Lambda}\le C\,P_1\,\theta_1^{-(3-a)/2}\,\Lambda^{(5-a)/2}=C\,P_1\,e_1^{(3-a)/2}\,\Lambda\le C\,m_1\alpha_1 .
+\]
+The mean value of $\kappa$ on $I_1$ is $\alpha_1-\theta_1\bar e_1\ge\alpha_1-\frac32$, and so $m_1\alpha_1\le\int f\kappa\dd v+\frac32m\le C\,(1+V_n(t))$.
+
+\emph{Proof of \eqref{eq:Cnearin}.} Let first $x\ge\frac S5$. Since $y>\Lambda$, we have $S\ge\frac54\Lambda$, and $x',y'\ge\frac S5\ge\frac14\Lambda$. So $\min\{x',\Lambda\}+\min\{y',\Lambda\}\ge\frac54\Lambda$, and (T) gives at most $C\Lambda^C\mathrm e^{-5\Lambda/4}$. Now let $x<\frac S5$ and $\Lambda+k\le S<\Lambda+k+1$, $0\le k\le K_0\Lambda$. Since $x+y=S$ and $y>\Lambda$, we have $x<k+1$ and $\Delta\le k+1$. So the integral of the density of $x$ and of $\Delta$ is at most $C\,\Lambda^{-1-a/2}\,g_k(x')$ with
+\[
+g_k(x')=(k+1)\,\min\{k+1,x'\}^{3/2}\,x'^{-1/2} .
+\]
+We integrate this over $x'\le y'$ with $x'+y'\in[\Lambda+k,\Lambda+k+1)$ and add over $k$.
+\begin{itemize}
+\item \emph{$x'\ge\frac S3$.} Here $g_k\le C\,(k+1)^{5/2}\Lambda^{-1/2}$. For $k\le\frac\Lambda4$ the pairs $(x',y')$ have at most the measure $C\Lambda^4\mathrm e^{-\Lambda-k}$ by (T), and at most $C\Lambda^2\mathrm e^{-\Lambda-k}$ by Lemma~\ref{lem:Cshift}, since $x',y'\le\frac{2S}3\le\frac78\Lambda-1$. For $k>\frac\Lambda4$ they have at most the measure $C\Lambda^4\mathrm e^{-5\Lambda/4}$. We get $C\Lambda^{(5-a)/2}\mathrm e^{-\Lambda}$ and $C\Lambda^{(1-a)/2}\mathrm e^{-\Lambda}$.
+\item \emph{$x'<\frac S3$ and $y'>\Lambda$.} Since $k+1\le x'+(y'-\Lambda)+1$, we have $g_k\le(k+1)\,x'\le x'(1+x')\,(1+y'-\Lambda)$. The integral of $x'(1+x')$ over $x'>\beta$ (the inner end of $I_j$) and $x'\le K_0\Lambda$ is at most $C$, by (T) for $x'\ge3$ and since $\int_{I_j}x'\dd\mu=\frac32$. So we get at most $C\Lambda^{-1-a/2}$ times the integral of $1+y'-\Lambda$ over $(\Lambda,K_0\Lambda]$. As in the proof of Lemma~\ref{lem:Cnear} this is at most $C\Lambda^{(3-a)/2}\mathrm e^{-\Lambda}$.
+\item \emph{$x'<\frac S3$ and $y'\le\Lambda$.} Then $x'\ge k$, and so $S\le\frac32\Lambda+2$. Moreover $2x'<y'\le\Lambda$, so that Lemma~\ref{lem:Cshift} can be used for $x'$. By (T) the mass of the $y'$ with $\Lambda+k\le x'+y'<\Lambda+k+1$ is at most $C\Lambda^{3/2}\mathrm e^{-\Lambda-k+x'}$. For $x'\ge3$ we use $g_k\le(k+1)^{5/2}x'^{-1/2}$. The mass in $\{s\le x'\le s+1\}$ is at most $C\,s^{3/2}\mathrm e^{-s}$ by (T), and $C\,s^{1/2}\mathrm e^{-s}$ by Lemma~\ref{lem:Cshift}. The sum over $s\le\Lambda$ and $k$ is at most $C\Lambda^{3/2}\mathrm e^{-\Lambda}$ times $\Lambda^2$ or times $\Lambda$. For $x'<3$ we have $k<3$ and $g_k\le4x'$, and get at most $C\Lambda^{3/2}\mathrm e^{-\Lambda}$. Together we get $C\Lambda^{(5-a)/2}\mathrm e^{-\Lambda}$ and $C\Lambda^{(3-a)/2}\mathrm e^{-\Lambda}$.
+\end{itemize}
+This is \eqref{eq:Cnearin}. We add over $j$, and this is \eqref{eq:Cgain}.\qed
+
+\subsection{Pairs of clusters: proof of \eqref{eq:Clarge}}
+Let $\varepsilon>0$ be small and $C_3$ large, depending only on the constants in Lemma~\ref{lem:Cfacts}. For $i<j$ let $W_i=\{e\in I_i:\ \varepsilon\le\theta_ie\le C_3\}$. Then $\mu(W_i)\ge\frac14m_i$. For, $i$ is not the last index, and by (T) the part of $I_i$ with $\theta_ie<\varepsilon$ has at most the mass $C\,\varepsilon^{3/2}\,m_i$. If $\theta_i>1$, the mean energy is at most $\frac3{2\theta_i}$, and if $\theta_i=1$, all energies in $I_i$ are at most $e_1\le C_3$. Let $L=K_0C_3/\varepsilon$. In the following $\varepsilon$, $C_3$ and $L$ are fixed, and the constants $C,c$ may depend on them, but not on $C_6$ and $C_7$. \emph{The numbers are chosen in the order $\varepsilon,C_3,L,C_6,C_7$.} For a pair $i<j$ let $\mathcal S$ be the set of the collisions with $|v|^2\in I_j$, $|v|^2\le\frac3{R_j\theta_j}$, $|w|^2\in W_i$ and $\frac S3\le|v'|^2\le\frac{2S}3$. These sets are disjoint for different pairs. By Lemma~\ref{lem:Cfacts}(b),(d) $S\le C/\theta_i$ and $\mathcal A\ge c\,q_{ji}$.
+
+\emph{Case 1: $\theta_ie_j\le\varepsilon/K_0$.} Let $E_0=\frac\varepsilon{4\theta_i}>e_j$. We have $S\ge\varepsilon/\theta_i$. In the reversed collisions both energies before are between $E_0$ and $C/\theta_i$, and this range has at most the mass $C\,\theta_i^{-3/2}\mathrm e^{\kappa(E_0)}$. By Lemma~\ref{lem:Ckernel}(b) and since $m_j\ge cR_j\theta_j^{-3/2}\mathrm e^{\alpha_j}$
+\begin{equation}\label{eq:CB}
+\mathcal B\le C\,\theta_i^{a/2}\Bigl(\frac{\theta_i}{R_j\theta_j}\Bigr)^{3/2}\theta_i^{-3}\,\mathrm e^{2\kappa(E_0)}\le C\,q_{ji}\,R_j^{-5/2}\,\mathrm e^{2\kappa(E_0)-\alpha_j-\alpha_i} .
+\end{equation}
+
+\emph{Case 1, large drop, $\alpha_j-\alpha_i\ge C_6$.} If $\kappa(E_0)-\alpha_i\le\frac14(\alpha_j-\alpha_i)$, then $\mathcal A\ge c\,\mathrm e^{(\alpha_j-\alpha_i)/2}\,\mathcal B$. For $C_6\ge C$ we get $q_{ji}\le C\,\mathfrak D(\mathcal S)$ from \eqref{eq:Cjensen}. If $\kappa(E_0)-\alpha_i>\frac14(\alpha_j-\alpha_i)$, then $E_0$ is not in $I_i$ and not beyond it, and $E_0>e_j$. So $E_0$ belongs to the closure of an interval $I_k$ with $i<k<j$. By Lemma~\ref{lem:Cfacts}(c)
+\[
+m_k\,\theta_k^{a/2}\ge c\,E_0^{(3-a)/2}\,\mathrm e^{\kappa(E_0)}\ge c\,\theta_i^{-(3-a)/2}\,\mathrm e^{\alpha_i+(\alpha_j-\alpha_i)/4}\ge c\,\mathrm e^{(\alpha_j-\alpha_i)/4}\,m_i\,\theta_i^{a/2},
+\]
+and so $q_{ji}\le C\,\mathrm e^{-(\alpha_j-\alpha_i)/4}\,q_{jk}$. Since $\alpha_j-\alpha_i\ge\max\{C_6,\,\eta(j-i)\}$, the sum over all these $i$ is at most $C\,\mathrm e^{-C_6/8}\sum_{k<j}q_{jk}$.
+
+\emph{Case 2: $\theta_ie_j>\varepsilon/K_0$, large drop, $\alpha_j-\alpha_i\ge C_6$.} Since $\theta_ie_j\le C$, for each $j$ there are at most $C$ such $i$, by Lemma~\ref{lem:Cfacts}(b). If $\Lambda_j<\frac12C_6$, then $\alpha_i\le\alpha_j-C_6\le\kappa(e_j)-\frac12C_6$. So Lemma~\ref{lem:Cfacts}(c) for $s=e_j$ and the index $j-1$ gives
+\[
+m_i\,\theta_i^{a/2}\le C\,\theta_i^{-(3-a)/2}\,\mathrm e^{\alpha_i}\le C\,e_j^{(3-a)/2}\,\mathrm e^{\kappa(e_j)-C_6/2}\le C\,\mathrm e^{-C_6/2}\,m_{j-1}\,\theta_{j-1}^{a/2},
+\]
+that is, $q_{ji}\le C\,\mathrm e^{-C_6/2}\,q_{j,j-1}$. If $\Lambda_j\ge\frac12C_6$, then $W_i\subset(e_j,Le_j]$, because $I_i$ lies beyond $e_{i+1}\ge e_j$. On $W_i$ we have $\theta_i^{a/2}\le C\,y^{-a/2}$ for the energy $y$. So $q_{ji}\le4m_j\,\mu(W_i)\,\theta_i^{a/2}$ is at most a constant times the left side of \eqref{eq:Cnear}, and for $C_6\ge2\Lambda_0(L)$ Lemma~\ref{lem:Cnear} gives $q_{ji}\le C\,\mathfrak D(\mathcal S_j)+\frac C{C_6}\,q_{j,j-1}$.
+
+\emph{Case 3: small drop and a dense core, $\alpha_j-\alpha_i<C_6$ and $R_j>C_7$.} Then $j$ is the last index and $\alpha_j=n$. If $\theta_ie_j\le\varepsilon/K_0$, we use \eqref{eq:CB}. Since $\kappa(E_0)\le n$, we get $\mathcal B\le C\,q_{ji}\,C_7^{-5/2}\,\mathrm e^{C_6}$. If $\theta_ie_j>\varepsilon/K_0$, then $S\ge e_j\ge c/\theta_i$, because $W_i$ lies beyond $e_j$. In the reversed collisions both energies before are between $\frac{e_j}3$ and $C/\theta_i$. There $\kappa\le n-\frac13\Lambda_j\le n-\frac\eta3$, so that (T) holds, and this range has at most the mass $C\,\theta_i^{-3/2}\mathrm e^n$. So $\mathcal B$ has the same bound. If $C_7$ is large, depending on $C_6$, then $\mathcal A\ge\mathrm e\,\mathcal B$ in both cases, and $q_{ji}\le C\,\mathfrak D(\mathcal S)$.
+
+\emph{Together} the pairs in these three cases contribute at most $C\,\mathfrak D(t)+C\bigl(\mathrm e^{-C_6/8}+\frac1{C_6}\bigr)\sum_{i<j}q_{ji}$. The sum has finitely many terms. We choose $C_6$ so large that the factor in front of it is at most $\frac12$, and then $C_7$. This is \eqref{eq:Clarge}. \emph{So Proposition~\ref{prop:Gkey} and Theorem~\ref{thm:production} are proved.}\qed
 
 \part{Finitely many collisions: Boltzmann's H-theorem with equality}\label{part:finite}
 
 \section{What the identity says about uniqueness and about steady solutions}\label{sec:consequences}
-In this part we prove the theorems of Section~\ref{sec:fstatements}. The proofs use nothing from Part~\ref{part:matter}, and several letters have a new meaning. The kernel is now $\mathsf B$, see \eqref{eq:kernel}, and $A$, $a$ and $J$ are no longer a kernel, its exponent and the added mass. In Section~\ref{sec:lemma} $A\ge a$ and $A'\ge a'$ are the values of the density before and after a collision. By the entropy of the gas we mean in this part, as in physics, the number $-\iint f\log f\dd v\dd x$, which does not decrease for classical solutions.
+In this part we prove the theorems of Section~\ref{sec:fstatements}. The proofs use nothing from Part~\ref{part:matter}, and several letters have a new meaning. The kernel is now $\mathsf B$, see \eqref{eq:kernel}, and $A$, $a$, $J$, $\mu$, $Y$, $\lambda$, $\theta$, $\kappa$, $\alpha$, $\Lambda$, $E$, $F$ and $S$ are no longer the quantities of Part~\ref{part:matter}. In Section~\ref{sec:lemma} $A\ge a$ and $A'\ge a'$ are the values of the density before and after a collision. As in Part~\ref{part:matter}, the mathematical entropy $\mathsf H(t)=\iint f(t)\log f(t)\dd v\dd x$ does not increase for classical solutions (its negative is the physical entropy).
 
 \subsection{The entropy does not choose}\label{sec:choice}
 Can the H-theorem tell which solution is the right one? For renormalized solutions uniqueness fails, already for hard spheres. \emph{Without a position} Wennberg \cite{We} and Lu and Wennberg \cite{LW} found solutions whose energy increases, beside the solution with a constant energy and the same initial state. For these solutions the identity is due to Lu \cite{Lu}, if the entropy is finite at the beginning. \emph{With a position} the preprint \cite{OA} gave an initial state with two solutions, in a periodic box with three space variables. These two satisfy the inequality for the energy. The two solutions in \cite{OA2} satisfy the local conservation laws too, for all times. By \cite[Theorem 1.2]{OA2} their initial state is admissible, and their gain and loss terms are integrable over bounded intervals of times. In \cite{Q} we show that there is a dense set of admissible initial states with a continuum of different solutions, in $\R^3$ and in $\T^d$, $d=1,2,3$. On an interval $[0,T]$ with $T>0$, on which they already differ, their collision terms are integrable, and their energy is constant.
 
-\emph{So by Theorem~\ref{thm:entropy} the solutions in \textup{\cite{OA2}} satisfy \eqref{eq:identity} for all times, and the ones in \textup{\cite{Q}} up to the time $T$.} (In \cite{OA2} the collisions are written with the kernel $|(v-w)\cdot\omega|$ and the surface measure $\dd\omega$ on the sphere of the unit vectors $\omega$. This is \eqref{eq:kernel} with $\gamma=1$ and $b=2\pi$. The equation is renormalized there with a Maxwellian as a weight, but since the gain and the loss are integrable, this is \eqref{eq:B} in the sense of distributions too.) The H-theorem, even as an equality, excludes none of these solutions on these intervals of time. For the solutions in \cite{Q} with one space variable this is proved there, for all times. (We do not discuss criteria that compare the solutions with each other, for example the largest entropy at a given time.)
+\emph{So by Theorem~\ref{thm:entropy} the solutions in \textup{\cite{OA2}} satisfy \eqref{eq:identity} for all times, and the ones in \textup{\cite{Q}} up to the time $T$.} (In \cite{OA2} the collisions are written with the kernel $|(v-w)\cdot\omega|$ and the surface measure $\dd\omega$ on the sphere of the unit vectors $\omega$. This is \eqref{eq:kernel} with $\gamma=1$ and $b=2\pi$. The equation is renormalized there with a Maxwellian as a weight, but since the gain and the loss are integrable, this is \eqref{eq:B} in the sense of distributions too.) The H-theorem, even as an equality, excludes none of these solutions on these intervals of time. For the solutions in \cite{Q} with one space variable this is proved there, for all times. (We do not discuss criteria that compare the solutions with each other, for example the largest physical entropy (smallest integral of $f\log f$) at a given time.)
 
 \emph{In the other direction,} a solution as in Theorem~\ref{thm:entropy}, but without the hypothesis on the collisions, for which the identity fails, must have infinitely many collisions in a bounded time. For $-2<\gamma<0$ the solutions of Theorem~\ref{thm:power} in Corollary~\ref{cor:Hfails} are of this kind.
 
 \subsection{The conjecture on steady solutions}
-Gismondi, Golding and Novack \cite[Section 1.2]{GGN} conjectured that there are nonnegative, steady, renormalized solutions of the equations of Landau and Boltzmann with finite mass, momentum, energy and entropy that are not Maxwellians. They do not name a domain or a kernel. If one supposes the inequality for the entropy, and the entropy is finite, then the entropy production of a steady solution is zero, and it is well known that in a periodic box only zero and Maxwellians are left, see \cite{De}. But the conjecture does not mention this inequality. So one has to ask whether a steady solution can hide a sink of entropy, for example at a point where the density is infinite.
+Gismondi, Golding and Novack \cite[Section 1.2]{GGN} conjectured that there are nonnegative, steady, renormalized solutions of the equations of Landau and Boltzmann with finite mass, momentum, energy and entropy that are not Maxwellians. They do not name a domain or a kernel. If one supposes the inequality for the entropy, and the entropy is finite, then the entropy production of a steady solution is zero, and it is well known that in a periodic box only zero and Maxwellians are left, see \cite{De}. But the conjecture does not mention this inequality. So one has to ask whether a steady solution can hide a sink of physical entropy (a source of $f\log f$), for example at a point where the density is infinite.
 
 \emph{Theorems~\ref{thm:steady} and~\ref{thm:onevariable} say where an example $f\ne0$ for hard spheres in a periodic box cannot be found:} not among the solutions with one space variable, and not among the ones with a finite number of collisions in a unit of time. With two or three space variables and infinitely many collisions the question is open, and we say nothing about Landau's equation. \emph{There is a reason why one space variable is different.} In one space variable the integral of the density along the way of a particle through an interval (over the position, not over the time) is the mass of the gas there. In two and three variables this integral can be infinite although the mass is finite (Remark~\ref{rem:critical}). In \cite{Q} we have Theorem~\ref{thm:onevariable} for solutions with a finite entropy, with a longer proof. The bound for the number of the collisions was proved there already without this hypothesis.
 
@@ -942,14 +1495,14 @@ In this section we prove Theorem~\ref{thm:equivalence}. So we have hard spheres 
 \mathsf N(I)\le C\,(1+|I|+\mathsf D(I)) .
 \]
 \end{quote}
-There $\mathsf D(I)=\mathsf D_f(I)$ and $\mathsf N(I)=\mathsf N_f(I)$, and the constant in the result depends only on the bounds for the mass and the energy. (A general remark in \cite{Q} allows constants to depend also on the entropy of the initial state. In the proof of this proposition this does not occur: the estimates at one point have absolute constants, and the other ones use only the mass and the energy.) The proof counts how often two particles pass each other, and this needs one space variable. \emph{The finite entropy of $f(t)$ is used in it only at single points $(t,x)$:} at the beginning of \cite[Section 9.3]{Q} and in the last paragraph of \cite[Section 9.4]{Q} one needs that $\int f\,|\log f|\dd v$ is finite for almost all $(t,x)$. So we use its proof, under this weaker hypothesis. The following lemma shows that the weaker hypothesis is true if the entropy production is finite. (The lemmas behind this proposition use also that a function without entropy production is a Maxwellian, for functions that may have zeros. This is proved in Section~\ref{sec:steady}.)
+There $\mathsf D(I)=\mathsf D_f(I)$ and $\mathsf N(I)=\mathsf N_f(I)$, and the constant in the result depends only on the bounds for the mass and the energy. (A general remark in \cite{Q} allows constants to depend also on the entropy of the initial state. In the proof of this proposition this does not occur: the estimates at one point have absolute constants, and the other ones use only the mass and the energy.) The proof counts how often two particles pass each other, and this needs one space variable. The proof of \cite[Proposition 9.3]{Q} uses only the renormalized equation \eqref{eq:mren} with bounded mass and energy (no conservation of mass and no entropy inequality). \emph{The finite entropy of $f(t)$ is used in it only at single points $(t,x)$:} at the beginning of \cite[Section 9.3]{Q} and in the last paragraph of \cite[Section 9.4]{Q} one needs that $\int f\,|\log f|\dd v$ is finite for almost all $(t,x)$. So we use its proof, under this weaker hypothesis. The following lemma shows that the weaker hypothesis is true if the entropy production is finite. (The lemmas behind this proposition use also that a function without entropy production is a Maxwellian, for functions that may have zeros. This is proved in Section~\ref{sec:steady}.)
 \begin{lemma}\label{lem:pointentropy}
 Let $g\ge0$ be an integrable function on $\R^3$ whose entropy production $\mathfrak D(g)$ for hard spheres is finite. Then $\int g\log^+g\dd v$ is finite.
 \end{lemma}
 \begin{proof}
 Let $g\ne0$. There are $\kappa\in(0,1)$ and $R$ for which the set $Z=\{|w|\le R,\ \kappa\le g(w)\le\frac1\kappa\}$ has a positive measure $|Z|$. For fixed $v$ and $\sigma$ the map $w\mapsto v'$ is injective where $k\cdot\sigma<1$, with the Jacobian $\frac18(1-k\cdot\sigma)$, see the proof of Lemma~\ref{lem:good}. So for a measurable set $S\subset\R^3$ and $0<\delta<1$ the set of all $(w,\sigma)\in Z\times\Sph$ with $v'\in S$ has at most the measure $8|S|/\delta+|Z|\,\delta/2$, where the second term belongs to the $\sigma$ with $1-k\cdot\sigma<\delta$. The same is true for $w'$. With $\delta=|S|^{1/2}$ (or $\delta\to0$ if $|S|=0$) we see that \emph{for $|S|\to0$ this measure tends to zero, uniformly in $v$.}
 
-Let $r=g(v)$, and let $S=\{g\ge r^{1/4}\}$, so that $|S|\le r^{-1/4}\int g$. If $r\ge r_0$ with a large number $r_0$, then $g(v')$ and $g(w')$ are less than $r^{1/4}$ for at least half of $Z\times\Sph$. There $\mathsf X'\le r^{1/2}$ and $\mathsf X\ge\kappa r$, and so $\mathsf X/\mathsf X'\ge r^{1/4}\ge2$ and
+Let $r=g(v)$, and let $S=\{g\ge r^{1/4}\}$, so that $|S|\le r^{-1/4}\int g$. If $r\ge r_0$ with a large number $r_0$, then $g(v')$ and $g(w')$ are less than $r^{1/4}$ for at least half of $Z\times\Sph$. There $\mathsf X'\le r^{1/2}$ and $\mathsf X\ge\kappa r$, and so (if $\mathsf X'=0$ the integrand is $+\infty$ by convention and the bound below holds trivially; otherwise) $\mathsf X/\mathsf X'\ge r^{1/4}\ge2$ and
 \[
 (\mathsf X-\mathsf X')\log\frac{\mathsf X}{\mathsf X'}\ge\frac{\mathsf X}2\cdot\frac{\log r}4\ge\frac\kappa8\,r\log r .
 \]
